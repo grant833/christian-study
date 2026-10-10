@@ -1,0 +1,20 @@
+id: chalcedon
+type: council
+title: "Council of Chalcedon"
+aliases: [Fourth Ecumenical Council]
+status: draft
+dates: { start: 451, precision: exact }
+summary: "Fourth ecumenical council (451); defined Christ as one person in two natures, drawing on Leo's Tome."
+tags: [ecumenical-council, christology]
+overview: |
+  Chalcedon issued its Definition confessing one and the same Christ "in two natures, without confusion, change,
+  division, or separation." It drew heavily on Leo's Tome; its rejection by some Eastern churches gave rise to the
+  Oriental Orthodox communions.
+relations:
+  - { type: affirmed, target: hypostatic-union }
+  - { type: cites, target: tome-of-leo, source: npnf2-14 }
+  - { type: condemned, target: nestorius, note: "Reaffirmed the earlier condemnation" }
+canons:
+  - { number: "Definition", title: "Two natures", text: "One Christ in two natures, without confusion, change, division, or separation." }
+citations:
+  - { source: npnf2-14, locator: "Definition of Chalcedon" }

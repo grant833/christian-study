@@ -1,0 +1,22 @@
+id: martin-luther
+type: person
+title: "Martin Luther"
+status: draft
+roles: [friar, theologian, reformer]
+dates: { start: 1483, end: 1546, precision: exact }
+places: [wittenberg]
+summary: "German reformer whose Ninety-Five Theses (1517) began the Reformation; refused to recant at the Diet of Worms."
+tags: [reformation]
+overview: |
+  An Augustinian friar and professor at Wittenberg, Luther protested the sale of indulgences in 1517 and went on to
+  argue that Scripture alone is the final authority and that sinners are justified by faith. Summoned before the
+  Diet of Worms in 1521, he refused to recant and was placed under the imperial ban.
+relations:
+  - { type: authored, target: ninety-five-theses }
+  - { type: affirmed, target: sola-scriptura }
+  - { type: influenced, target: augsburg-confession, note: "Its theology is Luther's; the text was drafted by Melanchthon" }
+  - { type: attended, target: diet-of-worms }
+quotes:
+  - { text: "Unless I am convinced by the testimony of the Scriptures or by clear reason, I cannot and will not recant anything.", source: schaff-creeds, locator: "Vol. I, §70" }
+citations:
+  - { source: schaff-creeds }

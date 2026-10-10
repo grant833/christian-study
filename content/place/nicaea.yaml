@@ -1,0 +1,8 @@
+id: nicaea
+type: place
+title: "Nicaea"
+status: draft
+modernName: "İznik, Turkey"
+coords: { lat: 40.4297, lon: 29.7208 }
+summary: "City in Bithynia; site of the first (325) and seventh (787) ecumenical councils."
+tags: [place, anatolia]

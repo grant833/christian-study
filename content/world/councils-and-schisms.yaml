@@ -1,0 +1,36 @@
+id: councils-and-schisms
+type: world
+title: "Councils & Schisms"
+status: draft
+layout: timeline
+summary: "A guided world from Nicaea I (325) through the Great Schism (1054) to the Reformation (1517)."
+tags: [world, overview]
+overview: |
+  The seed world of the atlas: the great councils that defined the faith, and the ruptures that divided the church.
+  It threads the Trinitarian and Christological settlements of the early councils through the East-West schism and into
+  the Reformation.
+includes:
+  - nicaea-i
+  - constantinople-i
+  - ephesus
+  - chalcedon
+  - great-schism-1054
+  - trent
+  - diet-of-worms
+  - arius
+  - athanasius
+  - cyril-of-alexandria
+  - nestorius
+  - pope-leo-i
+  - michael-cerularius
+  - martin-luther
+  - homoousion
+  - filioque
+  - hypostatic-union
+  - sola-scriptura
+  - nicene-creed
+tour:
+  - { entity: nicaea-i, text: "325 - The first ecumenical council confesses the Son as homoousios with the Father." }
+  - { entity: chalcedon, text: "451 - Chalcedon defines one Christ in two natures." }
+  - { entity: great-schism-1054, text: "1054 - East and West exchange excommunications." }
+  - { entity: diet-of-worms, text: "1521 - Luther refuses to recant; the Reformation is underway." }

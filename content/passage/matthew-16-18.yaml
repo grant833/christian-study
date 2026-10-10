@@ -1,0 +1,16 @@
+id: matthew-16-18
+type: passage
+title: "Matthew 16:18 (On this rock)"
+status: draft
+reference: "Matthew 16:18"
+translation: WEB
+verseText: "I also tell you that you are Peter, and on this rock I will build my assembly, and the gates of Hades will not prevail against it."
+summary: "Christ's words to Peter, variously read as the basis of papal primacy or of the confession of faith."
+tags: [scripture, papacy]
+perspectives:
+  catholic: { view: "The rock is Peter himself, whose office of primacy continues in the bishops of Rome.", sources: [schaff-creeds] }
+  orthodox: { view: "The rock is Peter's confession of Christ; Rome's primacy is one of honor, not supreme jurisdiction.", sources: [schaff-creeds] }
+interpretationNotes: |
+  A key proof-text in debates over the papacy, and thus in the East-West estrangement that led to 1054.
+citations:
+  - { source: schaff-creeds }

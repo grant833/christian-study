@@ -1,0 +1,18 @@
+id: tome-of-leo
+type: text
+title: "Tome of Leo"
+aliases: [Epistle to Flavian]
+status: draft
+author: pope-leo-i
+language: Latin
+composed: { start: 449, precision: exact }
+summary: "Leo I's letter to Flavian defining Christ's two natures in one person; adopted as orthodox at Chalcedon (451)."
+tags: [christology, papacy]
+overview: |
+  Leo wrote to Flavian of Constantinople to refute the single-nature teaching of Eutyches, setting out that in the one
+  person of Christ each nature "does what is proper to it." Read at Chalcedon, it was received with the acclamation
+  that Peter had spoken through Leo.
+relations:
+  - { type: affirmed, target: hypostatic-union }
+citations:
+  - { source: npnf2-14, locator: "Tome of Leo" }

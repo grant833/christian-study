@@ -1,0 +1,19 @@
+id: nicene-creed
+type: text
+title: "Nicene Creed"
+aliases: [Niceno-Constantinopolitan Creed]
+status: draft
+language: Greek
+composed: { start: 325, end: 381, precision: approx }
+summary: "The baptismal creed confessed at Nicaea (325) and expanded at Constantinople (381); the most ecumenical creed."
+tags: [creed, nicene]
+overview: |
+  The creed confesses one God the Father, one Lord Jesus Christ "of one essence with the Father," and the Holy Spirit,
+  "the Lord and giver of life." Its expanded 381 form is recited across East and West (with the Western filioque addition).
+relations:
+  - { type: affirmed, target: trinity }
+  - { type: affirmed, target: homoousion }
+quotes:
+  - { text: "We believe in one God, the Father Almighty, Maker of heaven and earth, and of all things visible and invisible.", source: schaff-creeds, locator: "The Nicene Creed" }
+citations:
+  - { source: schaff-creeds, locator: "The Nicene Creed" }

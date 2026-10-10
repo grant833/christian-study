@@ -1,0 +1,18 @@
+id: constantine-i
+type: person
+title: "Constantine the Great"
+aliases: [Constantine I]
+status: draft
+roles: [Roman emperor]
+dates: { start: 272, end: 337, precision: approx }
+places: [rome, constantinople]
+summary: "Roman emperor who legalized Christianity and convened the first ecumenical council at Nicaea in 325."
+tags: [empire, nicene]
+overview: |
+  Constantine's conversion and the Edict of Milan (313) ended imperial persecution of Christians.
+  In 325 he summoned bishops from across the empire to Nicaea to resolve the Arian controversy, and
+  he later refounded Byzantium as Constantinople, shifting the empire's center eastward.
+relations:
+  - { type: influenced, target: constantinople, note: "Refounded the city as the new capital in 330" }
+citations:
+  - { source: socrates-eh, locator: "Book I" }

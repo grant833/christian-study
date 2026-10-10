@@ -1,0 +1,11 @@
+id: socrates-eh
+type: source
+title: "Ecclesiastical History (Socrates Scholasticus)"
+status: draft
+kind: primary
+author: "Socrates Scholasticus; NPNF2 Vol. 2"
+edition: "Christian Literature Co., 1890"
+publicDomain: true
+url: "https://www.ccel.org/ccel/schaff/npnf202"
+summary: "Fifth-century narrative church history covering Constantine, Arius, Nicaea, and the post-Nicene controversies."
+tags: [history, public-domain]

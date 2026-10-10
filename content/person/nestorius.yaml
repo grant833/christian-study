@@ -1,0 +1,16 @@
+id: nestorius
+type: person
+title: "Nestorius"
+status: draft
+roles: [archbishop]
+dates: { start: 386, end: 451, precision: approx }
+places: [constantinople]
+summary: "Archbishop of Constantinople condemned at Ephesus (431) for teaching that divided Christ's natures and rejected Theotokos."
+tags: [christology]
+overview: |
+  Nestorius preferred the title Christotokos over Theotokos, and was charged with so distinguishing Christ's divine and
+  human natures as to divide the one Christ into two persons. The Council of Ephesus condemned his teaching in 431.
+relations:
+  - { type: contradicts, target: hypostatic-union, note: "Charged with dividing the one Christ into two persons" }
+citations:
+  - { source: npnf2-14 }

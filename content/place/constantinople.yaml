@@ -1,0 +1,8 @@
+id: constantinople
+type: place
+title: "Constantinople"
+status: draft
+modernName: "Istanbul, Turkey"
+coords: { lat: 41.0082, lon: 28.9784 }
+summary: "Imperial capital and patriarchal see; site of the second ecumenical council (381) and the 1054 schism."
+tags: [place, byzantium]

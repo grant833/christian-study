@@ -1,0 +1,17 @@
+id: michael-cerularius
+type: person
+title: "Michael I Cerularius"
+status: draft
+roles: [patriarch of Constantinople]
+dates: { start: 1000, end: 1059, precision: approx }
+places: [constantinople]
+summary: "Patriarch of Constantinople whose conflict with papal legates culminated in the mutual excommunications of 1054."
+tags: [schism, byzantium]
+overview: |
+  Cerularius's disputes with Rome over the filioque, the use of unleavened bread, and papal authority came to a head
+  when Cardinal Humbert's legation laid a bull of excommunication on the altar of Hagia Sophia in 1054; the patriarch
+  responded in kind. The exchange is remembered as the symbolic start of the East-West schism.
+relations:
+  - { type: part-of, target: great-schism-1054, note: "Central Eastern figure in the 1054 rupture" }
+citations:
+  - { source: schaff-creeds }

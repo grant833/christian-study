@@ -1,0 +1,19 @@
+id: ninety-five-theses
+type: text
+title: "Ninety-Five Theses"
+aliases: [Disputation on the Power of Indulgences]
+status: draft
+author: martin-luther
+language: Latin
+composed: { start: 1517, precision: exact }
+places: [wittenberg]
+summary: "Luther's 1517 propositions against the sale of indulgences; the spark of the Protestant Reformation."
+tags: [reformation]
+overview: |
+  Framed as academic theses for disputation, Luther's propositions attacked the sale of indulgences and the theology of
+  merit behind it, insisting that true repentance, not payment, reconciles the sinner. Rapidly printed and circulated,
+  they ignited the Reformation.
+relations:
+  - { type: affirmed, target: sola-scriptura, note: "The Theses target indulgences; Luther's authority principle was developed later" }
+citations:
+  - { source: schaff-creeds }

@@ -1,0 +1,15 @@
+id: diet-of-worms
+type: event
+title: "Diet of Worms (1521)"
+status: draft
+dates: { start: 1521, precision: exact }
+summary: "Imperial assembly where Luther refused to recant and was placed under the ban of the Empire."
+tags: [reformation]
+overview: |
+  Summoned before Emperor Charles V and the imperial estates at Worms, Luther was asked to recant his writings.
+  He declined unless convinced by Scripture or clear reason. The resulting Edict of Worms declared him an outlaw.
+relations:
+  - { type: condemned, target: martin-luther, note: "The Edict of Worms declared him an outlaw" }
+  - { type: responds-to, target: ninety-five-theses }
+citations:
+  - { source: schaff-creeds }

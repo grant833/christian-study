@@ -1,0 +1,18 @@
+id: ephesus
+type: council
+title: "Council of Ephesus"
+aliases: [Third Ecumenical Council]
+status: draft
+dates: { start: 431, precision: exact }
+attendees: [cyril-of-alexandria]
+summary: "Third ecumenical council (431); condemned Nestorius and affirmed Mary as Theotokos (God-bearer)."
+tags: [ecumenical-council, christology]
+overview: |
+  Under Cyril of Alexandria's leadership, the council upheld the title Theotokos and condemned Nestorius for dividing
+  the one Christ. It affirmed the unity of Christ's person against a perceived separation of his two natures.
+relations:
+  - { type: condemned, target: nestorius }
+  - { type: affirmed, target: hypostatic-union }
+  - { type: precedes, target: chalcedon }
+citations:
+  - { source: npnf2-14, locator: "Acts of Ephesus" }

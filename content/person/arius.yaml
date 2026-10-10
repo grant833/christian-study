@@ -1,0 +1,17 @@
+id: arius
+type: person
+title: "Arius"
+status: draft
+roles: [presbyter]
+dates: { start: 256, end: 336, precision: approx }
+places: [alexandria]
+summary: "Alexandrian presbyter whose teaching that the Son was created and not co-eternal sparked the Arian controversy."
+tags: [arian, alexandrian]
+overview: |
+  Arius held that the Son, though exalted above all creatures, was himself a creature: "there was when he was not."
+  His slogan denied that the Son shares the Father's eternity and essence. The resulting controversy prompted
+  Constantine to call the Council of Nicaea, which condemned Arius and confessed the Son as homoousios.
+relations:
+  - { type: contradicts, target: homoousion, source: socrates-eh, note: "Denied the Son is of one essence with the Father" }
+citations:
+  - { source: socrates-eh, locator: "Book I.5" }

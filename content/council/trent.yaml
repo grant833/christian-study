@@ -1,0 +1,19 @@
+id: trent
+type: council
+title: "Council of Trent"
+aliases: [Tridentine Council]
+status: draft
+dates: { start: 1545, end: 1563, precision: exact }
+summary: "Catholic reforming council (1545-1563) responding to the Reformation; defined Scripture-and-tradition and justification."
+tags: [council, counter-reformation]
+overview: |
+  Meeting across three periods, Trent answered the Reformation by defining the canon of Scripture, affirming Scripture
+  and unwritten apostolic traditions together, clarifying justification, and reforming church discipline. It set the
+  shape of Roman Catholicism until Vatican II.
+relations:
+  - { type: condemned, target: sola-scriptura, note: "Affirmed Scripture and unwritten tradition together, against Scripture alone" }
+  - { type: responds-to, target: ninety-five-theses, note: "Part of the Catholic response to the Reformation" }
+canons:
+  - { number: 4, title: "Scripture and tradition", text: "Receives written books and unwritten traditions with equal devotion." }
+citations:
+  - { source: schaff-creeds, locator: "Canons and Decrees of Trent" }

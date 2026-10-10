@@ -1,0 +1,8 @@
+id: rome
+type: place
+title: "Rome"
+status: draft
+modernName: "Rome, Italy"
+coords: { lat: 41.9028, lon: 12.4964 }
+summary: "See of the Western patriarch (the Pope); central to debates over primacy and the East-West schism."
+tags: [place, italy]

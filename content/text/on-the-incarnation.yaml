@@ -1,0 +1,20 @@
+id: on-the-incarnation
+type: text
+title: "On the Incarnation"
+aliases: [De Incarnatione Verbi Dei]
+status: draft
+author: athanasius
+language: Greek
+composed: { start: 318, precision: approx }
+summary: "Athanasius's treatise on why the Word became flesh; a classic statement of the redemptive purpose of the Incarnation."
+tags: [patristics, christology]
+overview: |
+  Written early in Athanasius's career, the treatise argues that the Word took a body to restore humanity from corruption
+  and death: only the Creator could remake the creation. Its closing chapters frame salvation as the deification of
+  humanity through the Incarnation of God.
+relations:
+  - { type: affirmed, target: homoousion }
+quotes:
+  - { text: "He was made man that we might be made God.", source: npnf2-04, locator: "54" }
+citations:
+  - { source: npnf2-04 }

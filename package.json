@@ -1,0 +1,29 @@
+{
+  "name": "study-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A personal study atlas of Christian history, doctrine, Scripture, and apologetics.",
+  "scripts": {
+    "dev": "concurrently -k -n content,vite -c blue,green \"tsx scripts/build-content.ts --watch\" \"vite\"",
+    "content": "tsx scripts/build-content.ts",
+    "check": "tsx scripts/check-links.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsx scripts/build-content.ts && tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.2",
+    "concurrently": "^9.1.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  },
+  "dependencies": {
+    "idb-keyval": "^6.2.1",
+    "js-yaml": "^4.1.0",
+    "marked": "^15.0.4",
+    "zod": "^3.24.1"
+  }
+}

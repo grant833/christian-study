@@ -1,0 +1,11 @@
+id: schaff-creeds
+type: source
+title: "The Creeds of Christendom (Schaff)"
+status: draft
+kind: secondary
+author: "Philip Schaff"
+edition: "Harper & Brothers, 6th ed., 1890"
+publicDomain: true
+url: "https://www.ccel.org/ccel/schaff/creeds1"
+summary: "Three-volume compendium of creeds and confessions (Nicene, Trent, Augsburg, and more) with history and texts."
+tags: [creeds, public-domain]

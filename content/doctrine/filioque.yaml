@@ -1,0 +1,17 @@
+id: filioque
+type: doctrine
+title: "Filioque"
+status: draft
+summary: "The Western addition to the Creed that the Spirit proceeds 'and from the Son'; a central East-West dispute."
+tags: [triadology, schism]
+overview: |
+  Originally confessed in Spain and spread through the Frankish church, the Latin phrase filioque ("and the Son") was
+  added to the Niceno-Constantinopolitan Creed in the West. The East objected both to the doctrine and to the unilateral
+  alteration of an ecumenical creed, making it a principal issue in the schism of 1054.
+relations:
+  - { type: part-of, target: great-schism-1054 }
+perspectives:
+  catholic: { view: "The Spirit proceeds from the Father and the Son as from one principle.", sources: [schaff-creeds] }
+  orthodox: { view: "The Spirit proceeds from the Father alone; the unilateral addition to the Creed is rejected.", sources: [schaff-creeds] }
+citations:
+  - { source: schaff-creeds }

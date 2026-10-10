@@ -1,0 +1,16 @@
+id: augsburg-confession
+type: text
+title: "Augsburg Confession"
+aliases: [Confessio Augustana]
+status: draft
+language: Latin
+composed: { start: 1530, precision: exact }
+summary: "The primary Lutheran confession (1530), drafted by Melanchthon and presented to the Emperor at Augsburg."
+tags: [reformation, confession]
+overview: |
+  Presented to Charles V at the Diet of Augsburg, the confession set out the Lutheran faith in conciliatory terms,
+  professing catholic continuity while confessing justification by faith. It remains the foundational Lutheran symbol.
+relations:
+  - { type: affirmed, target: sola-scriptura }
+citations:
+  - { source: schaff-creeds, locator: "The Augsburg Confession" }

@@ -1,0 +1,16 @@
+id: homoousion
+type: doctrine
+title: "Homoousion (consubstantiality)"
+aliases: [homoousios, consubstantial]
+status: draft
+summary: "The Nicene affirmation that the Son is 'of the same essence' (homoousios) as the Father, against Arius."
+tags: [nicene, triadology]
+overview: |
+  The single word homoousios became the touchstone of Nicene orthodoxy: the Son is not a creature but shares the very
+  being of the Father. Though initially contested even by some anti-Arians, it was vindicated through the labors of
+  Athanasius and the Cappadocians and enshrined in the creed.
+relations:
+  - { type: part-of, target: trinity }
+deep: deep/homoousion.md
+citations:
+  - { source: npnf2-04, locator: "De Decretis" }

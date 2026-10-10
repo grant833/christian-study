@@ -1,0 +1,8 @@
+id: alexandria
+type: place
+title: "Alexandria"
+status: draft
+modernName: "Alexandria, Egypt"
+coords: { lat: 31.2001, lon: 29.9187 }
+summary: "Major early-Christian see; home of Athanasius and Cyril and a center of theological learning."
+tags: [place, egypt]

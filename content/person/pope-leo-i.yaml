@@ -1,0 +1,18 @@
+id: pope-leo-i
+type: person
+title: "Pope Leo I"
+aliases: [Leo the Great]
+status: draft
+roles: [bishop of Rome, pope]
+dates: { start: 400, end: 461, precision: approx }
+places: [rome]
+summary: "Bishop of Rome whose Tome shaped the Chalcedonian definition of Christ as one person in two natures."
+tags: [papacy, christology]
+overview: |
+  Leo's doctrinal letter to Flavian of Constantinople (the Tome) set out the two natures of Christ so clearly that the
+  fathers of Chalcedon acclaimed, "Peter has spoken through Leo." He also advanced the claims of the Roman see to primacy.
+relations:
+  - { type: authored, target: tome-of-leo }
+  - { type: affirmed, target: hypostatic-union }
+citations:
+  - { source: npnf2-14 }

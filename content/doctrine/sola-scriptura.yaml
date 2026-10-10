@@ -1,0 +1,16 @@
+id: sola-scriptura
+type: doctrine
+title: "Sola scriptura"
+status: draft
+summary: "The Reformation principle that Scripture alone is the final authority for Christian doctrine and practice."
+tags: [reformation, authority]
+overview: |
+  Sola scriptura holds that Scripture is the supreme and final norm for faith and life. Reformers distinguished it from
+  a rejection of all tradition: creeds and fathers are honored as witnesses, but only Scripture binds the conscience
+  infallibly. The Council of Trent responded by affirming Scripture and unwritten tradition together.
+perspectives:
+  lutheran: { view: "Scripture is the norm that norms all other norms; tradition serves but does not bind the conscience.", sources: [schaff-creeds] }
+  reformed: { view: "Scripture alone is the infallible rule of faith and life.", sources: [schaff-creeds] }
+  catholic: { view: "Scripture and apostolic Tradition together, interpreted by the magisterium, transmit revelation.", sources: [schaff-creeds] }
+citations:
+  - { source: schaff-creeds }

@@ -1,0 +1,18 @@
+id: cyril-of-alexandria
+type: person
+title: "Cyril of Alexandria"
+status: draft
+roles: [bishop, theologian]
+dates: { start: 376, end: 444, precision: approx }
+places: [alexandria]
+summary: "Bishop of Alexandria who led the opposition to Nestorius and championed Mary as Theotokos at Ephesus (431)."
+tags: [christology, alexandrian]
+overview: |
+  Cyril insisted on the unity of the one incarnate Christ, defending the title Theotokos ("God-bearer") for Mary
+  against Nestorius. He presided at the Council of Ephesus (431); his Christology shaped the later Chalcedonian settlement.
+relations:
+  - { type: opposed, target: nestorius }
+  - { type: attended, target: ephesus, note: "Presided over the council" }
+  - { type: affirmed, target: hypostatic-union }
+citations:
+  - { source: npnf2-14 }

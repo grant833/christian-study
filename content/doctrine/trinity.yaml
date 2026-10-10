@@ -1,0 +1,17 @@
+id: trinity
+type: doctrine
+title: "Trinity"
+status: draft
+summary: "The one God in three co-equal, co-eternal persons: Father, Son, and Holy Spirit."
+tags: [triadology, nicene]
+overview: |
+  The doctrine of the Trinity confesses one divine essence (ousia) existing in three persons (hypostases). Hammered out
+  across the fourth century against Arianism and other errors, it is expressed in the Nicene Creed and shared, with the
+  filioque exception, across Catholic, Orthodox, and Protestant traditions.
+relations:
+  - { type: part-of, target: nicene-creed }
+perspectives:
+  catholic: { view: "One God in three persons; the Spirit proceeds from the Father and the Son (filioque).", sources: [schaff-creeds] }
+  orthodox: { view: "One God in three persons; the Spirit proceeds from the Father, through the Son, rejecting the filioque addition.", sources: [schaff-creeds] }
+citations:
+  - { source: schaff-creeds, locator: "The Nicene Creed" }

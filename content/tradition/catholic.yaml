@@ -1,0 +1,8 @@
+id: catholic
+type: tradition
+title: "Roman Catholic Church"
+aliases: [Catholicism, Latin Church]
+status: draft
+branch: Western
+summary: "The church in communion with the Bishop of Rome; defines doctrine through ecumenical councils and the magisterium."
+tags: [tradition]

@@ -1,0 +1,20 @@
+id: constantinople-i
+type: council
+title: "First Council of Constantinople"
+aliases: [Constantinople I, Second Ecumenical Council]
+status: draft
+dates: { start: 381, precision: exact }
+places: [constantinople]
+summary: "Second ecumenical council (381); expanded the Nicene Creed and affirmed the divinity of the Holy Spirit."
+tags: [ecumenical-council, nicene]
+overview: |
+  Convened under Theodosius I, the council reaffirmed Nicaea against lingering Arianism and expanded the creed's
+  article on the Holy Spirit, yielding the Niceno-Constantinopolitan Creed recited in the liturgy today.
+relations:
+  - { type: affirmed, target: trinity }
+  - { type: affirmed, target: nicene-creed, note: "Produced the expanded Niceno-Constantinopolitan form" }
+  - { type: precedes, target: ephesus }
+canons:
+  - { number: 1, title: "Reaffirmation", text: "Confirms the faith of Nicaea and anathematizes the heresies opposed to it." }
+citations:
+  - { source: npnf2-14, locator: "Canons of Constantinople" }

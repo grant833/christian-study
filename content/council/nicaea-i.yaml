@@ -1,0 +1,25 @@
+id: nicaea-i
+type: council
+title: "First Council of Nicaea"
+aliases: [Nicaea I, First Ecumenical Council]
+status: draft
+dates: { start: 325, precision: exact }
+places: [nicaea]
+convenedBy: constantine-i
+attendees: [athanasius, constantine-i]
+summary: "First ecumenical council (325); condemned Arius and confessed the Son as homoousios with the Father."
+tags: [ecumenical-council, nicene]
+overview: |
+  Called by Constantine to settle the Arian controversy, Nicaea produced the original Nicene Creed with its
+  key term homoousios ("of one essence"), condemned Arius, and set a common date for Easter.
+relations:
+  - { type: condemned, target: arius, source: socrates-eh }
+  - { type: affirmed, target: homoousion }
+  - { type: affirmed, target: trinity }
+  - { type: precedes, target: constantinople-i }
+canons:
+  - { number: 1, title: "The Creed", text: "Confesses the Son as of one essence (homoousios) with the Father." }
+  - { number: 6, title: "Ancient customs", text: "Recognizes the jurisdiction of Alexandria, Rome, and Antioch over their regions." }
+citations:
+  - { source: npnf2-14, locator: "Canons of Nicaea" }
+  - { source: schaff-creeds, locator: "The Nicene Creed" }

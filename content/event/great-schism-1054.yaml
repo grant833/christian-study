@@ -1,0 +1,18 @@
+id: great-schism-1054
+type: event
+title: "East-West Schism (1054)"
+aliases: [Great Schism]
+status: draft
+dates: { start: 1054, precision: exact }
+places: [constantinople, rome]
+summary: "Mutual excommunications between papal legates and the Patriarch of Constantinople, marking the East-West split."
+tags: [schism]
+overview: |
+  Longstanding differences over papal authority and the filioque, aggravated by liturgical and cultural estrangement,
+  culminated in 1054 when papal legates and Patriarch Michael Cerularius excommunicated one another. Though later
+  historians treat 1054 as symbolic rather than a clean break, it marks the enduring division of Catholic West and Orthodox East.
+relations:
+  - { type: located-in, target: constantinople }
+  - { type: precedes, target: diet-of-worms }
+citations:
+  - { source: schaff-creeds }

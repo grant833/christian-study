@@ -1,0 +1,15 @@
+id: hypostatic-union
+type: doctrine
+title: "Hypostatic union"
+status: draft
+summary: "The doctrine that Christ is one person (hypostasis) in two natures, divine and human, united without confusion."
+tags: [christology, chalcedonian]
+overview: |
+  Against both those who divided Christ (Nestorianism) and those who merged his natures, the Chalcedonian Definition
+  confesses one and the same Son "in two natures, without confusion, change, division, or separation." The two natures
+  concur in one person and one hypostasis.
+perspectives:
+  catholic: { view: "One person in two complete natures, divine and human, per Chalcedon.", sources: [npnf2-14] }
+  orthodox: { view: "One incarnate hypostasis of the Word in two natures, following Cyril and Chalcedon.", sources: [npnf2-14] }
+citations:
+  - { source: npnf2-14, locator: "Definition of Chalcedon" }

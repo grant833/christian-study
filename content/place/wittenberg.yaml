@@ -1,0 +1,8 @@
+id: wittenberg
+type: place
+title: "Wittenberg"
+status: draft
+modernName: "Lutherstadt Wittenberg, Germany"
+coords: { lat: 51.8663, lon: 12.6469 }
+summary: "Saxon town where Luther taught and, in 1517, published the Ninety-Five Theses."
+tags: [place, germany]

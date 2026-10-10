@@ -1,0 +1,16 @@
+id: john-1-1-18
+type: passage
+title: "John 1:1-18 (The Word)"
+status: draft
+reference: "John 1:1-18"
+translation: WEB
+verseText: "In the beginning was the Word, and the Word was with God, and the Word was God. ... And the Word became flesh, and lived among us. We saw his glory, such glory as of the one and only Son of the Father, full of grace and truth."
+summary: "The Johannine prologue identifying the Word (Logos) as God and as made flesh; central to Trinitarian and Christological debate."
+tags: [scripture, christology]
+relations:
+  - { type: affirmed, target: homoousion, note: "Cited by Nicene theologians for the Son's full deity" }
+interpretationNotes: |
+  Nicene theologians read "the Word was God" as affirming the Son's eternal deity against Arian subordinationism, while
+  "the Word became flesh" grounds the Incarnation and the later Christology of Ephesus and Chalcedon.
+citations:
+  - { source: schaff-creeds }

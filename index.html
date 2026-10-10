@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Atlas</title>
+    <meta
+      name="description"
+      content="A personal study atlas of Christian history, doctrine, Scripture, and apologetics."
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#/">Study Atlas</a>
+      <nav class="site-nav" id="site-nav"></nav>
+    </header>
+    <main id="app" class="app">
+      <!-- Views render here. The Reader view is the no-JS-degradable baseline. -->
+      <noscript>
+        <p class="notice">
+          Study Atlas is an interactive atlas and needs JavaScript. The Reader
+          view is designed to be the lightest layer; richer views (graph, 3D,
+          timeline, map) load on demand.
+        </p>
+      </noscript>
+    </main>
+    <footer class="site-footer">
+      <span>Personal study tool · content is sourced and traceable</span>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

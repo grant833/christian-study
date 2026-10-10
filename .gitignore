@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.local
+
+# Generated content artifacts — compiled from /content at build time.
+/public/data/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

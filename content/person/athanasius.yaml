@@ -1,0 +1,23 @@
+id: athanasius
+type: person
+title: "Athanasius of Alexandria"
+aliases: [Athanasius the Great]
+status: draft
+roles: [bishop, theologian]
+dates: { start: 296, end: 373, precision: approx }
+places: [alexandria]
+summary: "Bishop of Alexandria and chief defender of Nicene homoousion against Arianism; author of On the Incarnation."
+tags: [nicene, alexandrian]
+overview: |
+  Present at Nicaea as a young deacon, Athanasius spent his episcopate defending the council's confession that
+  the Son is of one essence with the Father. Exiled five times, he became the symbol of Nicene orthodoxy
+  ("Athanasius against the world") and articulated the logic of salvation in On the Incarnation.
+relations:
+  - { type: opposed, target: arius, source: socrates-eh }
+  - { type: affirmed, target: homoousion }
+  - { type: authored, target: on-the-incarnation }
+  - { type: attended, target: nicaea-i, note: "As a deacon assisting Bishop Alexander" }
+quotes:
+  - { text: "He was made man that we might be made God.", source: npnf2-04, locator: "On the Incarnation, 54" }
+citations:
+  - { source: npnf2-04 }
