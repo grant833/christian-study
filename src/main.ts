@@ -1,9 +1,20 @@
-import { onRoute, type Route } from './core/router.js';
+import { onRoute, searchHref, type Route } from './core/router.js';
 
 const app = document.getElementById('app')!;
 const nav = document.getElementById('site-nav')!;
 
-nav.innerHTML = `<a href="#/">Atlas</a>`;
+nav.innerHTML = `
+  <form id="nav-search" role="search">
+    <input id="nav-q" type="search" placeholder="Search…" aria-label="Search the atlas" autocomplete="off" />
+  </form>
+  <a href="#/">Atlas</a>`;
+
+const navForm = document.getElementById('nav-search') as HTMLFormElement;
+const navQ = document.getElementById('nav-q') as HTMLInputElement;
+navForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  location.hash = searchHref(navQ.value);
+});
 
 // Each view is its own lazy chunk (per the brief: keep bundle size in check).
 async function handle(route: Route): Promise<void> {
@@ -17,6 +28,17 @@ async function handle(route: Route): Promise<void> {
     case 'entity': {
       const { renderReader } = await import('./views/reader.js');
       await renderReader(app, route.slug!);
+      break;
+    }
+    case 'graph': {
+      const { renderGraph } = await import('./views/graph.js');
+      await renderGraph(app, route.slug!);
+      break;
+    }
+    case 'search': {
+      const { renderSearch } = await import('./views/search.js');
+      if (navQ.value !== route.query) navQ.value = route.query ?? '';
+      await renderSearch(app, route.query ?? '');
       break;
     }
     default:

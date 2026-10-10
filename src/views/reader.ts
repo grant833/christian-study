@@ -1,5 +1,5 @@
 import { getEntity } from '../core/data.js';
-import { hrefFor } from '../core/router.js';
+import { hrefFor, graphHref } from '../core/router.js';
 import { escapeHtml, md, formatDates } from '../core/format.js';
 import { getNote, setNote, isBookmarked, toggleBookmark } from '../core/state.js';
 import type { AnyEntity, Backlink, EntityDoc, RelationType, TitleMap } from '../core/types.js';
@@ -188,7 +188,8 @@ function render(doc: EntityDoc): string {
   return `
     <article class="reader">
       <header class="e-head">
-        <p class="kicker"><a href="#/">Atlas</a> › <span class="type">${escapeHtml(e.type)}</span> ${draft}</p>
+        <p class="kicker"><a href="#/">Atlas</a> › <span class="type">${escapeHtml(e.type)}</span> ${draft}
+          <a class="graph-link" href="${graphHref(e.id)}">graph ⤳</a></p>
         <h1>${escapeHtml(e.title)}</h1>
         ${dateStr ? `<p class="dates">${escapeHtml(dateStr)}</p>` : ''}
         ${aliases}

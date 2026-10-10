@@ -44,7 +44,33 @@ code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-si
 }
 .site-footer { position: static; border-top: 1px solid var(--line); border-bottom: none; color: var(--muted); font-size: 0.85rem; }
 .brand { font-weight: 700; font-size: 1.15rem; letter-spacing: 0.01em; color: var(--ink); }
-.site-nav a { margin-left: 1rem; color: var(--muted); }
+.site-nav { display: flex; align-items: center; gap: 0.8rem; }
+.site-nav a { color: var(--muted); }
+#nav-search { margin: 0; }
+#nav-q { padding: 0.35rem 0.7rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); font: inherit; width: 11rem; max-width: 40vw; }
+.graph-link { margin-left: 0.6rem; font-size: 0.85rem; }
+
+/* ---------- Search view ---------- */
+.search-view h1 { font-size: 1.6rem; }
+#s-input { width: 100%; max-width: 32rem; padding: 0.6rem 0.9rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); font: inherit; margin-bottom: 1rem; }
+.results { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+.result a { display: block; padding: 0.6rem 0.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); }
+.result a:hover { border-color: var(--accent); text-decoration: none; }
+.count { color: var(--muted); font-size: 0.9rem; }
+
+/* ---------- Graph view ---------- */
+.graph-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.graph-head h1 { font-size: 1.5rem; margin: 0.3rem 0; }
+.graph-head .sub { color: var(--muted); font-size: 1rem; font-weight: 400; }
+.graph-controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin: 0.6rem 0; padding: 0.6rem 0.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); font-size: 0.9rem; }
+.graph-controls select, .graph-controls input[type="number"] { font: inherit; padding: 0.2rem 0.4rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); width: 5rem; }
+#g-reltypes { border: 1px solid var(--line); border-radius: 6px; padding: 0.2rem 0.6rem 0.4rem; display: flex; flex-wrap: wrap; gap: 0.1rem 0.7rem; align-items: center; }
+#g-reltypes legend { color: var(--muted); font-size: 0.8rem; padding: 0 0.3rem; }
+.chk { white-space: nowrap; }
+.cy { width: 100%; height: 62vh; min-height: 420px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.graph-info { min-height: 2.2rem; margin-top: 0.5rem; }
+.gi-card { display: inline-flex; gap: 0.5rem; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.4rem 0.7rem; }
+.gi-actions { color: var(--muted); }
 
 .app { max-width: var(--maxw); margin: 0 auto; padding: 1.6rem 1.4rem 3rem; }
 .notice, .hint { color: var(--muted); font-size: 0.9rem; font-style: italic; }

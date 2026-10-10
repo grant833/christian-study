@@ -134,6 +134,21 @@ function compile(): boolean {
   };
   writeFileSync(join(OUT_DIR, 'manifest.json'), JSON.stringify(manifest));
 
+  // Full-text search documents (Phase 2). Indexed client-side by MiniSearch.
+  const searchDocs = [...byId.values()].map((le) => {
+    const e = le.entity;
+    return {
+      id: e.id,
+      type: le.type,
+      title: e.title,
+      aliases: e.aliases.join(' '),
+      summary: e.summary,
+      overview: e.overview ?? '',
+      tags: e.tags.join(' '),
+    };
+  });
+  writeFileSync(join(OUT_DIR, 'search.json'), JSON.stringify(searchDocs));
+
   console.log(`✓ compiled ${entities.length} entities → public/data (${Object.keys(byType).length} types)`);
   if (warnings.length) {
     console.warn(`  ${warnings.length} warning(s):`);

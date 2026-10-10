@@ -12,7 +12,14 @@ citation checker, ~40 seed entities around the first world (Councils & Schisms,
 Nicaea I → 1054 → Reformation), and the **Reader** view with depth layers,
 perspectives, citations, quotes, relations, and backlinks.
 
-Next: Phase 2 (neighborhood graph + full-text search), then the first 3D world.
+**Phase 2 — Graph + search (complete):** full-text **Search** (MiniSearch,
+indexed client-side from a generated `search.json`) reachable from the header,
+and a **Graph** view (Cytoscape) showing any entity's neighborhood from the
+compiled per-entity chunks — filterable by relation type and era, with 1–2 hop
+depth and click-to-recenter. Reader ↔ Graph links both ways. Each view is its
+own lazy-loaded bundle.
+
+Next: Phase 3 — the first 3D world (Councils & Schisms), with a guided tour.
 
 ## Quick start
 
