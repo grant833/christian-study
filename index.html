@@ -461,6 +461,11 @@
       if(m===0) return topOfHour(h12,day);
       var label=h12+':'+(m<10?'0':'')+m, mn=VDATA.minutes[label];
       if(mn&&mn.pool&&mn.pool.length) return toV(poolPick(mn.pool,h12,m,day));
+      // No literal chapter:verse exists at this minute (e.g. 2:58 — no book has a chapter 2 with 58 verses).
+      // Hold the nearest earlier verse of the SAME hour, so the chapter still matches the hour instead of
+      // jumping to an unrelated reference. ~47 of 720 minutes land here (2:53–2:59, 3:39–3:51, 4:55–4:59, …).
+      for(var mm=m-1; mm>=1; mm--){ var lbl2=h12+':'+(mm<10?'0':'')+mm, mn2=VDATA.minutes[lbl2]; if(mn2&&mn2.pool&&mn2.pool.length){ var hv=toV(poolPick(mn2.pool,h12,mm,day)); hv.held=true; return hv; } }
+      if(VDATA.top&&VDATA.top[h12]&&VDATA.top[h12].flagship){ var fv=toV(VDATA.top[h12].flagship); fv.held=true; return fv; }
       if(VDATA.fallback&&VDATA.fallback.length){ var g=toV(VDATA.fallback[md(day+h12*60+m,VDATA.fallback.length)]); g.grace=true; return g; }
     }
     // SEED fallback (data not loaded / offline): nearest-earlier among the built-in verses
