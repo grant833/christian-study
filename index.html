@@ -777,7 +777,9 @@
 
   // Load the full verse database (published beside this page). Until it lands the seed list renders; once
   // it's in, re-pick so the engine (rotation / mood / translation / designed :00 / graceful gaps) takes over.
-  fetch('versedata.json').then(function(r){ return r.json(); }).then(function(j){ VDATA=j; VDAY=dayNow(); if(started) reRender(); }).catch(function(){ /* offline / preview → seed list stays */ });
+  // Cache-bust the data so a rebuilt table reaches returning visitors instead of a stale cached copy.
+  // Bump this token whenever versedata.json changes (keep it in step with meta.built).
+  fetch('versedata.json?b=v4').then(function(r){ return r.json(); }).then(function(j){ VDATA=j; VDAY=dayNow(); if(started) reRender(); }).catch(function(){ /* offline / preview → seed list stays */ });
 
   // Re-fit once the real web fonts finish loading (their metrics differ from the fallback, so a verse
   // sized against the fallback could clip once the heavier font swaps in), and again after first paint.
