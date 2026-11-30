@@ -1,0 +1,17 @@
+# Resting Word demo — restingword.com
+# Proprietary content. Automated crawling, scraping, or bulk download is prohibited (see Terms of Service at restingword.com/pages/terms-of-service).
+User-agent: *
+Disallow: /versedata.json
+Disallow: /*.json$
+
+# Block common scraper / AI-training crawlers outright
+User-agent: GPTBot
+Disallow: /
+User-agent: CCBot
+Disallow: /
+User-agent: ClaudeBot
+Disallow: /
+User-agent: Google-Extended
+Disallow: /
+User-agent: Bytespider
+Disallow: /
