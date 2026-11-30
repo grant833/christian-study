@@ -693,7 +693,7 @@
     sRow('sReflect','Themes', (v.th&&v.th.length)?v.th.map(sCap).join('  ·  '):'—', false);
     studyOpen=true; show(study); fitStudy(); requestAnimationFrame(fitStudy); clearTimeout(studyTimer); studyTimer=setTimeout(function(){ if(studyOpen){ studyOpen=false; show(clockface); } },60000);
   }
-  vblock.addEventListener('click',function(e){ e.stopPropagation(); if(started) openStudy(); });
+  vblock.addEventListener('click',function(e){ if(tierCfg().study){ e.stopPropagation(); if(started) openStudy(); } });
   study.addEventListener('click',function(){ clearTimeout(studyTimer); studyOpen=false; show(clockface); });
 
   document.getElementById('randomBtn').addEventListener('click',function(){
