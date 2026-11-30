@@ -303,9 +303,9 @@
 <div class="panel">
   <div class="recipe" id="recipe"></div>
   <div class="bar-actions">
-    <button class="pill" id="liveBtn">▶ Live clock</button>
-    <button class="pill" id="randomBtn">🎲 Surprise me</button>
-    <button class="pill" id="replayBtn">↺ Replay welcome</button>
+    <button class="pill" id="liveBtn">Live clock</button>
+    <button class="pill" id="randomBtn">Surprise me</button>
+    <button class="pill" id="replayBtn">Replay welcome</button>
   </div>
 </div>
 <p class="note">Builder's bar is just for you — the shipped product has none of it. On a real device the clock is always <b>live</b> (the verse matches the actual time); the <b>Live clock</b> button here just lets you preview that instead of the fast cycling demo. The customer only ever sees the on-screen setup, the triple-tap menu, and name editing. Verses are public-domain KJV.</p>
@@ -617,7 +617,7 @@
   // the engine picking each verse; each full loop advances the rotation day so you can watch 3:16 change.
   function demoStep(){ var tm=DEMOTOUR[ti], h=tm[0], m=tm[1]; curVerse=pickVerse(h,m,VDAY); renderTime(h,m,0,true,demoPM?'PM':'AM',false); setDate(); showVerse(curVerse); }
 
-  function syncLiveBtn(){ var b=document.getElementById('liveBtn'); if(!b) return; var on=device.dataset.live==='on'; b.classList.toggle('on',on); b.innerHTML=(on?'● Live clock':'▶ Live clock'); }
+  function syncLiveBtn(){ var b=document.getElementById('liveBtn'); if(!b) return; var on=device.dataset.live==='on'; b.classList.toggle('on',on); b.innerHTML='Live clock'; }
   function applyMode(){ if(!started) return; syncLiveBtn();
     if(device.dataset.live==='on'){ liveTick(); curVerse=liveVerseNow(); showVerse(curVerse); }
     else { demoPM=(new Date()).getHours()>=12; demoStep(); }
