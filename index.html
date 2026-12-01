@@ -109,8 +109,8 @@
   .time{font-family:var(--f-time); font-weight:var(--tw); font-size:var(--time-size); letter-spacing:.015em; line-height:1; color:var(--fg)}
   .time .cap{font-size:.32em; font-weight:500; letter-spacing:.1em; vertical-align:.14em; margin-left:.32em; color:var(--sub)}
   .time .sec{font-size:.4em; color:var(--sub); margin-left:.14em; font-weight:300; vertical-align:.12em; letter-spacing:.01em}
-  .time .cln{animation:breathe 2s ease-in-out infinite}
-  @keyframes breathe{0%,100%{opacity:1}50%{opacity:.35}}
+  .time .cln{animation:breathe 3s ease-in-out infinite}
+  @keyframes breathe{0%,100%{opacity:1}50%{opacity:.42}}
   .rule{width:7cqw; height:1px; background:var(--acc); opacity:.5; margin:4cqw 0 3.8cqw}
   .vblock{transition:opacity .8s ease; max-width:90%; display:flex; flex-direction:column; align-items:center; cursor:pointer}
   .vblock.out{opacity:0}
@@ -623,7 +623,15 @@
   }
   function showVerse(v){ vblock.classList.add('out'); setTimeout(function(){ verseEl.textContent=v.t; refEl.textContent=v.ref; fitVerse(); vblock.classList.remove('out'); },820); }
   function matchShow(i){ var v=clockVerses[i]; renderTime(v.h,v.m,0,false,'',false); setDate(); showVerse(v); }
-  function liveTick(){ var d=new Date(),h=d.getHours(),m=d.getMinutes(),s=d.getSeconds(); var showSec=device.dataset.sec==='on'; var ap=h<12?'AM':'PM', hh=h%12||12; renderTime(hh,m,s,true,ap,showSec); setDate(); }
+  var lastClockKey='';
+  function liveTick(){ var d=new Date(),h=d.getHours(),m=d.getMinutes(),s=d.getSeconds(); var showSec=device.dataset.sec==='on'; var ap=h<12?'AM':'PM', hh=h%12||12;
+    var key=hh+'|'+m+'|'+ap+'|'+showSec;
+    if(key===lastClockKey){ // same minute & format: touch ONLY the seconds, never rebuild the colon, so its slow fade runs uninterrupted
+      if(showSec){ var se=timeEl.querySelector('.sec'); if(se) se.textContent=':'+((s<10?'0':'')+s); }
+      setDate(); return;
+    }
+    lastClockKey=key; renderTime(hh,m,s,true,ap,showSec); setDate();
+  }
   // In LIVE mode the verse is BOUND TO THE CLOCK: pick the verse whose chapter:verse matches
   // the current time (nearest-earlier until an exact match exists), and swap it only when the
   // matched verse actually changes — never on a decorative timer.
@@ -642,7 +650,7 @@
   function demoStep(){ var tm=DEMOTOUR[ti], h=tm[0], m=tm[1]; curVerse=pickVerse(h,m,VDAY); renderTime(h,m,0,true,demoPM?'PM':'AM',false); setDate(); showVerse(curVerse); }
 
   function syncLiveBtn(){ var b=document.getElementById('liveBtn'); if(!b) return; var on=device.dataset.live==='on'; b.classList.toggle('on',on); b.innerHTML='Live clock'; }
-  function applyMode(){ if(!started) return; syncLiveBtn();
+  function applyMode(){ if(!started) return; syncLiveBtn(); lastClockKey='';
     if(device.dataset.live==='on'){ liveTick(); curVerse=liveVerseNow(); showVerse(curVerse); }
     else { demoPM=(new Date()).getHours()>=12; demoStep(); }
   }
