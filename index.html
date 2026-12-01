@@ -117,10 +117,15 @@
   .ref{margin-top:3cqw; font-size:2cqw; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--acc)}
   .mark{position:absolute; bottom:4.5cqw; right:5cqw; font-size:3cqw; color:var(--acc); opacity:0; transition:opacity .4s ease; font-family:Georgia,serif}
   .device[data-mark="on"] .mark{opacity:.55}
-  .greeting{position:absolute; top:2.5cqw; left:0; right:0; font-size:2cqw; letter-spacing:.14em; text-transform:uppercase; color:var(--sub); opacity:0; transition:opacity 1s ease}
+  .greeting{position:absolute; top:3cqw; left:0; right:0; box-sizing:border-box; padding:0 8%; text-align:center; font-size:2cqw; letter-spacing:.14em; text-transform:uppercase; color:var(--sub); opacity:0; transition:opacity 1s ease}
   .greeting.show{opacity:1}
   /* quote dedicates its top band to the reference, so the transient startup greeting is suppressed there */
   .device[data-layout="quote"] .greeting{display:none}
+  /* Name placement adapts to each layout's composition so it always sits cleanly — never jammed against
+     the bezel (left-aligned layouts) or centred on top of the time (corner's top-right clock). */
+  .device[data-layout="editorial"] .greeting{text-align:left; padding-left:11%}
+  .device[data-layout="sidebar"] .greeting{text-align:left; padding-left:7%; right:auto; max-width:42%}
+  .device[data-layout="corner"] .greeting{text-align:left; right:40%}
   /* taphint lives in its own reserved bottom band: always centred, padded off both edges and the corner mark, independent of the layout's text-align */
   .taphint{position:absolute; bottom:3cqw; left:0; right:0; text-align:center; padding:0 11cqw; font-size:1.7cqw; letter-spacing:.1em; color:var(--sub); opacity:0; transition:opacity .6s ease}
   .taphint.show{opacity:.8}
