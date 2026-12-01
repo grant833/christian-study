@@ -126,8 +126,8 @@
   .taphint.show{opacity:.8}
 
   /* Welcome — FIXED brand colors, identical on every unit, independent of the chosen palette */
-  #welcome{--fg:#ffeede; --sub:rgba(255,238,222,.6); --acc:#e0b24a; --c1:#1a0b12; color:var(--fg);
-    background:radial-gradient(120% 120% at 50% 15%, #4a1f2b 0%, #1a0b12 74%)}
+  #welcome{--fg:#2c2822; --sub:rgba(44,40,34,.58); --acc:#96742e; --c1:#efe7d8; color:var(--fg);
+    background:radial-gradient(130% 120% at 50% 12%, #f4eee2 0%, #e6ddcb 76%)} /* neutral Stone brand ground: warm parchment, charcoal text, brass accent */
   .welcome .w-mark{font-size:2.1cqw; letter-spacing:.26em; text-transform:uppercase; color:var(--acc); font-weight:600; margin-bottom:3cqw}
   .welcome h2{font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; font-size:7.4cqw; margin:0 0 2cqw; line-height:1.1}
   .welcome .sub{font-size:2.4cqw; color:var(--sub); margin:0 0 5cqw; max-width:72%; line-height:1.5}
@@ -266,6 +266,7 @@
         <p class="sb">Triple-tap anytime to open this.</p>
         <div class="pickers" id="settingsPickers"></div>
         <div class="sheet-actions">
+          <button class="btn btn-ghost" id="shuffleBtn">Shuffle</button>
           <button class="btn btn-ghost" id="resetBtn">Reset display</button>
           <button class="btn btn-primary" id="doneBtn">Done</button>
         </div>
@@ -306,7 +307,7 @@
   <div class="recipe" id="recipe"></div>
   <div class="bar-actions">
     <button class="pill" id="liveBtn">Live clock</button>
-    <button class="pill" id="randomBtn">Surprise me</button>
+    <button class="pill" id="randomBtn">Shuffle</button>
     <button class="pill" id="replayBtn">Replay welcome</button>
   </div>
 </div>
@@ -713,6 +714,16 @@
     device.dataset.live='off'; // keep Surprise in the cycling demo so it never looks "stuck"
     refreshAll(); updateRecipe(); save();
     if(started){ applyMode(); requestAnimationFrame(fitVerse); } // applyMode re-syncs the demo verse; re-fit for the new layout/font/extras
+  });
+  // Customer-facing Shuffle inside Settings: rolls a fresh look using ONLY the options this tier includes,
+  // then re-fits the open sheet so the new selections show as active. Keeps the Settings panel open.
+  document.getElementById('shuffleBtn').addEventListener('click',function(){
+    var T=tierCfg();
+    OPTIONS.forEach(function(o){ var vals=(T.vals&&T.vals[o.key])?o.vals.filter(function(v){return T.vals[o.key].indexOf(v[0])>=0;}):o.vals; device.dataset[o.key]=vals[Math.floor(Math.random()*vals.length)][0]; }); // tier-gated: never an option from another tier
+    TOGGLES.forEach(function(t){ device.dataset[t[0]]=Math.random()<0.5?'on':'off'; });
+    refreshAll(); updateRecipe(); save();
+    if(started) applyMode();
+    requestAnimationFrame(function(){ fitSheet(settings); });
   });
   // Personalization: dedication text + life-verse selects (delegated, since the sheet is re-rendered)
   document.addEventListener('input',function(e){
