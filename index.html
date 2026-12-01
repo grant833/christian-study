@@ -241,7 +241,7 @@
         <h3>Make it yours</h3>
         <p class="sb">Pick a look — you can change it anytime.</p>
         <div class="pickers" id="setupPickers"></div>
-        <div class="sheet-actions"><button class="btn btn-primary" id="startBtn">Start my display</button></div>
+        <div class="sheet-actions"><button class="btn btn-ghost" id="shuffleSetupBtn">Shuffle</button><button class="btn btn-primary" id="startBtn">Start my display</button></div>
       </div>
       <!-- 3. Clock -->
       <div class="layer clockface hidden" id="clockface">
@@ -715,16 +715,19 @@
     refreshAll(); updateRecipe(); save();
     if(started){ applyMode(); requestAnimationFrame(fitVerse); } // applyMode re-syncs the demo verse; re-fit for the new layout/font/extras
   });
-  // Customer-facing Shuffle inside Settings: rolls a fresh look using ONLY the options this tier includes,
-  // then re-fits the open sheet so the new selections show as active. Keeps the Settings panel open.
-  document.getElementById('shuffleBtn').addEventListener('click',function(){
+  // Customer-facing Shuffle (both the first-run "Make it yours" sheet and the triple-tap Settings):
+  // rolls a fresh look using ONLY the options this tier includes, then re-fits the open sheet so the
+  // new selections show as active. Keeps the current sheet open.
+  function shuffleLook(sheetEl){
     var T=tierCfg();
     OPTIONS.forEach(function(o){ var vals=(T.vals&&T.vals[o.key])?o.vals.filter(function(v){return T.vals[o.key].indexOf(v[0])>=0;}):o.vals; device.dataset[o.key]=vals[Math.floor(Math.random()*vals.length)][0]; }); // tier-gated: never an option from another tier
     TOGGLES.forEach(function(t){ device.dataset[t[0]]=Math.random()<0.5?'on':'off'; });
     refreshAll(); updateRecipe(); save();
     if(started) applyMode();
-    requestAnimationFrame(function(){ fitSheet(settings); });
-  });
+    requestAnimationFrame(function(){ if(sheetEl) fitSheet(sheetEl); });
+  }
+  var shufSet=document.getElementById('shuffleBtn'); if(shufSet) shufSet.addEventListener('click',function(){ shuffleLook(settings); });
+  var shufSetup=document.getElementById('shuffleSetupBtn'); if(shufSetup) shufSetup.addEventListener('click',function(){ shuffleLook(setup); });
   // Personalization: dedication text + life-verse selects (delegated, since the sheet is re-rendered)
   document.addEventListener('input',function(e){
     if(!e.target) return;
