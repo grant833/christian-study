@@ -212,7 +212,7 @@
 <div class="head">
   <span class="eyebrow">Style studio · playground</span>
   <h1>Design your verse display</h1>
-  <p>The <b>Welcome</b> screen uses fixed brand colors and only appears on first setup. After that the device boots straight to the clock; a hidden <b>triple-tap</b> reopens Settings, where colors, layout, and <b>your name</b> can all be changed. Reload the page to see it remember your setup.</p>
+  <p>The <b>Welcome</b> screen uses fixed brand colors and only appears on first setup. On the real device it then boots straight to the clock; a hidden <b>triple-tap</b> reopens Settings, where colors, layout, and <b>your name</b> can all be changed. This demo reopens the Welcome screen on every reload so you can replay the first-run flow.</p>
 </div>
 
 <div class="tier-tabs" id="tierTabs">
@@ -809,7 +809,7 @@
   if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ if(started) fitVerse(); refitOpenSheets(); }); }
   window.addEventListener('load', function(){ if(started) requestAnimationFrame(fitVerse); });
 
-  // Restore a prior setup on reload — simulates "Welcome appears once"
+  // Always open on the Welcome screen — every page load / refresh restarts the first-run flow.
   (function(){
     // Allowed values, derived from OPTIONS, so a corrupted or tampered store can never leave the
     // device unstyled or in an unknown state — any unrecognised value is ignored and the default stands.
@@ -818,27 +818,21 @@
     var ONOFF={on:1,off:1};
     try{
       var c=JSON.parse(localStorage.getItem('vd_cfg')||'null');
-      if(c && c.done){
+      if(c){ // carry over the saved LOOK so the style persists, but always open on Welcome (not the clock)
         if(c.p&&ALLOW.palette[c.p]) device.dataset.palette=c.p;
         if(c.l&&ALLOW.layout[c.l]) device.dataset.layout=c.l;
         if(c.t&&ALLOW.type[c.t]) device.dataset.type=c.t;
         if(c.b&&ALLOW.bg[c.b]) device.dataset.bg=c.b;
         if(ONOFF[c.date]) device.dataset.date=c.date; if(ONOFF[c.sec]) device.dataset.sec=c.sec;
-        if(ONOFF[c.mark]) device.dataset.mark=c.mark; if(ONOFF[c.live]) device.dataset.live=c.live;
+        if(ONOFF[c.mark]) device.dataset.mark=c.mark;
         var RD={kjv:1,web:1}; if(RD[c.r]) device.dataset.reading=c.r;
         var MO={none:1,comfort:1,peace:1,strength:1,gratitude:1,hope:1,love:1,faith:1,wisdom:1,guidance:1}; if(MO[c.mo]) device.dataset.mood=c.mo;
-        userName=(typeof c.name==='string'?c.name:'').slice(0,24);
-        if(typeof c.ded==='string') dedication=c.ded.slice(0,60);
         if(c.lv==='none'||LIFEVERSES[+c.lv]) lifeVerse=c.lv;
         if(c.lt==='off'||LIFETIMEMAP[c.lt]) lifeTime=c.lt;
         refreshAll(); updateRecipe();
-        started=true; show(clockface); applyMode();
       }
     }catch(e){}
-    if(!started){ // Studio preview: boot straight into the running demo clock so the time<->verse match is visible at once; "Replay welcome" still shows the first-run flow
-      started=true; show(clockface); applyMode();
-      taphint.classList.add('show'); setTimeout(function(){ taphint.classList.remove('show'); },5200);
-    }
+    started=false; show(welcome); // ALWAYS start on Welcome, on every load and refresh
   })();
 })();
 </script>
