@@ -1,5 +1,6 @@
 <!doctype html>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{document.documentElement.dataset.theme='light'}catch(e){}</script>
 <style>:root{--stage:#f2ede7!important;--stage-edge:#f2ede7!important}</style>
 
@@ -186,6 +187,13 @@
   .pill:hover{border-color:var(--accent)}
   .pill.on{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600}
   .note{margin-top:16px; font-size:.78rem; color:var(--muted); text-align:center; max-width:620px; line-height:1.5}
+  /* ---- Mobile: a 16/10 device is a short strip on a phone, which shrinks the settings sheet to an
+     untappable size. Give the device more height on small screens so the clock and the controls stay
+     legible, and let the builder bar wrap. ---- */
+  @media (max-width:640px){
+    .device.tall{aspect-ratio:3/4}  /* sheets + welcome only; the clock keeps its 16/10 landscape shape */
+    .bar-actions{flex-wrap:wrap; justify-content:center}
+  }
   /* tier preview tabs — Studio only, never shown on the device */
   .tier-tabs{display:inline-flex; gap:4px; background:var(--panel); border:1px solid var(--ctrl-line); border-radius:999px; padding:4px}
   .tier-tab{position:relative; font-family:Inter,sans-serif; font-size:.84rem; font-weight:500; padding:8px 20px; border-radius:999px; border:none; background:transparent; color:var(--muted); cursor:pointer; transition:all .16s ease; display:inline-flex; align-items:center; gap:8px}
@@ -660,6 +668,7 @@
   });
 
   function show(layer){ [welcome,setup,clockface,settings,study].forEach(function(l){ l.classList.toggle('hidden', l!==layer); });
+    device.classList.toggle('tall', layer!==clockface); // on phones the sheets + welcome get a taller frame for legibility; the clock stays landscape (the real product shape)
     if(layer===setup||layer===settings) requestAnimationFrame(function(){ fitSheet(layer); requestAnimationFrame(function(){ fitSheet(layer); }); }); } // double-rAF so the 2-column layout settles before the final fit
   function showGreeting(){ if(userName){ greeting.textContent='Grace & peace, '+userName; greeting.classList.add('show'); setTimeout(function(){greeting.classList.remove('show');},4500); } }
   function enterClock(){
