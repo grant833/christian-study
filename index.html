@@ -476,8 +476,8 @@
       var label=h12+':'+(m<10?'0':'')+m, mn=VDATA.minutes[label];
       if(mn&&mn.pool&&mn.pool.length) return toV(poolPick(mn.pool,h12,m,day));
       // No literal chapter:verse exists at this minute. With the curated table completed, the only
-      // minutes without a pool are the ~25 where NO book has that chapter:verse (e.g. 5:55, 11:59).
-      // They cluster at the end of an hour (5:49–5:59 is 11 in a row), so holding one verse would
+      // minutes without a pool are 32: the 25 where NO book has that chapter:verse (e.g. 5:55, 11:59),
+      // plus 7 (2:53–2:59) where only genealogies/census exist. They cluster at an hour’s end, so holding one verse would
       // freeze the display for many minutes. There is no verse to honor, so show a curated beloved
       // verse "for this moment," rotated by day+minute so a run never repeats (15 verses > longest run).
       if(VDATA.fallback&&VDATA.fallback.length){ var g=toV(VDATA.fallback[md(day+h12*60+m,VDATA.fallback.length)]); g.grace=true; return g; }
