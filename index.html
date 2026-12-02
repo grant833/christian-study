@@ -191,7 +191,9 @@
      untappable size. Give the device more height on small screens so the clock and the controls stay
      legible, and let the builder bar wrap. ---- */
   @media (max-width:640px){
-    .device.tall{aspect-ratio:3/4}  /* sheets + welcome only; the clock keeps its 16/10 landscape shape */
+    /* The device keeps its 16/10 landscape shape on phones too — the whole UI is sized in
+       container-width (cqw) units, so every screen (welcome, settings, clock) looks identical
+       to desktop, just smaller. No portrait reflow. */
     .bar-actions{flex-wrap:wrap; justify-content:center}
   }
   /* tier preview tabs — Studio only, never shown on the device */
