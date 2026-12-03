@@ -457,6 +457,40 @@
     var step=1; for(var s=0;s<L-1;s++){ var cand=1+md(seed+s, L-1); if(gcd(cand,L)===1){ step=cand; break; } }
     return p[ md(seed + day*step, L) ];
   }
+  // --- Anti-repeat (added) ---------------------------------------------------------------------
+  // A premium always-on clock that reads John 3:29 -> John 3:30 -> John 3:31 looks broken even when
+  // every verse is literally correct. So a minute's pick is rotated off any book shown in the
+  // previous 1-2 minutes of the same day. Still fully stateless/deterministic: derived only from the
+  // day number and the neighbouring minutes, so every device agrees without storing anything.
+  function filtPool(pool){
+    var mood=device.dataset.mood;
+    if(mood&&mood!=='none'){ var f=pool.filter(function(e){return e.th&&e.th.indexOf(mood)>=0;}); if(f.length) return f; }
+    return pool;
+  }
+  function poolOrder(p,h,m,day){ // the pool walked in its stable per-minute rotation; out[0] == base pick
+    var L=p.length; if(L<=1) return p.slice();
+    var slot=h*60+m, seed=md(slot*2654435761 + 1013904223, 1000003);
+    var step=1; for(var s=0;s<L-1;s++){ var cand=1+md(seed+s, L-1); if(gcd(cand,L)===1){ step=cand; break; } }
+    var start=md(seed + day*step, L), out=[];
+    for(var i=0;i<L;i++) out.push(p[ md(start + i*step, L) ]);
+    return out;
+  }
+  function entryAt(h,m,day){ // chosen entry; resolves minutes 1..m of this hour in order so each one
+    // avoids the book ACTUALLY shown in the previous 1-2 minutes. O(m), stateless, entry-point independent.
+    var mn=VDATA.minutes[h+':'+(m<10?'0':'')+m];
+    if(!mn||!mn.pool||!mn.pool.length) return null;
+    var chosen=[];
+    for(var mm=1; mm<=m; mm++){
+      var cmn=VDATA.minutes[h+':'+(mm<10?'0':'')+mm];
+      if(!cmn||!cmn.pool||!cmn.pool.length){ chosen[mm]=null; continue; }
+      var ordered=poolOrder(filtPool(cmn.pool),h,mm,day), recent={};
+      for(var b=1;b<=2;b++){ var pe=chosen[mm-b]; if(pe&&pe.bk) recent[pe.bk]=1; }
+      var pick=ordered[0];
+      for(var i=0;i<ordered.length;i++){ if(!recent[ordered[i].bk]){ pick=ordered[i]; break; } }
+      chosen[mm]=pick;
+    }
+    return chosen[m];
+  }
   function topOfHour(h,day){
     var mode=md(day+h,4), t=(VDATA.top&&VDATA.top[h])||{};
     if(mode===0 && t.flagship) return toV(t.flagship);               // flagship verse of the hour
@@ -470,7 +504,7 @@
     if(VDATA){
       if(m===0) return topOfHour(h12,day);
       var label=h12+':'+(m<10?'0':'')+m, mn=VDATA.minutes[label];
-      if(mn&&mn.pool&&mn.pool.length) return toV(poolPick(mn.pool,h12,m,day));
+      if(mn&&mn.pool&&mn.pool.length) return toV(entryAt(h12,m,day));
       // No literal chapter:verse exists at this minute. With the curated table completed, the only
       // minutes without a pool are 32: the 25 where NO book has that chapter:verse (e.g. 5:55, 11:59),
       // plus 7 (2:53–2:59) where only genealogies/census exist. They cluster at an hour’s end, so holding one verse would
