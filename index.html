@@ -649,7 +649,8 @@
   var demoPM=false;
   // DEMO clock — walks a curated tour of times (marquee verses, high-minute wins, a :00 moment) every 10s,
   // the engine picking each verse; each full loop advances the rotation day so you can watch 3:16 change.
-  function demoStep(){ var tm=DEMOTOUR[ti], h=tm[0], m=tm[1]; curVerse=pickVerse(h,m,VDAY); renderTime(h,m,0,true,demoPM?'PM':'AM',false); setDate(); showVerse(curVerse); }
+  function renderDemoTime(){ var tm=DEMOTOUR[ti]; renderTime(tm[0],tm[1],new Date().getSeconds(),true,demoPM?'PM':'AM',device.dataset.sec==='on'); setDate(); }
+  function demoStep(){ var tm=DEMOTOUR[ti]; curVerse=pickVerse(tm[0],tm[1],VDAY); renderDemoTime(); showVerse(curVerse); }
 
   function syncLiveBtn(){ var b=document.getElementById('liveBtn'); if(!b) return; var on=device.dataset.live==='on'; b.classList.toggle('on',on); b.innerHTML='Live clock'; }
   function applyMode(){ if(!started) return; syncLiveBtn(); lastClockKey='';
@@ -661,6 +662,8 @@
   setInterval(function(){ if(!started || device.dataset.live!=='on') return; liveTick(); if(studyOpen) return; dailyDedication(dayNow()); var nv=liveVerseNow(); if(!curVerse||nv.ref!==curVerse.ref){ curVerse=nv; showVerse(nv); } },1000);
   // Demo clock: ONLY when NOT live — advance the tour every 10s; each wrap bumps the rotation day + AM/PM.
   setInterval(function(){ if(!started||studyOpen||device.dataset.live==='on') return; ti=(ti+1)%DEMOTOUR.length; if(ti===0){ VDAY++; demoPM=!demoPM; dailyDedication(VDAY); } demoStep(); },10000);
+  // Demo seconds: tick the seconds span when Seconds is on in demo/cycle mode, so the preview matches the Settings toggle (and the real live device).
+  setInterval(function(){ if(!started||studyOpen||device.dataset.live==='on'||device.dataset.sec!=='on') return; var se=timeEl.querySelector('.sec'); if(se){ var s=new Date().getSeconds(); se.textContent=':'+(s<10?'0':'')+s; } },1000);
 
   function updateRecipe(){ var d=device.dataset; recipeEl.innerHTML='Style: <b>'+titles[d.palette]+'</b> · <b>'+titles[d.layout]+'</b> · <b>'+titles[d.type]+'</b> · <b>'+titles[d.bg]+'</b> · matte black frame'; }
   function refreshAll(){
@@ -669,7 +672,7 @@
   }
   function save(){ try{ localStorage.setItem('vd_cfg', JSON.stringify({done:started,p:device.dataset.palette,l:device.dataset.layout,t:device.dataset.type,b:device.dataset.bg,date:device.dataset.date,sec:device.dataset.sec,mark:device.dataset.mark,live:device.dataset.live,r:device.dataset.reading,mo:device.dataset.mood,name:userName,ded:dedication,lv:lifeVerse,lt:lifeTime})); }catch(e){} }
   function setAttr(k,v){ device.dataset[k]=v; refreshAll(); updateRecipe(); save(); if(started) requestAnimationFrame(fitVerse); }
-  function toggleAttr(k){ var on=device.dataset[k]!=='on'; device.dataset[k]=on?'on':'off'; if(k==='live') applyMode(); else if(device.dataset.live==='on') liveTick(); refreshAll(); save(); if(started) requestAnimationFrame(fitVerse); }
+  function toggleAttr(k){ var on=device.dataset[k]!=='on'; device.dataset[k]=on?'on':'off'; if(k==='live') applyMode(); else if(started){ if(device.dataset.live==='on') liveTick(); else renderDemoTime(); } refreshAll(); save(); if(started) requestAnimationFrame(fitVerse); }
   window.addEventListener('resize', function(){ requestAnimationFrame(function(){ if(started) fitVerse(); if(studyOpen) fitStudy(); if(!setup.classList.contains('hidden')) fitSheet(setup); if(!settings.classList.contains('hidden')) fitSheet(settings); }); });
 
   document.addEventListener('click',function(e){
