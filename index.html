@@ -158,7 +158,7 @@
   .tzsetup h2{font-size:3.9cqw; margin:0 0 .9cqw}
   .tzsetup .sub{font-size:1.65cqw; margin:0 0 1.8cqw; max-width:76%}
   .tzsetup .w-mark{font-size:1.75cqw; margin-bottom:1.5cqw}
-  .tzsetup .tzlist{display:flex; flex-direction:column; gap:.9cqw; width:100%; max-width:48cqw; margin:.4cqw auto .8cqw; max-height:50cqw; overflow-y:auto; scrollbar-width:none; -ms-overflow-style:none;
+  .tzsetup .tzlist{display:flex; flex-direction:column; gap:.9cqw; width:100%; max-width:48cqw; margin:.4cqw auto .8cqw; max-height:min(50cqw,46vh); min-height:min(24vh,150px); overflow-y:auto; scrollbar-width:none; -ms-overflow-style:none;
     -webkit-mask-image:linear-gradient(to bottom, #000 90%, transparent 100%); mask-image:linear-gradient(to bottom, #000 90%, transparent 100%)} /* hidden scrollbar; the soft bottom fade + a half-visible row signal there's more to scroll */
   .tzsetup .tzlist::-webkit-scrollbar{display:none}
   .tzsetup .tz-opt{flex:0 0 auto; font-family:Inter,sans-serif; font-size:1.5cqw; padding:.95cqw 2.2cqw; border-radius:999px; border:1px solid color-mix(in srgb,var(--fg) 16%,transparent); background:transparent; color:color-mix(in srgb,var(--fg) 88%,transparent); cursor:pointer; text-align:center; transition:background .15s ease,border-color .15s ease,color .15s ease}
@@ -214,9 +214,6 @@
   /* --sfit scales ALL type + spacing together so the panel fits the screen with no scroll, however long the passage */
   .study{--sfit:1; align-items:stretch; justify-content:center; padding:5.5% 8%; overflow:hidden; gap:calc(1.6cqw * var(--sfit)); text-align:left; background:color-mix(in srgb, var(--c1) 94%, #000)}
   .study .s-ref{font-size:calc(2.3cqw * var(--sfit)); letter-spacing:.2em; text-transform:uppercase; color:var(--acc); font-weight:600; text-align:center}
-  .study .s-word{font-family:Georgia,serif; font-size:calc(7cqw * var(--sfit)); color:var(--fg); text-align:center; line-height:1}
-  .study .s-tr{font-size:calc(2.3cqw * var(--sfit)); color:var(--sub); text-align:center; font-style:italic; margin-top:.4cqw}
-  .study .s-gloss{font-size:calc(2.5cqw * var(--sfit)); color:var(--fg); text-align:center; max-width:82%; margin:1.2cqw auto 0; line-height:1.4}
   .study .s-rows{display:flex; flex-direction:column; gap:calc(1.8cqw * var(--sfit)); margin-top:calc(2cqw * var(--sfit))}
   .study .s-row .h{font-size:calc(1.6cqw * var(--sfit)); letter-spacing:.14em; text-transform:uppercase; color:var(--sub); font-weight:600; display:block; margin-bottom:calc(.3cqw * var(--sfit))}
   .study .s-row .b{font-size:calc(2.5cqw * var(--sfit)); color:var(--fg); line-height:1.45}
@@ -239,17 +236,13 @@
     .bar-actions{flex-wrap:wrap; justify-content:center}
   }
   /* tier preview tabs — Studio only, never shown on the device */
-  .tier-tabs{display:inline-flex; gap:4px; background:var(--panel); border:1px solid var(--ctrl-line); border-radius:999px; padding:4px}
-  .tier-tab{position:relative; font-family:Inter,sans-serif; font-size:.84rem; font-weight:500; padding:8px 20px; border-radius:999px; border:none; background:transparent; color:var(--muted); cursor:pointer; transition:all .16s ease; display:inline-flex; align-items:center; gap:8px}
-  .tier-tab:hover{color:var(--ink)}
-  .tier-tab.active{background:var(--ctrl-active); color:var(--ctrl-active-fg)}
   .tier-badge{font-size:.6rem; text-transform:uppercase; letter-spacing:.05em; font-weight:700; background:var(--accent); color:#221a08; padding:2px 7px; border-radius:999px}
   .tier-cap{font-size:.72rem; color:var(--muted); text-align:center; margin:8px 0 2px}
   /* Heirloom premium wood frame + engraved nameplate on the bezel */
   .device[data-tier="heirloom"]{background:linear-gradient(135deg,#6f4d2c,#3b2715 55%,#573a1f)}
   .engraving{position:absolute; left:0; right:0; bottom:.45%; text-align:center; font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(8px,1.15vw,14px); letter-spacing:.32em; color:#c9ad73; opacity:.9; text-shadow:0 1px 1px rgba(0,0,0,.55), 0 -1px 0 rgba(255,255,255,.12); pointer-events:none}
   .device:not([data-tier="heirloom"]) .engraving{display:none}
-  /* personalization controls (Plus/Heirloom): dedication + life-verse selects */
+  /* personalization controls: life-verse selects */
   /* custom dropdown (matches the pill aesthetic; native selects render OS popups that look off) */
   .cdd{position:relative; display:inline-block; max-width:100%}
   .cdd-trigger{font-family:Inter,sans-serif; font-size:calc(1.9cqw * var(--setfit)); padding:calc(1cqw * var(--setfit)) calc(2.1cqw * var(--setfit)); border-radius:999px; border:1px solid color-mix(in srgb,var(--fg) 26%,transparent); background:transparent; color:var(--fg); cursor:pointer; display:inline-flex; align-items:center; gap:1.2cqw}
@@ -259,11 +252,6 @@
   .cdd.open .cdd-list{display:block}
   .cdd-opt{display:block; width:100%; text-align:left; font-family:Inter,sans-serif; font-size:calc(1.8cqw * var(--setfit)); padding:calc(.85cqw * var(--setfit)) calc(1.5cqw * var(--setfit)); border-radius:1cqw; border:none; background:transparent; color:var(--fg); cursor:pointer; white-space:nowrap}
   .cdd-opt:hover,.cdd-opt.sel{background:color-mix(in srgb,var(--fg) 14%,transparent)}
-  /* dedication intro — a quiet keepsake moment on power-on */
-  .dedic-overlay{position:absolute; inset:0; z-index:15; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:9%; background:var(--c1); opacity:0; pointer-events:none; transition:opacity .9s ease}
-  .dedic-overlay.show{opacity:1}
-  .dedic-overlay .ded-mark{font-size:3cqw; color:var(--acc); letter-spacing:.2em; margin-bottom:2.6cqw}
-  .dedic-overlay .ded-text{font-family:var(--f-verse); font-weight:var(--vw); font-size:clamp(3cqw,5cqw,6cqw); color:var(--fg); line-height:1.32; max-width:82%}
 </style>
 <style>
   /* KIOSK / DEVICE MODE: fill the screen with the live clock, hide all demo chrome, square off the mockup bezel. */
@@ -371,11 +359,6 @@
       <!-- 5. Verse study (tap the verse) -->
       <div class="layer study hidden" id="study">
         <div class="s-ref" id="sRef"></div>
-        <div id="sOrig">
-          <div class="s-word" id="sWord"></div>
-          <div class="s-tr" id="sTr"></div>
-          <div class="s-gloss" id="sGloss"></div>
-        </div>
         <div class="s-rows">
           <div class="s-row"><span class="h">Cross-reference</span><div class="b" id="sXref"></div></div>
           <div class="s-row"><span class="h">Context</span><div class="b" id="sContext"></div></div>
@@ -383,7 +366,6 @@
         </div>
         <button class="btn btn-primary s-close" id="studyClose">Close</button>
       </div>
-      <div class="dedic-overlay" id="dedicOverlay"><div class="ded-mark">✦</div><div class="ded-text" id="dedicText"></div></div>
     </div>
     <div class="engraving" id="engraving"></div>
   </div>
@@ -434,38 +416,6 @@
   ];
   clockVerses.sort(function(a,b){return (a.h*60+a.m)-(b.h*60+b.m);});
 
-  // Tap-to-go-deeper content (original language, cross-ref, context, reflection)
-  var deep={
-    "John 1:1":{word:"λόγος",tr:"logos",gloss:"‘Word’ — the eternal, personal self-expression of God",xref:"Genesis 1:1 — ‘In the beginning God…’",context:"John’s prologue deliberately echoes Genesis.",reflect:"Christ is God’s final Word to us."},
-    "Joshua 1:9":{word:"חֲזַק",tr:"chazaq",gloss:"‘be strong’ — take firm hold, be resolute",xref:"Deuteronomy 31:6",context:"God’s charge to Joshua as Israel enters the land without Moses.",reflect:"Courage rests on God’s presence, not our odds."},
-    "Luke 1:37":{word:"ῥῆμα",tr:"rhēma",gloss:"‘word’ — no word from God will be void of power",xref:"Genesis 18:14",context:"Gabriel to Mary at the annunciation.",reflect:"God’s promises carry their own power to come true."},
-    "Ephesians 2:8":{word:"χάρις",tr:"charis",gloss:"‘grace’ — unearned, freely given favor",xref:"Titus 3:5",context:"Paul sets grace against works as the ground of salvation.",reflect:"Even the faith to receive it is a gift."},
-    "Proverbs 3:5":{word:"בָּטַח",tr:"batach",gloss:"‘trust’ — to lean on, feel secure",xref:"Proverbs 3:6",context:"A father’s wisdom to his son.",reflect:"Trust leans on God rather than our own grip."},
-    "Proverbs 3:6":{word:"יָשָׁר",tr:"yashar",gloss:"‘make straight’ — to smooth and make level",xref:"Proverbs 3:5",context:"The promise paired with trusting the LORD.",reflect:"Acknowledge him, and the path clears."},
-    "John 3:16":{word:"ἠγάπησεν",tr:"ēgapēsen",gloss:"‘loved’ — agapē, self-giving love",xref:"Romans 5:8",context:"Jesus speaking to Nicodemus by night.",reflect:"Love, not duty, is why the Son was given."},
-    "Philippians 4:7":{word:"εἰρήνη",tr:"eirēnē",gloss:"‘peace’ — wholeness that guards the heart",xref:"John 14:27",context:"Paul, writing from prison, on prayer over anxiety.",reflect:"Peace stands guard where worry used to."},
-    "Philippians 4:13":{word:"ἐνδυναμόω",tr:"endynamoō",gloss:"‘strengthens’ — empowers from within",xref:"2 Corinthians 12:9",context:"Paul’s secret of contentment in plenty and in want — not a success formula.",reflect:"Strength to be content in any circumstance."},
-    "1 John 4:19":{word:"ἀγαπάω",tr:"agapaō",gloss:"‘love’ — our love answers God’s first",xref:"1 John 4:10",context:"John on love that originates in God.",reflect:"We can only love because we were first loved."},
-    "1 Peter 5:7":{word:"μέριμνα",tr:"merimna",gloss:"‘care’ — anxious, dividing worry",xref:"Psalms 55:22",context:"Peter on humility under God’s hand.",reflect:"Hand him the weight; he is already carrying you."},
-    "Romans 5:8":{word:"συνίστημι",tr:"synistēmi",gloss:"‘commends’ — demonstrates, proves",xref:"John 15:13",context:"Paul on the love shown at the cross.",reflect:"The proof of love came while we were still far off."},
-    "Matthew 5:16":{word:"καλός",tr:"kalos",gloss:"‘good’ — beautiful, winsome works",xref:"1 Peter 2:12",context:"Sermon on the Mount — salt and light.",reflect:"Let the light point past you, to the Father."},
-    "Galatians 5:22":{word:"καρπός",tr:"karpos",gloss:"‘fruit’ — singular: one fruit, many facets",xref:"John 15:5",context:"The Spirit’s harvest set against the works of the flesh.",reflect:"Character is grown, not manufactured."},
-    "Micah 6:8":{word:"חֶסֶד",tr:"chesed",gloss:"‘mercy’ — loyal, covenant love",xref:"Hosea 6:6",context:"God’s answer to ‘what does the LORD require?’",reflect:"Justice, mercy, and humility — not mere ritual."},
-    "Romans 6:23":{word:"χάρισμα",tr:"charisma",gloss:"‘gift’ — wages are earned; a gift is not",xref:"Romans 5:21",context:"Paul contrasts sin’s payout with God’s gift.",reflect:"Death is earned; life is given."},
-    "Matthew 6:33":{word:"ζητέω",tr:"zēteō",gloss:"‘seek’ — to pursue as first priority",xref:"Luke 12:31",context:"Sermon on the Mount, answering anxiety.",reflect:"Put the kingdom first; the rest finds its place."},
-    "Matthew 6:34":{word:"μεριμνάω",tr:"merimnaō",gloss:"‘take thought’ — to be pulled apart by worry",xref:"Matthew 6:27",context:"The close of Jesus’ teaching on worry.",reflect:"Meet today with today’s grace."},
-    "Matthew 7:7":{word:"αἰτέω",tr:"aiteō",gloss:"‘ask’ — keep on asking (present tense)",xref:"James 1:5",context:"Sermon on the Mount, on persistent prayer.",reflect:"Ask, seek, knock — and keep at it."},
-    "John 8:12":{word:"φῶς",tr:"phōs",gloss:"‘light’ — the second ‘I am’ saying",xref:"John 1:4",context:"Jesus in the temple at the Feast of Tabernacles.",reflect:"Follow the Light and you won’t walk blind."},
-    "Romans 8:28":{word:"συνεργέω",tr:"synergeō",gloss:"‘work together’ — God weaves all things",xref:"Genesis 50:20",context:"Paul on suffering and unshakable hope.",reflect:"Not all things are good; all are woven for good."},
-    "2 Corinthians 9:8":{word:"αὐτάρκεια",tr:"autarkeia",gloss:"‘sufficiency’ — enough, and to spare",xref:"Philippians 4:19",context:"Paul on cheerful, generous giving.",reflect:"God gives you enough so you can overflow to others."},
-    "Romans 10:9":{word:"κύριος",tr:"kyrios",gloss:"‘Lord’ — the confession ‘Jesus is Lord’",xref:"Philippians 2:11",context:"Paul on the heart of saving faith.",reflect:"Confess and believe — mouth and heart together."},
-    "John 10:10":{word:"περισσός",tr:"perissos",gloss:"‘abundantly’ — more than enough, overflowing",xref:"Psalms 23:1",context:"The Good Shepherd against the thief.",reflect:"Christ comes to give life to the full."},
-    "Romans 10:13":{word:"ἐπικαλέω",tr:"epikaleō",gloss:"‘call upon’ — to invoke as Lord",xref:"Joel 2:32",context:"Paul quoting Joel — salvation for all who call.",reflect:"‘Whosoever’ leaves no one out."},
-    "Hebrews 11:1":{word:"ὑπόστασις",tr:"hypostasis",gloss:"‘substance’ — assurance, a firm foundation",xref:"2 Corinthians 5:7",context:"The opening of the ‘faith chapter.’",reflect:"Faith gives weight to what hope sees."},
-    "Matthew 11:28":{word:"ἀναπαύω",tr:"anapauō",gloss:"‘rest’ — to give relief, to refresh",xref:"Jeremiah 6:16",context:"Jesus’ open invitation to the weary.",reflect:"Come as you are, heavy-laden and all."},
-    "Romans 12:2":{word:"μεταμορφόω",tr:"metamorphoō",gloss:"‘transformed’ — changed from within",xref:"2 Corinthians 3:18",context:"Paul’s turn from doctrine to living sacrifice.",reflect:"A renewed mind reshapes the whole life."},
-    "2 Corinthians 12:9":{word:"δύναμις",tr:"dynamis",gloss:"‘power’ — made perfect in weakness",xref:"2 Corinthians 4:7",context:"God’s answer to Paul’s unremoved thorn.",reflect:"Weakness is where grace does its clearest work."}
-  };
 
   var OPTIONS=[
     {key:'palette',label:'Color',swatch:true,vals:[['midnight','Midnight'],['parchment','Parchment'],['sanctuary','Sanctuary'],['dawn','Dawn'],['slate','Slate'],['linen','Linen'],['royal','Royal'],['obsidian','Obsidian']]},
@@ -493,7 +443,7 @@
   var LIFETIMES=[['off','Off'],['t7','Morning · 7:00'],['t12','Midday · 12:00'],['t20','Evening · 8:00'],['t21','Night · 9:00']];
   var LIFETIMEMAP={t7:{h:7,m:0,ap:'AM'},t12:{h:12,m:0,ap:'PM'},t20:{h:8,m:0,ap:'PM'},t21:{h:9,m:0,ap:'PM'}};
   function lifeActive(){ return tierCfg().personal && lifeVerse!=='none' && lifeTime!=='off' && LIFETIMEMAP[lifeTime]; }
-  var dedication='', lifeVerse='none', lifeTime='off';
+  var lifeVerse='none', lifeTime='off';
   var titles={midnight:'Midnight',parchment:'Parchment',sanctuary:'Sanctuary',dawn:'Dawn',slate:'Slate',linen:'Linen',royal:'Royal',obsidian:'Obsidian',devotional:'Devotional',grand:'Grand',minimal:'Minimal',editorial:'Editorial',quote:'Quote',corner:'Corner',footer:'Footer',sidebar:'Side',serif:'Classic',elegant:'Elegant',humanist:'Warm',modern:'Modern',gradient:'Gradient',solid:'Solid',stars:'Starfield',vignette:'Vignette'};
 
   var device=document.querySelector('.device');
@@ -677,12 +627,10 @@
     document.getElementById('setupPickers').innerHTML=sheetHTML(false);
     document.getElementById('settingsPickers').innerHTML=sheetHTML(true);
     updateTapHint(); setEngraving();
-    document.querySelectorAll('.tier-tab').forEach(function(b){ b.classList.toggle('active', b.dataset.tier===t); });
     refreshAll(); if(started){ reRender(); requestAnimationFrame(fitVerse); }
     // a tier change rebuilds the options, so re-fit whichever sheet is open (else it overflows/cuts off)
     requestAnimationFrame(function(){ if(!settings.classList.contains('hidden')) fitSheet(settings); if(!setup.classList.contains('hidden')) fitSheet(setup); });
   }
-  document.querySelectorAll('.tier-tab').forEach(function(b){ b.addEventListener('click', function(){ applyTier(b.dataset.tier); }); });
 
   function renderTime(h,m,s,showCap,ap,showSec){
     var str=h+'<span class="cln">:</span>'+(m<10?'0':'')+m;
@@ -760,7 +708,6 @@
     }
   }
   function showVerse(v){ vblock.classList.add('out'); setTimeout(function(){ verseEl.textContent=v.t; refEl.textContent=v.ref; fitVerse(); vblock.classList.remove('out'); },820); }
-  function matchShow(i){ var v=clockVerses[i]; renderTime(v.h,v.m,0,false,'',false); setDate(); showVerse(v); }
   var lastClockKey='';
   function liveTick(){ var z=zparts(),h=z.h,m=z.m,s=z.s; var showSec=device.dataset.sec==='on'; var ap=h<12?'AM':'PM', hh=h%12||12;
     var key=hh+'|'+m+'|'+ap+'|'+showSec;
@@ -776,12 +723,7 @@
   // matched verse for a given minute-of-day (verses are a 12-hour face, so AM/PM share the same verse)
   function matchIndexFor(mins){ var n=(Math.floor(mins/60)%12 || 12)*60 + (mins%60), best=0; for(var i=0;i<clockVerses.length;i++){ if(clockVerses[i].h*60+clockVerses[i].m<=n) best=i; } return best; }
   function matchIndexNow(){ var d=new Date(); return matchIndexFor(d.getHours()*60+d.getMinutes()); }
-  function startAtNow(){ ci=matchIndexNow(); }
 
-  // DEMO clock — steps to each VERSE'S OWN time in order, so the clock ALWAYS EXACTLY matches the verse
-  // and the verse changes on every step (every 10s). AM/PM alternates each loop so it sweeps a full day.
-  // (With only 29 curated verses a true minute-by-minute tick can't match every minute — that needs a
-  //  verse for every minute, a data build — so this steps verse-to-verse to keep time and verse in sync.)
   var demoPM=false;
   // DEMO clock — walks a curated tour of times (marquee verses, high-minute wins, a :00 moment) every 10s,
   // the engine picking each verse; each full loop advances the rotation day so you can watch 3:16 change.
@@ -796,9 +738,9 @@
 
   // Live clock: tick the time every second; swap the verse the instant the engine's pick for the minute changes.
   var lastVerseMin='';
-  setInterval(function(){ if(!started || device.dataset.live!=='on') return; liveTick(); if(studyOpen) return; dailyDedication(dayNow()); var z=zparts(), mk=z.h+':'+z.m+':'+dayNow(); if(mk===lastVerseMin) return; lastVerseMin=mk; var nv=liveVerseNow(); if(!curVerse||nv.ref!==curVerse.ref){ curVerse=nv; showVerse(nv); } },1000);
+  setInterval(function(){ if(!started || device.dataset.live!=='on') return; liveTick(); if(studyOpen) return; var z=zparts(), mk=z.h+':'+z.m+':'+dayNow(); if(mk===lastVerseMin) return; lastVerseMin=mk; var nv=liveVerseNow(); if(!curVerse||nv.ref!==curVerse.ref){ curVerse=nv; showVerse(nv); } },1000);
   // Demo clock: ONLY when NOT live — advance the tour every 10s; each wrap bumps the rotation day + AM/PM.
-  setInterval(function(){ if(!started||studyOpen||device.dataset.live==='on') return; ti=(ti+1)%DEMOTOUR.length; if(ti===0){ VDAY++; demoPM=!demoPM; dailyDedication(VDAY); } demoStep(); },10000);
+  setInterval(function(){ if(!started||studyOpen||device.dataset.live==='on') return; ti=(ti+1)%DEMOTOUR.length; if(ti===0){ VDAY++; demoPM=!demoPM; } demoStep(); },10000);
   // Demo seconds: tick the seconds span when Seconds is on in demo/cycle mode, so the preview matches the Settings toggle (and the real live device).
   setInterval(function(){ if(!started||studyOpen||device.dataset.live==='on'||device.dataset.sec!=='on') return; var se=timeEl.querySelector('.sec'); if(se){ var s=new Date().getSeconds(); se.textContent=':'+(s<10?'0':'')+s; } },1000);
 
@@ -807,7 +749,7 @@
     document.querySelectorAll('[data-opt]').forEach(function(b){ b.setAttribute('aria-pressed', device.dataset[b.dataset.opt]===b.dataset.val?'true':'false'); });
     document.querySelectorAll('[data-tog]').forEach(function(b){ b.setAttribute('aria-pressed', device.dataset[b.dataset.tog]==='on'?'true':'false'); });
   }
-  function save(){ try{ localStorage.setItem('vd_cfg', JSON.stringify({done:started,p:device.dataset.palette,l:device.dataset.layout,t:device.dataset.type,b:device.dataset.bg,date:device.dataset.date,sec:device.dataset.sec,mark:device.dataset.mark,live:device.dataset.live,r:device.dataset.reading,mo:device.dataset.mood,name:userName,ded:dedication,lv:lifeVerse,lt:lifeTime,tz:TZ,toff:TOFF})); }catch(e){} }
+  function save(){ try{ localStorage.setItem('vd_cfg', JSON.stringify({done:started,p:device.dataset.palette,l:device.dataset.layout,t:device.dataset.type,b:device.dataset.bg,date:device.dataset.date,sec:device.dataset.sec,mark:device.dataset.mark,live:device.dataset.live,r:device.dataset.reading,mo:device.dataset.mood,name:userName,lv:lifeVerse,lt:lifeTime,tz:TZ,toff:TOFF})); }catch(e){} }
   function setAttr(k,v){ device.dataset[k]=v; refreshAll(); updateRecipe(); save(); if(started) requestAnimationFrame(fitVerse); }
   function toggleAttr(k){ var on=device.dataset[k]!=='on'; device.dataset[k]=on?'on':'off'; if(k==='live') applyMode(); else if(started){ if(device.dataset.live==='on') liveTick(); else renderDemoTime(); } refreshAll(); save(); if(started) requestAnimationFrame(fitVerse); }
   window.addEventListener('resize', function(){ requestAnimationFrame(function(){ if(started) fitVerse(); if(studyOpen) fitStudy(); if(!setup.classList.contains('hidden')) fitSheet(setup); if(!settings.classList.contains('hidden')) fitSheet(settings); }); });
@@ -824,7 +766,7 @@
   function enterClock(){
     var _ni=(document.getElementById('nameInput').value||'').trim(); if(_ni) userName=_ni; // web welcome name box; don't clobber a name set on the kiosk (tz setup) or in settings
     show(clockface); started=true; applyMode();
-    if(tierCfg().personal && dedication){ lastDedicDay=(device.dataset.live==='on'?dayNow():VDAY); showDedicationIntro(); } else showGreeting();
+    showGreeting();
     taphint.classList.add('show'); setTimeout(function(){taphint.classList.remove('show');},5200);
     save();
   }
@@ -870,10 +812,11 @@
     return { setByVal:function(v){ for(var k=0;k<items.length;k++){ if(items[k].v===v){ set(k,false); return; } } set(0,false); }, val:function(){ return items[idx].v; } };
   }
   function rng(a,b,pad){ var o=[]; for(var i=a;i<=b;i++) o.push({v:i,label:(pad&&i<10?'0':'')+i}); return o; }
-  var _MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], _y0=new Date().getFullYear();
+  var YMIN=2026; // year floor: the device clock can be wrong (no-RTC unit resets to 1970), so anchor the wheel + a boot plausibility check to the product era, never the live clock
+  var _MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var whMon=makeWheel(document.getElementById('whMon'), _MON.map(function(l,i){ return {v:i,label:l}; }));
   var whDay=makeWheel(document.getElementById('whDay'), rng(1,31,false));
-  var whYr =makeWheel(document.getElementById('whYr'),  rng(_y0-1,_y0+4,false));
+  var whYr =makeWheel(document.getElementById('whYr'),  rng(YMIN,YMIN+10,false));
   var whHr =makeWheel(document.getElementById('whHr'),  rng(1,12,false));
   var whMin=makeWheel(document.getElementById('whMin'), rng(0,59,true));
   var whAp =makeWheel(document.getElementById('whAp'),  [{v:'AM',label:'AM'},{v:'PM',label:'PM'}]);
@@ -897,7 +840,6 @@
   var nameAtOpen='';
   document.getElementById('doneBtn').addEventListener('click',function(){
     var el=document.getElementById('settingsName'); if(el){ userName=(el.value||'').trim(); setEngraving(); if(userName && userName!==nameAtOpen) showGreeting(); }
-    var de=document.getElementById('dedicInput'); if(de) dedication=de.value.slice(0,60);
     save(); show(clockface);
   });
   var resetConfirm=document.getElementById('resetConfirm');
@@ -905,10 +847,7 @@
   document.getElementById('resetCancel').addEventListener('click',function(){ resetConfirm.classList.add('hidden'); });
   document.getElementById('resetConfirmBtn').addEventListener('click',function(){
     try{ localStorage.removeItem('vd_cfg'); }catch(e){}
-    started=false; userName=''; var ni=document.getElementById('nameInput'); if(ni) ni.value=''; resetConfirm.classList.add('hidden');
-    // A shipped unit has no "demo welcome" — reset returns to the first-boot time-zone setup, not the name screen.
-    if(document.documentElement.classList.contains('kiosk')){ TZ=''; TOFF=0; openTzSetup(); }
-    else show(welcome);
+    location.reload(); // full reload = a clean first-boot: no prior owner's name or look lingers in memory (matters for gifting/resale)
   });
   document.getElementById('replayBtn').addEventListener('click',function(){ started=false; show(welcome); });
 
@@ -927,7 +866,6 @@
     if(!tierCfg().study) return;   // tap-for-context is a Plus/Heirloom feature
     var v=curVerse; if(!v) return;
     document.getElementById('sRef').textContent = v.ref + (v.grace?'  ·  a verse for this moment':'');
-    document.getElementById('sOrig').style.display='none';
     var ctx=(v.kp?v.kp+' ':'')+'<b>'+v.kjv+'</b>'+(v.kn?' '+v.kn:'');
     sRow('sXref','In context', ctx, true);
     sRow('sContext', device.dataset.reading==='web'?'Also in King James':'Also in Modern', (device.dataset.reading==='web'?v.kjv:v.web)||'—', false);
@@ -958,11 +896,10 @@
   }
   var shufSet=document.getElementById('shuffleBtn'); if(shufSet) shufSet.addEventListener('click',function(){ shuffleLook(settings); });
   var shufSetup=document.getElementById('shuffleSetupBtn'); if(shufSetup) shufSetup.addEventListener('click',function(){ shuffleLook(setup); });
-  // Personalization: dedication text + life-verse selects (delegated, since the sheet is re-rendered)
+  // Live-update the owner's name as they type in settings (delegated, since the sheet is re-rendered).
   document.addEventListener('input',function(e){
     if(!e.target) return;
-    if(e.target.id==='dedicInput'){ dedication=e.target.value.slice(0,60); save(); }
-    else if(e.target.id==='settingsName'){ userName=(e.target.value||'').trim(); setEngraving(); save(); } // live-update the Heirloom nameplate as they type
+    if(e.target.id==='settingsName'){ userName=(e.target.value||'').trim(); setEngraving(); save(); }
   });
   // Custom dropdowns (Mood, Life verse, Life time): open/close + select, delegated since the sheet re-renders.
   document.addEventListener('click',function(e){
@@ -996,28 +933,24 @@
     if(started){ applyMode(); requestAnimationFrame(fitVerse); }
   });
   function onLifeChange(){ save(); var LA=lifeActive(); if(started && LA){ var v=pickVerse(LA.h,LA.m,VDAY); curVerse=v; renderTime(LA.h,LA.m,0,true,LA.ap,false); setDate(); showVerse(v); } }
-  function showDedicationIntro(){ showGreeting(); }
-  // An always-on device rarely reboots, so the dedication also returns once a day (a quiet morning moment),
-  // not only at power-on. It never interrupts the context panel.
-  var lastDedicDay=null;
-  function dailyDedication(day){ if(tierCfg().personal && dedication && day!==lastDedicDay && !studyOpen){ lastDedicDay=day; showDedicationIntro(); } }
 
   applyTier('plus'); refreshAll(); updateRecipe(); fitVerse();
   // Test hook: lets the QA harness drive the REAL fit + REAL verse list (so tests can't drift from the app)
-  window.__studio = { fitVerse:fitVerse, verses:clockVerses, deep:deep,
+  // Demo/web-only QA hook (drives the REAL fit + verse list so tests can't drift from the app). Stripped from
+  // the shipped kiosk build (window.__KIOSK__) so no internals are exposed on a device.
+  if(!window.__KIOSK__){ window.__studio = { fitVerse:fitVerse, verses:clockVerses,
     setVerse:function(v){ verseEl.textContent=v.t; refEl.textContent=v.ref; fitVerse(); },
     showClock:function(){ started=true; show(clockface); },
-    matchIndexFor:matchIndexFor, matchIndexNow:matchIndexNow,
-    ci:function(){ return ci; }, isStarted:function(){ return started; }, isStudyOpen:function(){ return studyOpen; },
+    isStarted:function(){ return started; }, isStudyOpen:function(){ return studyOpen; },
     pick:function(h,m,day){ return pickVerse(h,m,day); }, curRef:function(){ return curVerse?curVerse.ref:null; },
     cur:function(){ return curVerse; }, data:function(){ return VDATA; }, dataReady:function(){ return !!VDATA; },
     openStudy:function(){ openStudy(); }, setCur:function(e){ curVerse=e; }, fitStudy:fitStudy, studySfit:function(){ return parseFloat(study.style.getPropertyValue('--sfit'))||1; },
-    setTier:function(t){ applyTier(t); }, setLife:function(v,t){ lifeVerse=String(v); lifeTime=t; }, setDedication:function(s){ dedication=s; },
-    lifeActive:function(){ return !!lifeActive(); }, enterClock:function(){ enterClock(); }, dedicShown:function(){ return document.getElementById('dedicOverlay').classList.contains('show'); },
+    setTier:function(t){ applyTier(t); }, setLife:function(v,t){ lifeVerse=String(v); lifeTime=t; },
+    lifeActive:function(){ return !!lifeActive(); }, enterClock:function(){ enterClock(); },
     studyOverflow:function(){ return study.scrollHeight > study.clientHeight + 1; },
     setReading:function(r){ device.dataset.reading=r; }, setMood:function(mo){ device.dataset.mood=mo; }, setDay:function(d){ VDAY=d; }, reRender:reRender,
-    refitSheets:function(){ refitOpenSheets(); }, ded:function(){ return dedication; }, engraving:function(){ return (document.getElementById('engraving')||{}).textContent; },
-    allRefs:function(){ var a=[]; if(VDATA){ for(var k in VDATA.minutes){ var mn=VDATA.minutes[k]; if(mn.pool) mn.pool.forEach(function(e){ a.push({t:e.kjv,ref:e.ref}); if(e.web) a.push({t:e.web,ref:e.ref}); }); } } return a; } };
+    refitSheets:function(){ refitOpenSheets(); }, engraving:function(){ return (document.getElementById('engraving')||{}).textContent; },
+    allRefs:function(){ var a=[]; if(VDATA){ for(var k in VDATA.minutes){ var mn=VDATA.minutes[k]; if(mn.pool) mn.pool.forEach(function(e){ a.push({t:e.kjv,ref:e.ref}); if(e.web) a.push({t:e.web,ref:e.ref}); }); } } return a; } }; }
 
   // Load the full verse database (published beside this page). Until it lands the seed list renders; once
   // it's in, re-pick so the engine (rotation / mood / translation / designed :00 / graceful gaps) takes over.
@@ -1046,7 +979,7 @@
   // Offline resilience: cache the page + verse DB via a Service Worker so a reboot with no network still
   // shows the full clock. Network-first for the page (online visitors always get the latest build); the DB
   // is served cache-first and refreshed in the background. No-op where SW is unavailable (e.g. file://).
-  if('serviceWorker' in navigator && window.isSecureContext){
+  if('serviceWorker' in navigator && window.isSecureContext && !window.__KIOSK__){ // the device build inlines everything and never needs a SW; registering one on http://localhost would 404 on sw.js/versedata.json
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 
@@ -1079,8 +1012,8 @@
         var MO={none:1,comfort:1,peace:1,strength:1,gratitude:1,hope:1,love:1,faith:1,wisdom:1,guidance:1}; if(MO[c.mo]) device.dataset.mood=c.mo;
         if(c.lv==='none'||LIFEVERSES[+c.lv]) lifeVerse=c.lv;
         if(c.lt==='off'||LIFETIMEMAP[c.lt]) lifeTime=c.lt;
-        if(typeof c.tz==='string') TZ=c.tz; if(typeof c.toff==='number'&&isFinite(c.toff)) TOFF=c.toff;
-        if(typeof c.name==='string') userName=c.name; if(typeof c.ded==='string') dedication=c.ded; // persist owner's name + dedication across reboots — an always-on wall unit power-cycles on any blip
+        if(typeof c.tz==='string') TZ=c.tz; if(typeof c.toff==='number'&&isFinite(c.toff)&&Math.abs(c.toff)<1.6e12) TOFF=c.toff; // clamp a corrupt offset (|toff|<~50yr) so a bad store can't produce an invalid date
+        if(typeof c.name==='string') userName=c.name; // persist owner's name across reboots — an always-on wall unit power-cycles on any blip
         setEngraving();
         refreshAll(); updateRecipe();
       }
@@ -1091,7 +1024,7 @@
     if(window.__KIOSK__ || /[?&]kiosk=1/.test(location.search)){
       document.documentElement.classList.add('kiosk');
       device.dataset.live='on';
-      if(TZ){ enterClock(); } else { openTzSetup(); } // first boot: pick the time zone once; remembered thereafter
+      if(TZ){ if(zparts().y<YMIN){ openTzSetup(); tzsetup.classList.add('show-time'); } else enterClock(); } else { openTzSetup(); } // pick the zone once; but if the clock is implausibly wrong (no-RTC unit lost time on a power blip), re-prompt to set the time instead of showing 1970
     }
   })();
 })();
