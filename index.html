@@ -475,11 +475,15 @@
     for(var i=0;i<L;i++) out.push(p[ md(start + i*step, L) ]);
     return out;
   }
-  function entryAt(h,m,day){ // chosen entry; resolves minutes 1..m of this hour in order so each one
-    // avoids the book ACTUALLY shown in the previous 1-2 minutes. O(m), stateless, entry-point independent.
+  // chosen entry for h:m. Resolves minutes 1..m of this hour in order so each avoids the book ACTUALLY
+  // shown in the previous 1-2 minutes. entryAt (below) also seeds that look-back ACROSS the hour boundary
+  // with the books shown at this hour's :00 treatment and the previous hour's :59, so :01 can't repeat them
+  // (otherwise 2:59 John -> 3:00 John 3:16 -> 3:01 John would read as broken). O(m)+O(59), stateless.
+  function entryAtCore(h,m,day,seed){
     var mn=VDATA.minutes[h+':'+(m<10?'0':'')+m];
     if(!mn||!mn.pool||!mn.pool.length) return null;
     var chosen=[];
+    if(seed){ chosen[0]={bk:seed.p0}; chosen[-1]={bk:seed.p1}; } // virtual prior minutes (:00 treatment and prev hour's :59)
     for(var mm=1; mm<=m; mm++){
       var cmn=VDATA.minutes[h+':'+(mm<10?'0':'')+mm];
       if(!cmn||!cmn.pool||!cmn.pool.length){ chosen[mm]=null; continue; }
@@ -490,6 +494,20 @@
       chosen[mm]=pick;
     }
     return chosen[m];
+  }
+  // The book displayed at h:m, computed WITHOUT cross-hour seeding, so it can be used as a bounded seed
+  // for the hour boundary without recursing back into entryAt's boundary lookup. Mirrors pickVerse's book
+  // resolution: pooled minute -> within-hour pick; gap minute -> the fallback verse; :00 -> the treatment.
+  function bookShownAt(h,m,day){
+    if(m===0){ var t=topOfHour(h,day); return t?t.bk:''; }
+    var mn=VDATA.minutes[h+':'+(m<10?'0':'')+m];
+    if(mn&&mn.pool&&mn.pool.length){ var e=entryAtCore(h,m,day,null); return e?e.bk:''; }
+    if(VDATA.fallback&&VDATA.fallback.length){ var f=VDATA.fallback[md(day+h*60+m,VDATA.fallback.length)]; return f?f.bk:''; }
+    return '';
+  }
+  function entryAt(h,m,day){
+    var ph=h-1; if(ph<1) ph=12; // 12-hour wrap: the hour before 1 o'clock is 12
+    return entryAtCore(h,m,day,{ p0: bookShownAt(h,0,day), p1: bookShownAt(ph,59,day) });
   }
   function topOfHour(h,day){
     var mode=md(day+h,4), t=(VDATA.top&&VDATA.top[h])||{};
@@ -687,7 +705,8 @@
   }
 
   // Live clock: tick the time every second; swap the verse the instant the engine's pick for the minute changes.
-  setInterval(function(){ if(!started || device.dataset.live!=='on') return; liveTick(); if(studyOpen) return; dailyDedication(dayNow()); var nv=liveVerseNow(); if(!curVerse||nv.ref!==curVerse.ref){ curVerse=nv; showVerse(nv); } },1000);
+  var lastVerseMin='';
+  setInterval(function(){ if(!started || device.dataset.live!=='on') return; liveTick(); if(studyOpen) return; dailyDedication(dayNow()); var d=new Date(), mk=d.getHours()+':'+d.getMinutes()+':'+dayNow(); if(mk===lastVerseMin) return; lastVerseMin=mk; var nv=liveVerseNow(); if(!curVerse||nv.ref!==curVerse.ref){ curVerse=nv; showVerse(nv); } },1000);
   // Demo clock: ONLY when NOT live — advance the tour every 10s; each wrap bumps the rotation day + AM/PM.
   setInterval(function(){ if(!started||studyOpen||device.dataset.live==='on') return; ti=(ti+1)%DEMOTOUR.length; if(ti===0){ VDAY++; demoPM=!demoPM; dailyDedication(VDAY); } demoStep(); },10000);
   // Demo seconds: tick the seconds span when Seconds is on in demo/cycle mode, so the preview matches the Settings toggle (and the real live device).
@@ -848,15 +867,28 @@
   // it's in, re-pick so the engine (rotation / mood / translation / designed :00 / graceful gaps) takes over.
   // versedata.json is always revalidated against the server (cache:'no-cache' → conditional request), so a
   // rebuilt table reaches returning visitors immediately with no manual cache-bust token to forget; when the
-  // file is unchanged the server answers a cheap 304. A non-OK response (404/500) or a transient network
-  // failure is retried a few times with backoff; only then does the built-in seed list stay (offline / preview).
+  // file is unchanged the server answers a cheap 304. An always-on appliance can boot while the network is
+  // still coming up (power blip, router rebooting), so a non-OK response (404/500) or a network failure is
+  // retried with CAPPED backoff until the data lands — never permanently stranding the clock on the seed
+  // list — and re-fetched the moment the browser reports it's back online. A single in-flight chain
+  // (vdTimer) keeps retries from piling up.
+  var vdTimer=null;
   function loadVerseData(attempt){
+    clearTimeout(vdTimer);
     fetch('versedata.json',{cache:'no-cache'})
       .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
-      .then(function(j){ VDATA=j; VDAY=dayNow(); if(started) reRender(); })
-      .catch(function(){ var a=attempt||0; if(a<3){ setTimeout(function(){ loadVerseData(a+1); }, 2000*(a+1)); } });
+      .then(function(j){ VDATA=j; VDAY=dayNow(); clearTimeout(vdTimer); if(started) reRender(); })
+      .catch(function(){ if(VDATA) return; var a=attempt||0; vdTimer=setTimeout(function(){ loadVerseData(a+1); }, Math.min(30000, 2000*(a+1))); });
   }
+  window.addEventListener('online', function(){ if(!VDATA) loadVerseData(0); });
   loadVerseData(0);
+
+  // Offline resilience: cache the page + verse DB via a Service Worker so a reboot with no network still
+  // shows the full clock. Network-first for the page (online visitors always get the latest build); the DB
+  // is served cache-first and refreshed in the background. No-op where SW is unavailable (e.g. file://).
+  if('serviceWorker' in navigator && window.isSecureContext){
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  }
 
   // Re-fit once the real web fonts finish loading (their metrics differ from the fallback, so a verse
   // sized against the fallback could clip once the heavier font swaps in), and again after first paint.
