@@ -223,6 +223,14 @@
   .dedic-overlay .ded-mark{font-size:3cqw; color:var(--acc); letter-spacing:.2em; margin-bottom:2.6cqw}
   .dedic-overlay .ded-text{font-family:var(--f-verse); font-weight:var(--vw); font-size:clamp(3cqw,5cqw,6cqw); color:var(--fg); line-height:1.32; max-width:82%}
 </style>
+<style>
+  /* KIOSK / DEVICE MODE: fill the screen with the live clock, hide all demo chrome, square off the mockup bezel. */
+  html.kiosk, html.kiosk body{ margin:0; padding:0; height:100%; overflow:hidden; background:#000; }
+  html.kiosk .head, html.kiosk .panel, html.kiosk .note{ display:none !important; }
+  html.kiosk .stage{ width:100vw; height:100vh; }
+  html.kiosk .device{ width:100vw; height:100vh; max-width:none; aspect-ratio:auto; padding:0; border-radius:0; box-shadow:none; }
+  html.kiosk .screen{ border-radius:0; }
+</style>
 
 <div class="head">
   <span class="eyebrow">Style studio · playground</span>
@@ -881,7 +889,11 @@
       .catch(function(){ if(VDATA) return; var a=attempt||0; vdTimer=setTimeout(function(){ loadVerseData(a+1); }, Math.min(30000, 2000*(a+1))); });
   }
   window.addEventListener('online', function(){ if(!VDATA) loadVerseData(0); });
-  loadVerseData(0);
+  // DEVICE BUILD: when the verse DB is inlined into the page (tools/build-device.cjs) use it directly and
+  // skip the network entirely — the shipped unit never fetches, so it works fully offline and the curated
+  // data stays inside the app rather than on a public URL. The web demo (no inline) fetches exactly as before.
+  if(window.__VDATA_INLINE){ VDATA=window.__VDATA_INLINE; VDAY=dayNow(); if(started) reRender(); }
+  else { loadVerseData(0); }
 
   // Offline resilience: cache the page + verse DB via a Service Worker so a reboot with no network still
   // shows the full clock. Network-first for the page (online visitors always get the latest build); the DB
@@ -923,6 +935,13 @@
       }
     }catch(e){}
     started=false; show(welcome); // ALWAYS start on Welcome, on every load and refresh
+    // KIOSK / DEVICE MODE: the shipped unit boots straight into the fullscreen live clock (flag set by
+    // tools/build-device.cjs; add ?kiosk=1 to preview in a browser). The .kiosk class hides the demo chrome.
+    if(window.__KIOSK__ || /[?&]kiosk=1/.test(location.search)){
+      document.documentElement.classList.add('kiosk');
+      device.dataset.live='on';
+      enterClock();
+    }
   })();
 })();
 </script>
