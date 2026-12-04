@@ -361,7 +361,7 @@
       <div class="confirmbox hidden" id="resetConfirm">
         <div class="confirmcard">
           <div class="confirm-title">Reset display?</div>
-          <p class="confirm-body">This clears your name and look and starts setup over. Your upgraded features and verses aren't affected — nothing you purchased is lost.</p>
+          <p class="confirm-body">This clears your name and starts setup over. Your upgraded features and verses aren't affected — nothing you purchased is lost.</p>
           <div class="confirm-actions">
             <button class="btn btn-ghost" id="resetCancel">Keep my setup</button>
             <button class="btn btn-primary" id="resetConfirmBtn">Reset display</button>
@@ -1033,14 +1033,14 @@
     clearTimeout(vdTimer);
     fetch('versedata.json',{cache:'no-cache'})
       .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
-      .then(function(j){ VDATA=j; VDAY=dayNow(); clearTimeout(vdTimer); if(started) reRender(); })
+      .then(function(j){ VDATA=j; if(VDATA&&!VDATA.minutes) VDATA.minutes={}; VDAY=dayNow(); clearTimeout(vdTimer); if(started) reRender(); })
       .catch(function(){ if(VDATA) return; var a=attempt||0; vdTimer=setTimeout(function(){ loadVerseData(a+1); }, Math.min(30000, 2000*(a+1))); });
   }
   window.addEventListener('online', function(){ if(!VDATA) loadVerseData(0); });
   // DEVICE BUILD: when the verse DB is inlined into the page (tools/build-device.cjs) use it directly and
   // skip the network entirely — the shipped unit never fetches, so it works fully offline and the curated
   // data stays inside the app rather than on a public URL. The web demo (no inline) fetches exactly as before.
-  if(window.__VDATA_INLINE){ VDATA=window.__VDATA_INLINE; VDAY=dayNow(); if(started) reRender(); }
+  if(window.__VDATA_INLINE){ VDATA=window.__VDATA_INLINE; if(VDATA&&!VDATA.minutes) VDATA.minutes={}; VDAY=dayNow(); if(started) reRender(); }
   else { loadVerseData(0); }
 
   // Offline resilience: cache the page + verse DB via a Service Worker so a reboot with no network still
@@ -1080,6 +1080,8 @@
         if(c.lv==='none'||LIFEVERSES[+c.lv]) lifeVerse=c.lv;
         if(c.lt==='off'||LIFETIMEMAP[c.lt]) lifeTime=c.lt;
         if(typeof c.tz==='string') TZ=c.tz; if(typeof c.toff==='number'&&isFinite(c.toff)) TOFF=c.toff;
+        if(typeof c.name==='string') userName=c.name; if(typeof c.ded==='string') dedication=c.ded; // persist owner's name + dedication across reboots — an always-on wall unit power-cycles on any blip
+        setEngraving();
         refreshAll(); updateRecipe();
       }
     }catch(e){}
