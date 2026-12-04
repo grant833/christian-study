@@ -64,8 +64,9 @@
   .device[data-type="humanist"]{--f-verse:'Lora',Georgia,serif;--vw:600;--f-time:Inter,sans-serif;--tw:200}
   .device[data-type="modern"]{--f-verse:Inter,sans-serif;--vw:300;--f-time:Inter,sans-serif;--tw:100}
 
-  .layer{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:6% 7%; transition:opacity .6s ease}
-  .layer.hidden{opacity:0; pointer-events:none}
+  .layer{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:6% 7%;
+    transition:opacity .62s ease, transform .72s cubic-bezier(.22,.7,0,1); will-change:opacity,transform}
+  .layer.hidden{opacity:0; transform:translateY(22px) scale(.986); pointer-events:none} /* outgoing eases down+out while the incoming eases up into place — a soft directional cross-dissolve */
 
   /* ---- layout presets (time + verse arrangements) ---- */
   .clockface{--time-size:7.6cqw; --verse-size:5.2cqw; justify-content:center; padding:10% 8% 8.5%}
@@ -133,7 +134,9 @@
 
   /* Welcome — FIXED brand colors, identical on every unit, independent of the chosen palette */
   #welcome{--fg:#2c2822; --sub:rgba(44,40,34,.58); --acc:#96742e; --c1:#efe7d8; color:var(--fg);
-    background:radial-gradient(130% 120% at 50% 12%, #f4eee2 0%, #e6ddcb 76%)} /* neutral Stone brand ground: warm parchment, charcoal text, brass accent */
+    background:radial-gradient(130% 120% at 50% 12%, #f4eee2 0%, #e6ddcb 76%)} /* neutral Stone brand ground (web demo welcome): warm parchment, charcoal text, brass accent */
+  #tzsetup{--fg:#ece3d2; --sub:rgba(236,227,210,.55); --acc:#e6ddcb; --c1:#141414; color:var(--fg);
+    background:radial-gradient(130% 120% at 50% 10%, #1c1c1c 0%, #000 80%)} /* first-boot: obsidian ground with warm Stone text + buttons */
   .welcome .w-mark{font-size:2.1cqw; letter-spacing:.26em; text-transform:uppercase; color:var(--acc); font-weight:600; margin-bottom:3cqw}
   .welcome h2{font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; font-size:7.4cqw; margin:0 0 2cqw; line-height:1.1}
   .welcome .sub{font-size:2.4cqw; color:var(--sub); margin:0 0 5cqw; max-width:72%; line-height:1.5}
@@ -144,6 +147,45 @@
   .btn{font-family:Inter,sans-serif; font-weight:500; border-radius:999px; cursor:pointer; letter-spacing:.03em; border:1px solid transparent}
   .btn-primary{background:var(--acc); color:#120f08; border:none; font-size:calc(2.2cqw * var(--setfit,1)); padding:calc(1.5cqw * var(--setfit,1)) calc(3.6cqw * var(--setfit,1))}
   .btn-ghost{background:transparent; color:var(--fg); border:1px solid color-mix(in srgb,var(--fg) 30%,transparent); font-size:calc(2.2cqw * var(--setfit,1)); padding:calc(1.4cqw * var(--setfit,1)) calc(3.1cqw * var(--setfit,1))}
+  /* First-boot time zone (device/kiosk) — two sliding panels */
+  #tzsetup{padding:0}
+  .tzpanel{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:6% 8%; text-align:center;
+    transition:opacity .5s ease, transform .6s cubic-bezier(.22,.7,0,1); will-change:opacity,transform}
+  .tzpanel-time{opacity:0; transform:translateY(30px); pointer-events:none}
+  #tzsetup.show-time .tzpanel-zone{opacity:0; transform:translateY(-30px); pointer-events:none}
+  #tzsetup.show-time .tzpanel-time{opacity:1; transform:none; pointer-events:auto}
+  /* Compact headings on the setup screens so the zone list has room (landscape panels are short) */
+  .tzsetup h2{font-size:3.9cqw; margin:0 0 .9cqw}
+  .tzsetup .sub{font-size:1.65cqw; margin:0 0 1.8cqw; max-width:76%}
+  .tzsetup .w-mark{font-size:1.75cqw; margin-bottom:1.5cqw}
+  .tzsetup .tzlist{display:flex; flex-direction:column; gap:.9cqw; width:100%; max-width:48cqw; margin:.4cqw auto .8cqw; max-height:50cqw; overflow-y:auto; scrollbar-width:none; -ms-overflow-style:none;
+    -webkit-mask-image:linear-gradient(to bottom, #000 90%, transparent 100%); mask-image:linear-gradient(to bottom, #000 90%, transparent 100%)} /* hidden scrollbar; the soft bottom fade + a half-visible row signal there's more to scroll */
+  .tzsetup .tzlist::-webkit-scrollbar{display:none}
+  .tzsetup .tz-opt{flex:0 0 auto; font-family:Inter,sans-serif; font-size:1.5cqw; padding:.95cqw 2.2cqw; border-radius:999px; border:1px solid color-mix(in srgb,var(--fg) 16%,transparent); background:transparent; color:color-mix(in srgb,var(--fg) 88%,transparent); cursor:pointer; text-align:center; transition:background .15s ease,border-color .15s ease,color .15s ease}
+  .tzsetup .tz-opt.sel{background:var(--acc); color:#120f08; border-color:var(--acc); font-weight:600}
+  .tzsetup .tzlinks{display:flex; flex-direction:column; align-items:center; gap:.2cqw; margin:1cqw 0 2cqw}
+  .tzsetup .tzlink{background:none; border:none; color:var(--sub); font-family:Inter,sans-serif; font-size:1.55cqw; letter-spacing:.04em; cursor:pointer; padding:.55cqw; transition:color .15s ease}
+  .tzsetup .tzlink:hover{color:var(--fg)}
+  /* optional name field, revealed by the Personalize link — small and minimal */
+  .tzsetup .tzname{width:32cqw; max-width:66%; margin:0 auto 1.6cqw; text-align:center; font-size:1.6cqw; padding:.8cqw 2cqw; animation:tznamein .4s ease}
+  @keyframes tznamein{from{opacity:0; transform:translateY(-6px)} to{opacity:1; transform:none}}
+  /* slimmer, more refined buttons on the setup screens (the default sheet button is too chunky here) */
+  .tzsetup .btn{font-size:1.75cqw; letter-spacing:.05em; font-weight:500}
+  .tzsetup .btn-primary{padding:.95cqw 2.8cqw}
+  .tzsetup .btn-ghost{padding:.9cqw 2.4cqw}
+  .tzsetup .wbtns{gap:1.3cqw; margin-top:.2cqw}
+  /* Drag-wheel time setter */
+  .tzsetup .tzwheels{display:flex; flex-direction:column; gap:1.8cqw; margin:1cqw 0 1.6cqw}
+  .tzsetup .wheelgrp{display:flex; align-items:center; justify-content:center; gap:1cqw}
+  .tzsetup .wheel{position:relative; height:10.5cqw; width:9cqw; overflow:hidden; touch-action:none; cursor:grab; -webkit-user-select:none; user-select:none;
+    -webkit-mask-image:linear-gradient(to bottom, transparent, #000 42%, #000 58%, transparent); mask-image:linear-gradient(to bottom, transparent, #000 42%, #000 58%, transparent)}
+  .tzsetup .wheel.wheel-nar{width:7.2cqw}
+  .tzsetup .wheel:active{cursor:grabbing}
+  .tzsetup .wheel::before{content:''; position:absolute; left:.3cqw; right:.3cqw; top:50%; height:3.5cqw; transform:translateY(-50%); border-radius:.9cqw; background:color-mix(in srgb,var(--fg) 7%,transparent); pointer-events:none}
+  .tzsetup .wheel-track{display:flex; flex-direction:column; align-items:center; will-change:transform}
+  .tzsetup .wheel-item{height:3.5cqw; display:flex; align-items:center; justify-content:center; font-family:Inter,sans-serif; font-size:1.85cqw; color:color-mix(in srgb,var(--fg) 28%,transparent); transition:color .18s ease}
+  .tzsetup .wheel-item.sel{color:var(--fg); font-weight:600}
+  .tzsetup .wheelcolon{font-size:2.1cqw; color:var(--fg); margin:0 -.3cqw}
 
   /* --setfit scales the whole sheet to fit with no scroll; a landscape 2-column layout uses the wide screen so it rarely needs to */
   .sheet{--setfit:1; align-items:stretch; justify-content:center; padding:4.5% 6%; overflow:hidden; gap:calc(2cqw * var(--setfit)); text-align:left}
@@ -226,6 +268,7 @@
 <style>
   /* KIOSK / DEVICE MODE: fill the screen with the live clock, hide all demo chrome, square off the mockup bezel. */
   html.kiosk, html.kiosk body{ margin:0; padding:0; height:100%; overflow:hidden; background:#000; }
+  html:not(.kiosk) #tzChangeBtn{ display:none; } /* time zone is a device concern; hide it from the web demo's style studio */
   html.kiosk .head, html.kiosk .panel, html.kiosk .note{ display:none !important; }
   html.kiosk .stage{ width:100vw; height:100vh; }
   html.kiosk .device{ width:100vw; height:100vh; max-width:none; aspect-ratio:auto; padding:0; border-radius:0; box-shadow:none; }
@@ -260,6 +303,31 @@
         <div class="pickers" id="setupPickers"></div>
         <div class="sheet-actions"><button class="btn btn-ghost" id="shuffleSetupBtn">Shuffle</button><button class="btn btn-primary" id="startBtn">Start my display</button></div>
       </div>
+      <!-- 2b. First-boot time zone (device/kiosk) — two sliding panels -->
+      <div class="layer welcome tzsetup hidden" id="tzsetup">
+        <div class="tzpanel tzpanel-zone">
+          <div class="w-mark">Resting Word</div>
+          <h2>Your time zone</h2>
+          <p class="sub">So the clock shows a verse for <em>your</em> local time. Daylight saving is handled for you.</p>
+          <div class="tzlist" id="tzList"></div>
+          <input id="tzNameInput" class="nameedit tzname" type="text" placeholder="Your name (optional)" maxlength="24" aria-label="Your name" hidden>
+          <div class="tzlinks">
+            <button type="button" class="tzlink" id="tzNameLink">Personalize with your name</button>
+            <button type="button" class="tzlink" id="tzToManual">Set the time manually</button>
+          </div>
+          <div class="wbtns"><button type="button" class="btn btn-primary" id="tzBeginBtn">Begin &rsaquo;</button></div>
+        </div>
+        <div class="tzpanel tzpanel-time">
+          <div class="w-mark">Resting Word</div>
+          <h2>Set the time</h2>
+          <p class="sub">Only if this unit will never connect to Wi-Fi. Drag each dial up or down.</p>
+          <div class="tzwheels">
+            <div class="wheelgrp"><div class="wheel" id="whMon" aria-label="Month"></div><div class="wheel" id="whDay" aria-label="Day"></div><div class="wheel wheel-yr" id="whYr" aria-label="Year"></div></div>
+            <div class="wheelgrp"><div class="wheel wheel-nar" id="whHr" aria-label="Hour"></div><span class="wheelcolon">:</span><div class="wheel wheel-nar" id="whMin" aria-label="Minute"></div><div class="wheel wheel-nar" id="whAp" aria-label="AM or PM"></div></div>
+          </div>
+          <div class="wbtns"><button type="button" class="btn btn-ghost" id="tzBackBtn">&lsaquo; Back</button><button type="button" class="btn btn-primary" id="tzBeginBtn2">Begin &rsaquo;</button></div>
+        </div>
+      </div>
       <!-- 3. Clock -->
       <div class="layer clockface hidden" id="clockface">
         <div class="greeting" id="greeting"></div>
@@ -284,6 +352,7 @@
         <div class="pickers" id="settingsPickers"></div>
         <div class="sheet-actions">
           <button class="btn btn-ghost" id="shuffleBtn">Shuffle</button>
+          <button class="btn btn-ghost" id="tzChangeBtn">Time zone</button>
           <button class="btn btn-ghost" id="resetBtn">Reset display</button>
           <button class="btn btn-primary" id="doneBtn">Done</button>
         </div>
@@ -430,7 +499,7 @@
   var device=document.querySelector('.device');
   var timeEl=document.getElementById('time'), dateEl=document.getElementById('date');
   var vblock=document.getElementById('vblock'), verseEl=document.getElementById('verse'), refEl=document.getElementById('ref');
-  var welcome=document.getElementById('welcome'), setup=document.getElementById('setup'), clockface=document.getElementById('clockface'), settings=document.getElementById('settings'), study=document.getElementById('study');
+  var welcome=document.getElementById('welcome'), setup=document.getElementById('setup'), clockface=document.getElementById('clockface'), settings=document.getElementById('settings'), study=document.getElementById('study'), tzsetup=document.getElementById('tzsetup');
   var greeting=document.getElementById('greeting'), taphint=document.getElementById('taphint'), recipeEl=document.getElementById('recipe');
   var ci=0, started=false, userName='', studyOpen=false, studyTimer=null;
 
@@ -444,7 +513,20 @@
   if(!device.dataset.reading) device.dataset.reading='kjv';
   if(!device.dataset.mood)    device.dataset.mood='none';
   var VDATA=null, VDAY=0, curVerse=null;
-  function dayNow(){ var d=new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset()*60000)/864e5); } // LOCAL day number: the daily verse rotation flips at the viewer's local midnight, not UTC midnight
+  // --- Timezone ownership --------------------------------------------------------------------------
+  // The APP owns the timezone, not the device OS clock. The owner picks their zone once at first boot;
+  // we render local time with Intl (whose tz database — including DST rules — is baked into the browser
+  // engine, so it works FULLY OFFLINE). This means the clock is correct regardless of what timezone the
+  // panel shipped set to (a China-built unit otherwise shows China time), and DST is handled automatically.
+  // TOFF is an optional manual correction (ms) for a never-networked unit whose absolute clock is wrong.
+  var TZ='', TOFF=0; // TZ='' => fall back to the device's own local time
+  function nowMs(){ return Date.now()+TOFF; }
+  function zparts(){ var d=new Date(nowMs());
+    if(!TZ) return {h:d.getHours(),m:d.getMinutes(),s:d.getSeconds(),y:d.getFullYear(),mo:d.getMonth(),da:d.getDate()};
+    try{ var p={}; new Intl.DateTimeFormat('en-US',{timeZone:TZ,hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d).forEach(function(x){ p[x.type]=x.value; });
+      return {h:(+p.hour)%24,m:+p.minute,s:+p.second,y:+p.year,mo:(+p.month)-1,da:+p.day};
+    }catch(e){ return {h:d.getHours(),m:d.getMinutes(),s:d.getSeconds(),y:d.getFullYear(),mo:d.getMonth(),da:d.getDate()}; } }
+  function dayNow(){ var z=zparts(); return Math.floor(Date.UTC(z.y,z.mo,z.da)/864e5); } // day number in the CHOSEN zone: the daily verse rotation flips at the owner's local midnight
   function md(a,n){ return ((a%n)+n)%n; }
   function gcd(a,b){ while(b){ var t=b; b=a%b; a=t; } return a; }
   // A standalone verse on the clock shouldn't look cut off: KJV often ends a verse mid-thought with ":" ";" or
@@ -546,7 +628,7 @@
     for(var i=0;i<clockVerses.length;i++){ if(clockVerses[i].h*60+clockVerses[i].m<=want) best=clockVerses[i]; }
     return {t:best.t,ref:best.ref,bk:'',c:best.h,v:best.m,kp:'',kn:'',kjv:best.t,web:'',th:[]};
   }
-  function liveVerseNow(){ var d=new Date(); return pickVerse(d.getHours()%12||12, d.getMinutes(), dayNow()); }
+  function liveVerseNow(){ var z=zparts(); return pickVerse(z.h%12||12, z.m, dayNow()); }
   var DEMOTOUR=[[3,16],[4,13],[7,14],[1,49],[8,28],[2,52],[11,28],[6,33],[12,0],[5,22],[9,36],[10,10],[3,5],[6,54],[4,0],[12,2],[2,0],[1,1]];
   var ti=0;
   function reRender(){ if(!started) return; curVerse = device.dataset.live==='on' ? liveVerseNow() : pickVerse(DEMOTOUR[ti][0],DEMOTOUR[ti][1],VDAY); showVerse(curVerse); }
@@ -608,7 +690,7 @@
     if(showCap) str+='<span class="cap">'+ap+'</span>';
     timeEl.innerHTML=str;
   }
-  function setDate(){ dateEl.textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}); }
+  function setDate(){ var o={weekday:'long',month:'long',day:'numeric'}; if(TZ) o.timeZone=TZ; try{ dateEl.textContent=new Intl.DateTimeFormat(undefined,o).format(new Date(nowMs())); }catch(e){ dateEl.textContent=new Date(nowMs()).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}); } }
   // Box fit-to-fill: binary-search the largest verse scale whose block stays within the target band.
   // Short verses hit the cap (tasteful, never a billboard); long verses shrink to fit; the centred
   // composition keeps the leftover space symmetric instead of pooling at the bottom.
@@ -680,7 +762,7 @@
   function showVerse(v){ vblock.classList.add('out'); setTimeout(function(){ verseEl.textContent=v.t; refEl.textContent=v.ref; fitVerse(); vblock.classList.remove('out'); },820); }
   function matchShow(i){ var v=clockVerses[i]; renderTime(v.h,v.m,0,false,'',false); setDate(); showVerse(v); }
   var lastClockKey='';
-  function liveTick(){ var d=new Date(),h=d.getHours(),m=d.getMinutes(),s=d.getSeconds(); var showSec=device.dataset.sec==='on'; var ap=h<12?'AM':'PM', hh=h%12||12;
+  function liveTick(){ var z=zparts(),h=z.h,m=z.m,s=z.s; var showSec=device.dataset.sec==='on'; var ap=h<12?'AM':'PM', hh=h%12||12;
     var key=hh+'|'+m+'|'+ap+'|'+showSec;
     if(key===lastClockKey){ // same minute & format: touch ONLY the seconds, never rebuild the colon, so its slow fade runs uninterrupted
       if(showSec){ var se=timeEl.querySelector('.sec'); if(se) se.textContent=':'+((s<10?'0':'')+s); }
@@ -714,7 +796,7 @@
 
   // Live clock: tick the time every second; swap the verse the instant the engine's pick for the minute changes.
   var lastVerseMin='';
-  setInterval(function(){ if(!started || device.dataset.live!=='on') return; liveTick(); if(studyOpen) return; dailyDedication(dayNow()); var d=new Date(), mk=d.getHours()+':'+d.getMinutes()+':'+dayNow(); if(mk===lastVerseMin) return; lastVerseMin=mk; var nv=liveVerseNow(); if(!curVerse||nv.ref!==curVerse.ref){ curVerse=nv; showVerse(nv); } },1000);
+  setInterval(function(){ if(!started || device.dataset.live!=='on') return; liveTick(); if(studyOpen) return; dailyDedication(dayNow()); var z=zparts(), mk=z.h+':'+z.m+':'+dayNow(); if(mk===lastVerseMin) return; lastVerseMin=mk; var nv=liveVerseNow(); if(!curVerse||nv.ref!==curVerse.ref){ curVerse=nv; showVerse(nv); } },1000);
   // Demo clock: ONLY when NOT live — advance the tour every 10s; each wrap bumps the rotation day + AM/PM.
   setInterval(function(){ if(!started||studyOpen||device.dataset.live==='on') return; ti=(ti+1)%DEMOTOUR.length; if(ti===0){ VDAY++; demoPM=!demoPM; dailyDedication(VDAY); } demoStep(); },10000);
   // Demo seconds: tick the seconds span when Seconds is on in demo/cycle mode, so the preview matches the Settings toggle (and the real live device).
@@ -725,7 +807,7 @@
     document.querySelectorAll('[data-opt]').forEach(function(b){ b.setAttribute('aria-pressed', device.dataset[b.dataset.opt]===b.dataset.val?'true':'false'); });
     document.querySelectorAll('[data-tog]').forEach(function(b){ b.setAttribute('aria-pressed', device.dataset[b.dataset.tog]==='on'?'true':'false'); });
   }
-  function save(){ try{ localStorage.setItem('vd_cfg', JSON.stringify({done:started,p:device.dataset.palette,l:device.dataset.layout,t:device.dataset.type,b:device.dataset.bg,date:device.dataset.date,sec:device.dataset.sec,mark:device.dataset.mark,live:device.dataset.live,r:device.dataset.reading,mo:device.dataset.mood,name:userName,ded:dedication,lv:lifeVerse,lt:lifeTime})); }catch(e){} }
+  function save(){ try{ localStorage.setItem('vd_cfg', JSON.stringify({done:started,p:device.dataset.palette,l:device.dataset.layout,t:device.dataset.type,b:device.dataset.bg,date:device.dataset.date,sec:device.dataset.sec,mark:device.dataset.mark,live:device.dataset.live,r:device.dataset.reading,mo:device.dataset.mood,name:userName,ded:dedication,lv:lifeVerse,lt:lifeTime,tz:TZ,toff:TOFF})); }catch(e){} }
   function setAttr(k,v){ device.dataset[k]=v; refreshAll(); updateRecipe(); save(); if(started) requestAnimationFrame(fitVerse); }
   function toggleAttr(k){ var on=device.dataset[k]!=='on'; device.dataset[k]=on?'on':'off'; if(k==='live') applyMode(); else if(started){ if(device.dataset.live==='on') liveTick(); else renderDemoTime(); } refreshAll(); save(); if(started) requestAnimationFrame(fitVerse); }
   window.addEventListener('resize', function(){ requestAnimationFrame(function(){ if(started) fitVerse(); if(studyOpen) fitStudy(); if(!setup.classList.contains('hidden')) fitSheet(setup); if(!settings.classList.contains('hidden')) fitSheet(settings); }); });
@@ -735,12 +817,12 @@
     var t=e.target.closest('[data-tog]'); if(t){ toggleAttr(t.dataset.tog); return; }
   });
 
-  function show(layer){ [welcome,setup,clockface,settings,study].forEach(function(l){ l.classList.toggle('hidden', l!==layer); });
+  function show(layer){ [welcome,setup,clockface,settings,study,tzsetup].forEach(function(l){ l.classList.toggle('hidden', l!==layer); });
     device.classList.toggle('tall', layer!==clockface); // on phones the sheets + welcome get a taller frame for legibility; the clock stays landscape (the real product shape)
     if(layer===setup||layer===settings) requestAnimationFrame(function(){ fitSheet(layer); requestAnimationFrame(function(){ fitSheet(layer); }); }); } // double-rAF so the 2-column layout settles before the final fit
   function showGreeting(){ if(userName){ greeting.textContent='Grace & peace, '+userName; greeting.classList.add('show'); setTimeout(function(){greeting.classList.remove('show');},4500); } }
   function enterClock(){
-    userName=(document.getElementById('nameInput').value||'').trim();
+    var _ni=(document.getElementById('nameInput').value||'').trim(); if(_ni) userName=_ni; // web welcome name box; don't clobber a name set on the kiosk (tz setup) or in settings
     show(clockface); started=true; applyMode();
     if(tierCfg().personal && dedication){ lastDedicDay=(device.dataset.live==='on'?dayNow():VDAY); showDedicationIntro(); } else showGreeting();
     taphint.classList.add('show'); setTimeout(function(){taphint.classList.remove('show');},5200);
@@ -749,6 +831,69 @@
   document.getElementById('toSetupBtn').addEventListener('click',function(){ show(setup); });
   document.getElementById('skipBtn').addEventListener('click',enterClock);
   document.getElementById('startBtn').addEventListener('click',enterClock);
+
+  // --- First-boot time zone picker (device/kiosk) -----------------------------------------------
+  var TZZONES=[
+    ['America/New_York','Eastern time — New York'],
+    ['America/Chicago','Central time — Chicago'],
+    ['America/Denver','Mountain time — Denver'],
+    ['America/Phoenix','Arizona — Phoenix (no daylight saving)'],
+    ['America/Los_Angeles','Pacific time — Los Angeles'],
+    ['America/Anchorage','Alaska — Anchorage'],
+    ['Pacific/Honolulu','Hawaii — Honolulu']
+  ];
+  var tzPick=TZ||'America/New_York';
+  function renderTzList(){ var el=document.getElementById('tzList'); if(!el) return;
+    el.innerHTML=TZZONES.map(function(z){ return '<button type="button" class="tz-opt'+(z[0]===tzPick?' sel':'')+'" data-tz="'+esc(z[0])+'">'+esc(z[1])+'</button>'; }).join('');
+    el.querySelectorAll('.tz-opt').forEach(function(b){ b.addEventListener('click',function(){ tzPick=b.getAttribute('data-tz'); renderTzList(); }); }); }
+  function openTzSetup(){ tzPick=TZ||'America/New_York'; renderTzList(); tzsetup.classList.remove('show-time'); tzFillWheels(nowMs());
+    var nl=document.getElementById('tzNameLink'), ni=document.getElementById('tzNameInput'); // prefill + reveal the name field if a name is already set, else keep it tucked behind the link
+    if(ni&&nl){ ni.value=userName||''; if(userName){ ni.hidden=false; nl.hidden=true; } else { ni.hidden=true; nl.hidden=false; } }
+    show(tzsetup); }
+  // Manual "set the time" — iOS-style DRAG WHEELS: press a dial and slide up/down to scrub the value.
+  function makeWheel(el, items){
+    if(!el) return { setByVal:function(){}, val:function(){ return items[0].v; } };
+    var track=document.createElement('div'); track.className='wheel-track';
+    track.innerHTML=items.map(function(it){ return '<div class="wheel-item">'+it.label+'</div>'; }).join('');
+    el.innerHTML=''; el.appendChild(track);
+    var idx=0, ROW=0, drag=false, y0=0, i0=0;
+    function m(){ var it=track.children[0]; ROW=it?it.getBoundingClientRect().height:0; }
+    function place(anim){ m(); if(!ROW) return; track.style.transition=anim?'transform .26s cubic-bezier(.2,.7,.2,1)':'none'; track.style.transform='translateY('+(ROW-idx*ROW)+'px)';
+      for(var k=0;k<track.children.length;k++) track.children[k].classList.toggle('sel',k===idx); }
+    function set(i,anim){ i=Math.max(0,Math.min(items.length-1,i)); idx=i; place(anim); }
+    el.addEventListener('pointerdown',function(e){ m(); if(!ROW) return; drag=true; y0=e.clientY; i0=idx; try{el.setPointerCapture(e.pointerId);}catch(_){ } track.style.transition='none'; e.preventDefault(); });
+    el.addEventListener('pointermove',function(e){ if(!drag||!ROW) return; var dy=e.clientY-y0; track.style.transform='translateY('+(ROW-i0*ROW+dy)+'px)'; });
+    function end(e){ if(!drag) return; drag=false; var dy=((e&&e.clientY)||y0)-y0; set(i0-Math.round(dy/ROW),true); }
+    el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end); el.addEventListener('lostpointercapture',end);
+    el.addEventListener('wheel',function(e){ e.preventDefault(); set(idx+(e.deltaY>0?1:-1),true); },{passive:false});
+    place(false);
+    return { setByVal:function(v){ for(var k=0;k<items.length;k++){ if(items[k].v===v){ set(k,false); return; } } set(0,false); }, val:function(){ return items[idx].v; } };
+  }
+  function rng(a,b,pad){ var o=[]; for(var i=a;i<=b;i++) o.push({v:i,label:(pad&&i<10?'0':'')+i}); return o; }
+  var _MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], _y0=new Date().getFullYear();
+  var whMon=makeWheel(document.getElementById('whMon'), _MON.map(function(l,i){ return {v:i,label:l}; }));
+  var whDay=makeWheel(document.getElementById('whDay'), rng(1,31,false));
+  var whYr =makeWheel(document.getElementById('whYr'),  rng(_y0-1,_y0+4,false));
+  var whHr =makeWheel(document.getElementById('whHr'),  rng(1,12,false));
+  var whMin=makeWheel(document.getElementById('whMin'), rng(0,59,true));
+  var whAp =makeWheel(document.getElementById('whAp'),  [{v:'AM',label:'AM'},{v:'PM',label:'PM'}]);
+  function tzFillWheels(ms){ var d=new Date(ms), H=d.getHours();
+    whMon.setByVal(d.getMonth()); whDay.setByVal(d.getDate()); whYr.setByVal(d.getFullYear()); whHr.setByVal(H%12||12); whMin.setByVal(d.getMinutes()); whAp.setByVal(H<12?'AM':'PM'); }
+  function tzReadWheels(){ var H=(whHr.val()%12)+(whAp.val()==='PM'?12:0), p=function(n){ return (n<10?'0':'')+n; };
+    return whYr.val()+'-'+p(whMon.val()+1)+'-'+p(whDay.val())+'T'+p(H)+':'+p(whMin.val()); }
+  // Convert a wall-clock string ("YYYY-MM-DDTHH:MM") meant in zone `tz` to the true epoch ms, DST-aware.
+  function tzOffsetMs(tz,epoch){ var p={}; new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(epoch)).forEach(function(x){p[x.type]=x.value;}); return Date.UTC(+p.year,(+p.month)-1,+p.day,(+p.hour)%24,+p.minute,+p.second)-epoch; }
+  function wallToEpoch(wall,tz){ var asUTC=new Date(wall+':00Z').getTime(); if(!isFinite(asUTC)) return NaN; var e1=asUTC-tzOffsetMs(tz,asUTC); return asUTC-tzOffsetMs(tz,e1); }
+  function tzBegin(useManual){ TZ=tzPick;
+    var nm=document.getElementById('tzNameInput'); if(nm){ userName=(nm.value||'').trim(); } // optional name from the Personalize field
+    if(useManual){ var e=wallToEpoch(tzReadWheels(),TZ); if(isFinite(e)) TOFF=e-Date.now(); } // manual correction for a unit that is offline with a wrong clock
+    save(); enterClock(); }
+  document.getElementById('tzBeginBtn').addEventListener('click',function(){ tzBegin(false); });
+  document.getElementById('tzBeginBtn2').addEventListener('click',function(){ tzBegin(true); });
+  document.getElementById('tzNameLink').addEventListener('click',function(){ var i=document.getElementById('tzNameInput'); i.hidden=false; this.hidden=true; try{i.focus();}catch(_){} });
+  document.getElementById('tzToManual').addEventListener('click',function(){ tzFillWheels(nowMs()); tzsetup.classList.add('show-time'); });
+  document.getElementById('tzBackBtn').addEventListener('click',function(){ tzsetup.classList.remove('show-time'); });
+  var tzChangeBtn=document.getElementById('tzChangeBtn'); if(tzChangeBtn) tzChangeBtn.addEventListener('click',openTzSetup);
   var nameAtOpen='';
   document.getElementById('doneBtn').addEventListener('click',function(){
     var el=document.getElementById('settingsName'); if(el){ userName=(el.value||'').trim(); setEngraving(); if(userName && userName!==nameAtOpen) showGreeting(); }
@@ -760,7 +905,10 @@
   document.getElementById('resetCancel').addEventListener('click',function(){ resetConfirm.classList.add('hidden'); });
   document.getElementById('resetConfirmBtn').addEventListener('click',function(){
     try{ localStorage.removeItem('vd_cfg'); }catch(e){}
-    started=false; userName=''; var ni=document.getElementById('nameInput'); if(ni) ni.value=''; resetConfirm.classList.add('hidden'); show(welcome);
+    started=false; userName=''; var ni=document.getElementById('nameInput'); if(ni) ni.value=''; resetConfirm.classList.add('hidden');
+    // A shipped unit has no "demo welcome" — reset returns to the first-boot time-zone setup, not the name screen.
+    if(document.documentElement.classList.contains('kiosk')){ TZ=''; TOFF=0; openTzSetup(); }
+    else show(welcome);
   });
   document.getElementById('replayBtn').addEventListener('click',function(){ started=false; show(welcome); });
 
@@ -931,6 +1079,7 @@
         var MO={none:1,comfort:1,peace:1,strength:1,gratitude:1,hope:1,love:1,faith:1,wisdom:1,guidance:1}; if(MO[c.mo]) device.dataset.mood=c.mo;
         if(c.lv==='none'||LIFEVERSES[+c.lv]) lifeVerse=c.lv;
         if(c.lt==='off'||LIFETIMEMAP[c.lt]) lifeTime=c.lt;
+        if(typeof c.tz==='string') TZ=c.tz; if(typeof c.toff==='number'&&isFinite(c.toff)) TOFF=c.toff;
         refreshAll(); updateRecipe();
       }
     }catch(e){}
@@ -940,7 +1089,7 @@
     if(window.__KIOSK__ || /[?&]kiosk=1/.test(location.search)){
       document.documentElement.classList.add('kiosk');
       device.dataset.live='on';
-      enterClock();
+      if(TZ){ enterClock(); } else { openTzSetup(); } // first boot: pick the time zone once; remembered thereafter
     }
   })();
 })();
