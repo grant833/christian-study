@@ -1,163 +1,68 @@
-# Resting Word — Google Ads Search Campaign (ready to paste)
+# Resting Word — Google Ads (as built) + After-Publish Checklist
 
-A starter Search campaign for restingword.com. Everything below is sized to Google's limits (headlines ≤30 chars, descriptions ≤90). Char counts are in [brackets]. You paste these into the builder; **you set the budget, payment, and hit publish** — I've left those to you.
+Pre-launch Search campaign driving traffic to restingword.com (reservations + email signups). This reflects what's actually set up in the account.
 
-> ⚠️ Before this campaign can optimize or show ROI, set up **conversion tracking** (see the last section). Until then, run it on "Maximize clicks" with a CPC cap, not "Maximize conversions."
+## What's live (campaign: `Search – Resting Word – US`)
+- **Goal:** traffic/awareness (product not for sale yet — site takes $1 founder reservations + email signups).
+- **Networks:** Google Search only. **Display Network OFF** (kept Search Partners on).
+- **Location / Language:** United States / English.
+- **Bidding:** Maximize **Clicks**, max-CPC cap **$2.00**.
+- **Budget:** **$25/day** (est. ~290 clicks/week at ~$0.60 CPC).
+- **Status:** submitted — live after Google's ad review.
 
----
-
-## Campaign settings
-- **Type:** Search. **Networks:** uncheck "Display Network" and uncheck "Search partners" to start (cleaner data).
-- **Locations:** United States. **Language:** English.
-- **Bidding:** *Maximize clicks* with a **max CPC limit of $2.00** (switch to Maximize conversions once you have ~15–30 tracked purchases).
-- **Budget:** start **$25/day** (~$750/mo). Enough to learn which keywords convert without overspending; raise what works.
-- **Ad schedule:** all week to start; trim later from the hour/day report.
-- **Name:** `Search – Resting Word – US`
-
----
-
-## Ad groups, keywords & negatives
-
-Use **phrase** `"..."` and **exact** `[...]` match for control on a new account (broad match burns budget without conversion data). One responsive search ad (RSA) per ad group.
-
-### Ad group 1 — Scripture Clock (core intent)
+### Keywords (phrase + exact)
 ```
-"scripture clock"
-[scripture clock]
-"bible verse clock"
-[bible verse clock]
+"scripture clock"  [scripture clock]
+"bible verse clock"  [bible verse clock]
 "bible clock"
 "scripture verse clock"
 "digital scripture clock"
-"christian clock"
-```
-
-### Ad group 2 — Verse Display (device intent)
-```
 "daily bible verse display"
-"scripture display for home"
 "bible verse display"
-"bible verse of the day display"
-"scripture wall display"
+"scripture display for home"
+"verse of the day clock"
+"christian wall clock"
 ```
 
-### Ad group 3 — Christian Gift (gift intent)
-```
-"christian gift for her"
-"christian gift for him"
-"meaningful christian gift"
-"religious gift"
-"faith gift"
-"christian housewarming gift"
-```
-
-### Ad group 4 — Brand (cheap, defends your name)
-```
-"resting word"
-[resting word]
-"resting word clock"
-"restingword"
-```
-
-### Campaign negative keyword list (add once, applies to all ad groups)
-```
-free
-app
-apps
-screensaver
-wallpaper
-printable
-svg
-coloring
-clipart
-tattoo
-lyrics
-song
-sermon sermon
-meaning
-define
-grandfather clock
-alarm clock
-cuckoo
-used
-jobs
-salary
-pdf
-download
-template
-```
+### Ad copy (pre-launch angle — matches the site)
+**Headlines:** The Right Verse, Right Time · A Bible Verse for the Time · At 3:16, It Rests on 3:16 · Scripture Clock, Coming Soon · Lock the Founder's Price · Reserve Yours for $1 · See the Interactive Demo · An Always-On Verse Display · KJV Scripture, All Day · A Meaningful Christian Gift · Resting Word
+**Descriptions:** An always-on display that shows a KJV verse for the time. Reserve the founder's price. · Coming soon. Lock the $299 founder's price for $1, fully refundable. Join the list. · At 3:16 it rests on John 3:16. See the demo and be first at launch. · A different KJV verse every minute - a meaningful gift. Reserve yours today.
 
 ---
 
-## Responsive Search Ad — core/display ad groups (1 & 2)
+# After-publish checklist (makes it a strong account)
 
-**Final URL:** https://restingword.com
+Do these in the normal Google Ads interface once the campaign is approved. The guided "first campaign" flow can't do them.
 
-**Headlines** (pin "Resting Word" to Position 1 if you want the brand always shown)
-1. Scripture Clock for Your Home [29]
-2. A Bible Verse, Every Minute [27]
-3. The Clock That Shows Scripture [30]
-4. KJV Scripture, All Day Long [27]
-5. A Verse for Every Hour [22]
-6. Always-On Verse Display [23]
-7. Scripture on Your Wall [22]
-8. Resting Word [12]
-9. A Verse That Fits the Time [26]
-10. Premium Scripture Display [25]
-11. Give the Gift of Scripture [26]
-12. Bring the Word Into Your Day [28]
-13. Works Fully Offline [19]
-14. A Meaningful Christian Gift [27]
-15. Scripture, Minute by Minute [27]
+### 1. Conversion tracking — do this first (the "Google tag" prompt)
+- Choose **Install with Shopify** → it adds the Google tag via Shopify's Google & YouTube channel (no code).
+- Then create two conversion actions (Goals → Conversions → New):
+  - **Reservation** — fires on the $1 reservation / checkout-complete. Mark as **Primary**.
+  - **Email signup** — fires on the "Notify me" submit. Mark as **Secondary** (observe only).
+- Why: lets you later switch bidding from Maximize Clicks to **Maximize Conversions** and see real cost-per-reservation.
 
-**Descriptions**
-1. An always-on display that shows a KJV verse matching the time, all day in your home. [83]
-2. A different Scripture verse for every minute of the day. Premium, and fully offline. [84]
-3. More than a clock — Scripture at a glance, no phone and no subscription. A quiet gift. [85]
-4. The King James Bible, shown one verse at a time on a beautiful always-on display. [81]
+### 2. Add negative keywords (important at a low budget)
+Campaign → Keywords → Negative keywords → add:
+```
+free · app · apps · screensaver · wallpaper · printable · svg · coloring · clipart
+tattoo · lyrics · song · meaning · define · grandfather clock · alarm clock · cuckoo
+used · jobs · salary · pdf · download · template · diy · how to make
+```
+Then check **Search terms** weekly and add any junk you see as negatives.
 
-## Responsive Search Ad — Gift ad group (3)
-Reuse the headlines above but **pin** these gift-leaning ones high:
-- A Meaningful Christian Gift [27]
-- Give the Gift of Scripture [26]
-- Scripture Clock for Your Home [29]
+### 3. Add ad extensions (assets)
+- **Sitelinks** (once the site has more than one page/section): How It Works · The Demo · Reserve Founder's Price · The Story.
+- **Callouts:** A Verse Every Minute · Full KJV Scripture · Works Fully Offline · Founder's Price · No Subscription.
+- **Structured snippet** (Features): Verse every minute, KJV Scripture, Offline, Premium frame, Always-on.
+- These bump ad strength from "Average" toward "Good/Excellent" and raise CTR.
 
-Swap Description 1 for:
-- A keepsake gift for believers — Scripture in their home, every minute of the day. [82]
+### 4. First two weeks
+- Let it run; don't touch bids for ~1 week (learning).
+- Add search-term negatives every few days.
+- Validate real keyword volume in **Keyword Planner** (I can't see live volumes from here).
+- Once ~15–30 reservations/signups are tracked, switch bidding to **Maximize Conversions**.
+- Later, for a stronger structure: split into themed ad groups (clock / display / gift) in Expert Mode.
 
----
-
-## Ad extensions (assets)
-
-**Sitelinks** (link text ≤25; each with 2 optional description lines ≤35)
-- How It Works — "A verse for every minute" / "See the clock in action"
-- The Verse Library — "Hand-picked KJV Scripture" / "A verse for every time"
-- A Christian Gift — "A keepsake for believers" / "Meaningful, not disposable"
-- Works Offline — "No Wi-Fi or phone needed" / "Set it once, it just runs"
-
-**Callouts** (≤25 each)
-- A Verse Every Minute
-- Full KJV Scripture
-- Works Fully Offline
-- Premium Frame
-- Always-On Display
-- No Subscription
-
-**Structured snippet** — Header: *Features* →
-`Verse every minute, KJV Scripture, Offline, Premium frame, Always-on`
-
----
-
-## Conversion tracking (do this to make the campaign worth running)
-1. In Google Ads: **Goals → Conversions → New conversion action → Website**, create a **Purchase** action.
-2. Install the **Google tag** on restingword.com and fire the purchase event on the order-confirmation page (Shopify has a built-in Google & YouTube channel that does this — connect it there).
-3. Once ~15–30 purchases are recorded, switch bidding to **Maximize conversions** (or Target ROAS).
-
-## First-two-weeks checklist
-- Day 1: launch on Maximize clicks, $25/day, max CPC $2.
-- Day 3–4: add search-term negatives (Keywords → Search terms → add junk as negative).
-- Week 1: pause any keyword with lots of clicks and zero add-to-carts.
-- Week 2: shift budget toward the ad groups with the cheapest clicks + best engagement; validate real search volume in **Keyword Planner** (I can't see live volumes/CPCs from here).
-
----
-*Note: I can't verify live keyword volumes or CPCs without the Keyword Planner inside your account — treat the keyword list as a strong starting set to validate and prune there.*
+### Notes
+- Google will nudge you to raise the budget above ~$85/day — ignore it; low and steady is the plan pre-launch.
+- Ads use a "coming soon / reserve" angle so they match the landing page and pass review (no "buy now" where there's no cart).
