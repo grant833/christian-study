@@ -133,7 +133,9 @@
 
   /* Welcome — FIXED brand colors, identical on every unit, independent of the chosen palette */
   #welcome{--fg:#2c2822; --sub:rgba(44,40,34,.58); --acc:#96742e; --c1:#efe7d8; color:var(--fg);
-    background:radial-gradient(130% 120% at 50% 12%, #f4eee2 0%, #e6ddcb 76%)} /* neutral Stone brand ground: warm parchment, charcoal text, brass accent */
+    background:radial-gradient(130% 120% at 50% 12%, #f4eee2 0%, #e6ddcb 76%)} /* neutral Stone brand ground (web demo welcome): warm parchment, charcoal text, brass accent */
+  #tzsetup{--fg:#ece3d2; --sub:rgba(236,227,210,.55); --acc:#e6ddcb; --c1:#141414; color:var(--fg);
+    background:radial-gradient(130% 120% at 50% 10%, #1c1c1c 0%, #000 80%)} /* first-boot: obsidian ground with warm Stone text + buttons */
   .welcome .w-mark{font-size:2.1cqw; letter-spacing:.26em; text-transform:uppercase; color:var(--acc); font-weight:600; margin-bottom:3cqw}
   .welcome h2{font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; font-size:7.4cqw; margin:0 0 2cqw; line-height:1.1}
   .welcome .sub{font-size:2.4cqw; color:var(--sub); margin:0 0 5cqw; max-width:72%; line-height:1.5}
@@ -145,13 +147,20 @@
   .btn-primary{background:var(--acc); color:#120f08; border:none; font-size:calc(2.2cqw * var(--setfit,1)); padding:calc(1.5cqw * var(--setfit,1)) calc(3.6cqw * var(--setfit,1))}
   .btn-ghost{background:transparent; color:var(--fg); border:1px solid color-mix(in srgb,var(--fg) 30%,transparent); font-size:calc(2.2cqw * var(--setfit,1)); padding:calc(1.4cqw * var(--setfit,1)) calc(3.1cqw * var(--setfit,1))}
   /* First-boot timezone picker (device/kiosk) */
-  .tzsetup .tzlist{display:flex; flex-direction:column; gap:1.3cqw; width:100%; max-width:62cqw; margin:1.4cqw auto 2cqw; max-height:44cqw; overflow-y:auto}
+  .tzsetup .tzlist{display:flex; flex-direction:column; gap:1.3cqw; width:100%; max-width:62cqw; margin:1.4cqw auto 1.4cqw; max-height:40cqw; overflow-y:auto; scrollbar-width:none; -ms-overflow-style:none;
+    -webkit-mask-image:linear-gradient(to bottom, #000 86%, transparent 100%); mask-image:linear-gradient(to bottom, #000 86%, transparent 100%)} /* hidden scrollbar; the soft bottom fade + a half-visible row signal there's more to scroll */
+  .tzsetup .tzlist::-webkit-scrollbar{display:none}
   .tzsetup .tz-opt{font-family:Inter,sans-serif; font-size:2.3cqw; padding:1.5cqw 2.4cqw; border-radius:999px; border:1px solid color-mix(in srgb,var(--fg) 24%,transparent); background:transparent; color:var(--fg); cursor:pointer; text-align:left; transition:background .15s ease,border-color .15s ease,color .15s ease}
   .tzsetup .tz-opt.sel{background:var(--acc); color:#120f08; border-color:var(--acc); font-weight:600}
   .tzsetup .tzmanual{width:100%; max-width:62cqw; margin:0 auto 2cqw; font-family:Inter,sans-serif; font-size:1.9cqw; color:var(--sub); text-align:center}
   .tzsetup .tzmanual summary{cursor:pointer; letter-spacing:.04em}
-  .tzsetup .tzmanual .tzhint{font-size:1.6cqw; margin:.9cqw 0 0}
-  .tzsetup .tzmanual input{margin-top:1.1cqw; font-family:Inter,sans-serif; font-size:2cqw; padding:1cqw 1.6cqw; border-radius:12px; border:1px solid color-mix(in srgb,var(--fg) 24%,transparent); background:transparent; color:var(--fg)}
+  .tzsetup .tzmanual .tzhint{font-size:1.6cqw; margin:.9cqw 0 1.4cqw}
+  .tzsetup .tzset{display:flex; flex-direction:column; gap:1.2cqw; align-items:center}
+  .tzsetup .tzset-row{display:flex; align-items:center; gap:.9cqw; flex-wrap:wrap; justify-content:center}
+  .tzsetup .tzset-lbl{font-size:1.5cqw; letter-spacing:.14em; text-transform:uppercase; color:var(--sub); min-width:7cqw; text-align:right}
+  .tzsetup .tzsel{font-family:Inter,sans-serif; font-size:2cqw; padding:.9cqw 1.3cqw; border-radius:12px; border:1px solid color-mix(in srgb,var(--fg) 26%,transparent); background:color-mix(in srgb,var(--fg) 5%,transparent); color:var(--fg); cursor:pointer}
+  .tzsetup .tzcolon{font-size:2.2cqw; color:var(--fg); margin:0 -.3cqw}
+  .tzsetup .tzap{font-family:Inter,sans-serif; font-weight:600; font-size:1.8cqw; padding:.9cqw 1.9cqw; border-radius:999px; border:1px solid color-mix(in srgb,var(--fg) 26%,transparent); background:transparent; color:var(--fg); cursor:pointer; letter-spacing:.08em; min-width:9.5cqw}
 
   /* --setfit scales the whole sheet to fit with no scroll; a landscape 2-column layout uses the wide screen so it rarely needs to */
   .sheet{--setfit:1; align-items:stretch; justify-content:center; padding:4.5% 6%; overflow:hidden; gap:calc(2cqw * var(--setfit)); text-align:left}
@@ -278,7 +287,19 @@
         <details class="tzmanual" id="tzManual">
           <summary>Clock showing the wrong time? Set it</summary>
           <p class="tzhint">Only needed if this unit will never connect to Wi-Fi — otherwise leave this alone.</p>
-          <input id="tzTimeInput" type="datetime-local">
+          <div class="tzset">
+            <div class="tzset-row"><span class="tzset-lbl">Date</span>
+              <select id="tzMon" class="tzsel" aria-label="Month"></select>
+              <select id="tzDay" class="tzsel" aria-label="Day"></select>
+              <select id="tzYr" class="tzsel" aria-label="Year"></select>
+            </div>
+            <div class="tzset-row"><span class="tzset-lbl">Time</span>
+              <select id="tzHr" class="tzsel" aria-label="Hour"></select>
+              <span class="tzcolon">:</span>
+              <select id="tzMin" class="tzsel" aria-label="Minute"></select>
+              <button type="button" class="tzap" id="tzAp" data-ap="PM">PM</button>
+            </div>
+          </div>
         </details>
         <div class="wbtns"><button class="btn btn-primary" id="tzBeginBtn">Begin &rsaquo;</button></div>
       </div>
@@ -800,16 +821,32 @@
   function renderTzList(){ var el=document.getElementById('tzList'); if(!el) return;
     el.innerHTML=TZZONES.map(function(z){ return '<button type="button" class="tz-opt'+(z[0]===tzPick?' sel':'')+'" data-tz="'+esc(z[0])+'">'+esc(z[1])+'</button>'; }).join('');
     el.querySelectorAll('.tz-opt').forEach(function(b){ b.addEventListener('click',function(){ tzPick=b.getAttribute('data-tz'); renderTzList(); }); }); }
-  function openTzSetup(){ tzPick=TZ||'America/New_York'; renderTzList();
-    var ti=document.getElementById('tzTimeInput'); if(ti){ try{ var d=new Date(nowMs()-new Date().getTimezoneOffset()*60000); ti.value=d.toISOString().slice(0,16); }catch(e){} }
-    show(tzsetup); }
+  function openTzSetup(){ tzPick=TZ||'America/New_York'; renderTzList(); tzFillSetter(nowMs()); show(tzsetup); }
+  // Manual "set the time" — clean brand-styled selects (no native datetime popup).
+  (function initTzSetter(){
+    var mon=document.getElementById('tzMon'); if(!mon) return;
+    var MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    function fill(el,a,b,pad,labels){ var h=''; for(var i=a;i<=b;i++){ var lbl=labels?labels[i-a]:(pad&&i<10?'0'+i:''+i); h+='<option value="'+i+'">'+lbl+'</option>'; } el.innerHTML=h; }
+    fill(mon,0,11,false,MON);
+    fill(document.getElementById('tzDay'),1,31,false);
+    var y0=new Date().getFullYear(); fill(document.getElementById('tzYr'),y0-1,y0+3,false);
+    fill(document.getElementById('tzHr'),1,12,false);
+    fill(document.getElementById('tzMin'),0,59,true);
+    var ap=document.getElementById('tzAp'); if(ap) ap.addEventListener('click',function(){ var v=ap.getAttribute('data-ap')==='AM'?'PM':'AM'; ap.setAttribute('data-ap',v); ap.textContent=v; });
+  })();
+  function tzFillSetter(ms){ var d=new Date(ms), H=d.getHours(), ap=H<12?'AM':'PM', hh=H%12||12, set=function(id,v){ var e=document.getElementById(id); if(e) e.value=v; };
+    set('tzMon',d.getMonth()); set('tzDay',d.getDate()); set('tzYr',d.getFullYear()); set('tzHr',hh); set('tzMin',d.getMinutes());
+    var a=document.getElementById('tzAp'); if(a){ a.setAttribute('data-ap',ap); a.textContent=ap; } }
+  function tzReadSetter(){ var g=function(id){ return document.getElementById(id); }; if(!g('tzMon')) return null;
+    var a=g('tzAp'), ap=a?a.getAttribute('data-ap'):'AM', H=(+g('tzHr').value)%12 + (ap==='PM'?12:0), p=function(n){ return (n<10?'0':'')+n; };
+    return (+g('tzYr').value)+'-'+p((+g('tzMon').value)+1)+'-'+p(+g('tzDay').value)+'T'+p(H)+':'+p(+g('tzMin').value); }
   // Convert a wall-clock string ("YYYY-MM-DDTHH:MM") meant in zone `tz` to the true epoch ms, DST-aware.
   function tzOffsetMs(tz,epoch){ var p={}; new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(epoch)).forEach(function(x){p[x.type]=x.value;}); return Date.UTC(+p.year,(+p.month)-1,+p.day,(+p.hour)%24,+p.minute,+p.second)-epoch; }
   function wallToEpoch(wall,tz){ var asUTC=new Date(wall+':00Z').getTime(); if(!isFinite(asUTC)) return NaN; var e1=asUTC-tzOffsetMs(tz,asUTC); return asUTC-tzOffsetMs(tz,e1); }
   document.getElementById('tzBeginBtn').addEventListener('click',function(){
     TZ=tzPick;
-    var man=document.getElementById('tzManual'), ti=document.getElementById('tzTimeInput');
-    if(man&&man.open&&ti&&ti.value){ var e=wallToEpoch(ti.value,TZ); if(isFinite(e)) TOFF=e-Date.now(); } // manual correction for a unit whose clock is wrong and that will never go online
+    var man=document.getElementById('tzManual');
+    if(man&&man.open){ var w=tzReadSetter(); if(w){ var e=wallToEpoch(w,TZ); if(isFinite(e)) TOFF=e-Date.now(); } } // manual correction for a unit whose clock is wrong and that will never go online
     save(); enterClock(); });
   var tzChangeBtn=document.getElementById('tzChangeBtn'); if(tzChangeBtn) tzChangeBtn.addEventListener('click',openTzSetup);
   var nameAtOpen='';
