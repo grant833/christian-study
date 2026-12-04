@@ -827,10 +827,14 @@
   // Convert a wall-clock string ("YYYY-MM-DDTHH:MM") meant in zone `tz` to the true epoch ms, DST-aware.
   function tzOffsetMs(tz,epoch){ var p={}; new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(epoch)).forEach(function(x){p[x.type]=x.value;}); return Date.UTC(+p.year,(+p.month)-1,+p.day,(+p.hour)%24,+p.minute,+p.second)-epoch; }
   function wallToEpoch(wall,tz){ var asUTC=new Date(wall+':00Z').getTime(); if(!isFinite(asUTC)) return NaN; var e1=asUTC-tzOffsetMs(tz,asUTC); return asUTC-tzOffsetMs(tz,e1); }
+  // First boot lands on a RANDOM colorway + layout so each unit feels its own out of the box (the owner can
+  // still change it in settings). Only the visual look (palette/layout/font/background) — not the date/seconds
+  // toggles, and nothing that filters the verses. tzBegin runs only at first-boot setup, so reboots keep the saved look.
+  function randomizeLook(){ OPTIONS.forEach(function(o){ device.dataset[o.key]=o.vals[Math.floor(Math.random()*o.vals.length)][0]; }); refreshAll(); updateRecipe(); }
   function tzBegin(useManual){ TZ=tzPick;
     var nm=document.getElementById('tzNameInput'); if(nm){ userName=(nm.value||'').trim(); } // optional name from the Personalize field
     if(useManual){ var e=wallToEpoch(tzReadWheels(),TZ); if(isFinite(e)) TOFF=e-Date.now(); } // manual correction for a unit that is offline with a wrong clock
-    save(); enterClock(); }
+    randomizeLook(); save(); enterClock(); }
   document.getElementById('tzBeginBtn').addEventListener('click',function(){ tzBegin(false); });
   document.getElementById('tzBeginBtn2').addEventListener('click',function(){ tzBegin(true); });
   document.getElementById('tzNameLink').addEventListener('click',function(){ var i=document.getElementById('tzNameInput'); i.hidden=false; this.hidden=true; try{i.focus();}catch(_){} });
