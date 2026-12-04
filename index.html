@@ -823,7 +823,10 @@
   document.getElementById('resetCancel').addEventListener('click',function(){ resetConfirm.classList.add('hidden'); });
   document.getElementById('resetConfirmBtn').addEventListener('click',function(){
     try{ localStorage.removeItem('vd_cfg'); }catch(e){}
-    started=false; userName=''; var ni=document.getElementById('nameInput'); if(ni) ni.value=''; resetConfirm.classList.add('hidden'); show(welcome);
+    started=false; userName=''; var ni=document.getElementById('nameInput'); if(ni) ni.value=''; resetConfirm.classList.add('hidden');
+    // A shipped unit has no "demo welcome" — reset returns to the first-boot time-zone setup, not the name screen.
+    if(document.documentElement.classList.contains('kiosk')){ TZ=''; TOFF=0; openTzSetup(); }
+    else show(welcome);
   });
   document.getElementById('replayBtn').addEventListener('click',function(){ started=false; show(welcome); });
 
