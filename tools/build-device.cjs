@@ -11,6 +11,10 @@ var root = path.join(__dirname, '..');
 var html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 var dataRaw = fs.readFileSync(path.join(root, 'versedata.json'), 'utf8');
 JSON.parse(dataRaw); // sanity: refuse to build from malformed data
+// Semantic invariant gate: a JSON-valid but broken data file (missing flagship/blessing, a gap run longer
+// than the fallback list, a pool over pool_max, an entry missing ref/bk/kjv) would freeze or repeat the
+// clock. check-data.js exits non-zero on any such regression; fail the build loudly rather than ship it.
+require('child_process').execFileSync('node', [path.join(__dirname, 'check-data.js')], { stdio: 'inherit' });
 
 var fontCssPath = path.join(root, 'tools', 'device-fonts.css');
 if (!fs.existsSync(fontCssPath)) {
