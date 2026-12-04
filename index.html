@@ -154,10 +154,14 @@
   .tzpanel-time{opacity:0; transform:translateY(30px); pointer-events:none}
   #tzsetup.show-time .tzpanel-zone{opacity:0; transform:translateY(-30px); pointer-events:none}
   #tzsetup.show-time .tzpanel-time{opacity:1; transform:none; pointer-events:auto}
-  .tzsetup .tzlist{display:flex; flex-direction:column; gap:1.3cqw; width:100%; max-width:62cqw; margin:1.4cqw auto 1cqw; max-height:40cqw; overflow-y:auto; scrollbar-width:none; -ms-overflow-style:none;
-    -webkit-mask-image:linear-gradient(to bottom, #000 86%, transparent 100%); mask-image:linear-gradient(to bottom, #000 86%, transparent 100%)} /* hidden scrollbar; the soft bottom fade + a half-visible row signal there's more to scroll */
+  /* Compact headings on the setup screens so the zone list has room (landscape panels are short) */
+  .tzsetup h2{font-size:3.9cqw; margin:0 0 .9cqw}
+  .tzsetup .sub{font-size:1.65cqw; margin:0 0 1.8cqw; max-width:76%}
+  .tzsetup .w-mark{font-size:1.75cqw; margin-bottom:1.5cqw}
+  .tzsetup .tzlist{display:flex; flex-direction:column; gap:.6cqw; width:100%; max-width:56cqw; margin:.6cqw auto .6cqw; max-height:54cqw; overflow-y:auto; scrollbar-width:none; -ms-overflow-style:none;
+    -webkit-mask-image:linear-gradient(to bottom, #000 90%, transparent 100%); mask-image:linear-gradient(to bottom, #000 90%, transparent 100%)} /* hidden scrollbar; the soft bottom fade + a half-visible row signal there's more to scroll */
   .tzsetup .tzlist::-webkit-scrollbar{display:none}
-  .tzsetup .tz-opt{font-family:Inter,sans-serif; font-size:2.3cqw; padding:1.5cqw 2.4cqw; border-radius:999px; border:1px solid color-mix(in srgb,var(--fg) 24%,transparent); background:transparent; color:var(--fg); cursor:pointer; text-align:left; transition:background .15s ease,border-color .15s ease,color .15s ease}
+  .tzsetup .tz-opt{flex:0 0 auto; font-family:Inter,sans-serif; font-size:1.55cqw; padding:.82cqw 2cqw; border-radius:999px; border:1px solid color-mix(in srgb,var(--fg) 24%,transparent); background:transparent; color:var(--fg); cursor:pointer; text-align:left; transition:background .15s ease,border-color .15s ease,color .15s ease}
   .tzsetup .tz-opt.sel{background:var(--acc); color:#120f08; border-color:var(--acc); font-weight:600}
   .tzsetup .tzlink{background:none; border:none; color:var(--sub); font-family:Inter,sans-serif; font-size:1.85cqw; letter-spacing:.03em; cursor:pointer; margin:.6cqw 0 2.6cqw; padding:.6cqw; transition:color .15s ease}
   .tzsetup .tzlink:hover{color:var(--fg)}
