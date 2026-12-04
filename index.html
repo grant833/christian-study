@@ -158,23 +158,32 @@
   .tzsetup h2{font-size:3.9cqw; margin:0 0 .9cqw}
   .tzsetup .sub{font-size:1.65cqw; margin:0 0 1.8cqw; max-width:76%}
   .tzsetup .w-mark{font-size:1.75cqw; margin-bottom:1.5cqw}
-  .tzsetup .tzlist{display:flex; flex-direction:column; gap:.6cqw; width:100%; max-width:56cqw; margin:.6cqw auto .6cqw; max-height:54cqw; overflow-y:auto; scrollbar-width:none; -ms-overflow-style:none;
+  .tzsetup .tzlist{display:flex; flex-direction:column; gap:.9cqw; width:100%; max-width:48cqw; margin:.4cqw auto .8cqw; max-height:50cqw; overflow-y:auto; scrollbar-width:none; -ms-overflow-style:none;
     -webkit-mask-image:linear-gradient(to bottom, #000 90%, transparent 100%); mask-image:linear-gradient(to bottom, #000 90%, transparent 100%)} /* hidden scrollbar; the soft bottom fade + a half-visible row signal there's more to scroll */
   .tzsetup .tzlist::-webkit-scrollbar{display:none}
-  .tzsetup .tz-opt{flex:0 0 auto; font-family:Inter,sans-serif; font-size:1.55cqw; padding:.82cqw 2cqw; border-radius:999px; border:1px solid color-mix(in srgb,var(--fg) 24%,transparent); background:transparent; color:var(--fg); cursor:pointer; text-align:left; transition:background .15s ease,border-color .15s ease,color .15s ease}
+  .tzsetup .tz-opt{flex:0 0 auto; font-family:Inter,sans-serif; font-size:1.5cqw; padding:.95cqw 2.2cqw; border-radius:999px; border:1px solid color-mix(in srgb,var(--fg) 16%,transparent); background:transparent; color:color-mix(in srgb,var(--fg) 88%,transparent); cursor:pointer; text-align:center; transition:background .15s ease,border-color .15s ease,color .15s ease}
   .tzsetup .tz-opt.sel{background:var(--acc); color:#120f08; border-color:var(--acc); font-weight:600}
-  .tzsetup .tzlink{background:none; border:none; color:var(--sub); font-family:Inter,sans-serif; font-size:1.85cqw; letter-spacing:.03em; cursor:pointer; margin:.6cqw 0 2.6cqw; padding:.6cqw; transition:color .15s ease}
+  .tzsetup .tzlinks{display:flex; flex-direction:column; align-items:center; gap:.2cqw; margin:1cqw 0 2cqw}
+  .tzsetup .tzlink{background:none; border:none; color:var(--sub); font-family:Inter,sans-serif; font-size:1.55cqw; letter-spacing:.04em; cursor:pointer; padding:.55cqw; transition:color .15s ease}
   .tzsetup .tzlink:hover{color:var(--fg)}
+  /* optional name field, revealed by the Personalize link — small and minimal */
+  .tzsetup .tzname{width:32cqw; max-width:66%; margin:0 auto 1.6cqw; text-align:center; font-size:1.6cqw; padding:.8cqw 2cqw; animation:tznamein .4s ease}
+  @keyframes tznamein{from{opacity:0; transform:translateY(-6px)} to{opacity:1; transform:none}}
+  /* slimmer, more refined buttons on the setup screens (the default sheet button is too chunky here) */
+  .tzsetup .btn{font-size:1.75cqw; letter-spacing:.05em; font-weight:500}
+  .tzsetup .btn-primary{padding:.95cqw 2.8cqw}
+  .tzsetup .btn-ghost{padding:.9cqw 2.4cqw}
+  .tzsetup .wbtns{gap:1.3cqw; margin-top:.2cqw}
   /* Drag-wheel time setter */
-  .tzsetup .tzwheels{display:flex; flex-direction:column; gap:2cqw; margin:2cqw 0 3cqw}
+  .tzsetup .tzwheels{display:flex; flex-direction:column; gap:3.2cqw; margin:1.4cqw 0 2.2cqw}
   .tzsetup .wheelgrp{display:flex; align-items:center; justify-content:center; gap:1.5cqw}
   .tzsetup .wheel{position:relative; height:16.5cqw; width:13cqw; overflow:hidden; touch-action:none; cursor:grab; -webkit-user-select:none; user-select:none;
-    -webkit-mask-image:linear-gradient(to bottom, transparent, #000 32%, #000 68%, transparent); mask-image:linear-gradient(to bottom, transparent, #000 32%, #000 68%, transparent)}
+    -webkit-mask-image:linear-gradient(to bottom, transparent, #000 42%, #000 58%, transparent); mask-image:linear-gradient(to bottom, transparent, #000 42%, #000 58%, transparent)}
   .tzsetup .wheel.wheel-nar{width:11cqw}
   .tzsetup .wheel:active{cursor:grabbing}
-  .tzsetup .wheel::before{content:''; position:absolute; left:0; right:0; top:50%; height:5.5cqw; transform:translateY(-50%); border-top:1px solid color-mix(in srgb,var(--fg) 15%,transparent); border-bottom:1px solid color-mix(in srgb,var(--fg) 15%,transparent); pointer-events:none}
+  .tzsetup .wheel::before{content:''; position:absolute; left:.4cqw; right:.4cqw; top:50%; height:5.2cqw; transform:translateY(-50%); border-radius:1.3cqw; background:color-mix(in srgb,var(--fg) 7%,transparent); pointer-events:none}
   .tzsetup .wheel-track{display:flex; flex-direction:column; align-items:center; will-change:transform}
-  .tzsetup .wheel-item{height:5.5cqw; display:flex; align-items:center; justify-content:center; font-family:Inter,sans-serif; font-size:2.6cqw; color:color-mix(in srgb,var(--fg) 40%,transparent); transition:color .18s ease}
+  .tzsetup .wheel-item{height:5.2cqw; display:flex; align-items:center; justify-content:center; font-family:Inter,sans-serif; font-size:2.5cqw; color:color-mix(in srgb,var(--fg) 28%,transparent); transition:color .18s ease}
   .tzsetup .wheel-item.sel{color:var(--fg); font-weight:600}
   .tzsetup .wheelcolon{font-size:3cqw; color:var(--fg); margin:0 -.5cqw}
 
@@ -301,7 +310,11 @@
           <h2>Your time zone</h2>
           <p class="sub">So the clock shows a verse for <em>your</em> local time. Daylight saving is handled for you.</p>
           <div class="tzlist" id="tzList"></div>
-          <button type="button" class="tzlink" id="tzToManual">Clock showing the wrong time? Set it</button>
+          <input id="tzNameInput" class="nameedit tzname" type="text" placeholder="Your name (optional)" maxlength="24" aria-label="Your name" hidden>
+          <div class="tzlinks">
+            <button type="button" class="tzlink" id="tzNameLink">Personalize with your name</button>
+            <button type="button" class="tzlink" id="tzToManual">Set the time manually</button>
+          </div>
           <div class="wbtns"><button type="button" class="btn btn-primary" id="tzBeginBtn">Begin &rsaquo;</button></div>
         </div>
         <div class="tzpanel tzpanel-time">
@@ -809,7 +822,7 @@
     if(layer===setup||layer===settings) requestAnimationFrame(function(){ fitSheet(layer); requestAnimationFrame(function(){ fitSheet(layer); }); }); } // double-rAF so the 2-column layout settles before the final fit
   function showGreeting(){ if(userName){ greeting.textContent='Grace & peace, '+userName; greeting.classList.add('show'); setTimeout(function(){greeting.classList.remove('show');},4500); } }
   function enterClock(){
-    userName=(document.getElementById('nameInput').value||'').trim();
+    var _ni=(document.getElementById('nameInput').value||'').trim(); if(_ni) userName=_ni; // web welcome name box; don't clobber a name set on the kiosk (tz setup) or in settings
     show(clockface); started=true; applyMode();
     if(tierCfg().personal && dedication){ lastDedicDay=(device.dataset.live==='on'?dayNow():VDAY); showDedicationIntro(); } else showGreeting();
     taphint.classList.add('show'); setTimeout(function(){taphint.classList.remove('show');},5200);
@@ -833,7 +846,10 @@
   function renderTzList(){ var el=document.getElementById('tzList'); if(!el) return;
     el.innerHTML=TZZONES.map(function(z){ return '<button type="button" class="tz-opt'+(z[0]===tzPick?' sel':'')+'" data-tz="'+esc(z[0])+'">'+esc(z[1])+'</button>'; }).join('');
     el.querySelectorAll('.tz-opt').forEach(function(b){ b.addEventListener('click',function(){ tzPick=b.getAttribute('data-tz'); renderTzList(); }); }); }
-  function openTzSetup(){ tzPick=TZ||'America/New_York'; renderTzList(); tzsetup.classList.remove('show-time'); tzFillWheels(nowMs()); show(tzsetup); }
+  function openTzSetup(){ tzPick=TZ||'America/New_York'; renderTzList(); tzsetup.classList.remove('show-time'); tzFillWheels(nowMs());
+    var nl=document.getElementById('tzNameLink'), ni=document.getElementById('tzNameInput'); // prefill + reveal the name field if a name is already set, else keep it tucked behind the link
+    if(ni&&nl){ ni.value=userName||''; if(userName){ ni.hidden=false; nl.hidden=true; } else { ni.hidden=true; nl.hidden=false; } }
+    show(tzsetup); }
   // Manual "set the time" — iOS-style DRAG WHEELS: press a dial and slide up/down to scrub the value.
   function makeWheel(el, items){
     if(!el) return { setByVal:function(){}, val:function(){ return items[0].v; } };
@@ -869,10 +885,12 @@
   function tzOffsetMs(tz,epoch){ var p={}; new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(epoch)).forEach(function(x){p[x.type]=x.value;}); return Date.UTC(+p.year,(+p.month)-1,+p.day,(+p.hour)%24,+p.minute,+p.second)-epoch; }
   function wallToEpoch(wall,tz){ var asUTC=new Date(wall+':00Z').getTime(); if(!isFinite(asUTC)) return NaN; var e1=asUTC-tzOffsetMs(tz,asUTC); return asUTC-tzOffsetMs(tz,e1); }
   function tzBegin(useManual){ TZ=tzPick;
+    var nm=document.getElementById('tzNameInput'); if(nm){ userName=(nm.value||'').trim(); } // optional name from the Personalize field
     if(useManual){ var e=wallToEpoch(tzReadWheels(),TZ); if(isFinite(e)) TOFF=e-Date.now(); } // manual correction for a unit that is offline with a wrong clock
     save(); enterClock(); }
   document.getElementById('tzBeginBtn').addEventListener('click',function(){ tzBegin(false); });
   document.getElementById('tzBeginBtn2').addEventListener('click',function(){ tzBegin(true); });
+  document.getElementById('tzNameLink').addEventListener('click',function(){ var i=document.getElementById('tzNameInput'); i.hidden=false; this.hidden=true; try{i.focus();}catch(_){} });
   document.getElementById('tzToManual').addEventListener('click',function(){ tzFillWheels(nowMs()); tzsetup.classList.add('show-time'); });
   document.getElementById('tzBackBtn').addEventListener('click',function(){ tzsetup.classList.remove('show-time'); });
   var tzChangeBtn=document.getElementById('tzChangeBtn'); if(tzChangeBtn) tzChangeBtn.addEventListener('click',openTzSetup);
