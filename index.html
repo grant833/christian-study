@@ -245,6 +245,10 @@
   .tzhint{font-family:Inter,sans-serif; font-size:1.5cqw; color:var(--acc); min-height:1.8cqw; margin-bottom:.4cqw; opacity:0; transition:opacity .3s ease}
   .tzhint.show{opacity:1}
   .time{font-variant-numeric:tabular-nums}
+  /* night dimming: a warm, dark veil that fades in over the clock during the owner's chosen night window */
+  .nightveil{position:absolute; inset:0; pointer-events:none; background:#130d04; opacity:0; transition:opacity 1.6s ease; z-index:5}
+  /* burn-in: the whole clock glides a few px on a slow cycle so no pixel holds a static edge for years */
+  #clockface{transition:transform 2.2s ease}
   .sheet-actions{display:flex; gap:calc(2cqw * var(--setfit,1)); justify-content:center; margin-top:calc(2.4cqw * var(--setfit,1)); padding-top:calc(1cqw * var(--setfit,1)); flex-wrap:wrap}
   /* reset confirmation overlay */
   .confirmbox{position:absolute; inset:0; z-index:20; display:flex; align-items:center; justify-content:center; padding:7%; background:color-mix(in srgb, var(--c1) 72%, transparent)}
@@ -377,6 +381,7 @@
         </div>
         <div class="mark">✝︎</div>
         <div class="taphint" id="taphint">Tap the verse to go deeper · triple-tap to change the look</div>
+        <div class="nightveil" id="nightveil"></div>
       </div>
       <!-- 4. Settings overlay -->
       <div class="layer sheet panelbg hidden" id="settings">
@@ -656,6 +661,12 @@
     var list=opts.map(function(o){ return '<button type="button" class="cdd-opt'+(String(o[0])===String(cur)?' sel':'')+'" data-cv="'+esc(String(o[0]))+'">'+esc(o[1])+'</button>'; }).join('');
     return '<div class="cdd" data-cfor="'+forKey+'" data-cval="'+esc(String(cur))+'"><button type="button" class="cdd-trigger"><span class="cdd-lbl">'+esc(curLabel)+'</span> <span class="cdd-chev">▾</span></button><div class="cdd-list">'+list+'</div></div>';
   }
+  // Night dimming window (owner-configurable in Settings): when the warm veil fades in / back out.
+  var NIGHTFROM=[['off','Off'],['20','Dims at 8 PM'],['21','Dims at 9 PM'],['22','Dims at 10 PM'],['23','Dims at 11 PM'],['0','Dims at midnight']];
+  var NIGHTTO=[['5','Bright at 5 AM'],['6','Bright at 6 AM'],['7','Bright at 7 AM'],['8','Bright at 8 AM']];
+  if(!device.dataset.night) device.dataset.night='on';
+  if(!device.dataset.nightfrom) device.dataset.nightfrom='21';
+  if(!device.dataset.nightto) device.dataset.nightto='7';
   function sheetHTML(includeName){
     var T=tierCfg(), rows=[];
     function row(w,label,inner){ rows.push({w:w, html:'<div class="opt-row"><span class="h">'+label+'</span><div class="opt-pills">'+inner+'</div></div>'}); }
@@ -671,6 +682,7 @@
       var lvOpts=[['none','None']].concat(LIFEVERSES.map(function(lv,i){return [String(i),lv.ref];}));
       row(2,'Life verse', cdd('lifev', lifeVerse, lvOpts)+' '+cdd('lifet', lifeTime, LIFETIMES));
     }
+    row(2,'Night dimming', cdd('nightfrom', device.dataset.night==='off'?'off':device.dataset.nightfrom, NIGHTFROM)+' '+cdd('nightto', device.dataset.nightto, NIGHTTO));
     row(2,'Extras', TOGGLES.map(function(t){return '<button class="opt" data-tog="'+t[0]+'">'+t[1]+'</button>';}).join(''));
     // split rows into two height-balanced columns (deterministic, so neither column runs long)
     var total=0; rows.forEach(function(r){total+=r.w;});
@@ -816,13 +828,30 @@
   setInterval(function(){ if(started && device.dataset.live==='on') markLKG(); },300000);
   // Nightly self-heal (kiosk only): once around 4 AM local, reload to clear any slow WebView growth or a wedged render.
   if(window.__KIOSK__){ var lastHeal=''; setInterval(function(){ try{ var z=zparts(), d=dayNow(); if(z.h===4&&z.m===0&&started&&!studyOpen&&lastHeal!==d){ lastHeal=d; location.reload(); } }catch(e){} },30000); }
+  setInterval(applyNight,30000);  // re-evaluate night dimming twice a minute (the ramps are slow, so this is plenty)
+  setInterval(stepShift,180000);  // burn-in pixel-shift every 3 minutes
 
   function updateRecipe(){ var d=device.dataset; recipeEl.innerHTML='Style: <b>'+titles[d.palette]+'</b> · <b>'+titles[d.layout]+'</b> · <b>'+titles[d.type]+'</b> · <b>'+titles[d.bg]+'</b> · matte black frame'; }
   function refreshAll(){
     document.querySelectorAll('[data-opt]').forEach(function(b){ b.setAttribute('aria-pressed', device.dataset[b.dataset.opt]===b.dataset.val?'true':'false'); });
     document.querySelectorAll('[data-tog]').forEach(function(b){ b.setAttribute('aria-pressed', device.dataset[b.dataset.tog]==='on'?'true':'false'); });
   }
-  function save(){ try{ localStorage.setItem('vd_cfg', JSON.stringify({done:started,p:device.dataset.palette,l:device.dataset.layout,t:device.dataset.type,b:device.dataset.bg,date:device.dataset.date,sec:device.dataset.sec,mark:device.dataset.mark,live:device.dataset.live,r:device.dataset.reading,mo:device.dataset.mood,name:userName,lv:lifeVerse,lt:lifeTime,tz:TZ,toff:TOFF})); }catch(e){} }
+  // Night dimming — warm veil opacity for the current local time, with a 30-min ramp at each edge of the window.
+  var nightveil=document.getElementById('nightveil');
+  function nightLevel(){
+    if(device.dataset.night!=='on') return 0;
+    var z=zparts(), t=z.h*60+z.m, DAY=1440, RAMP=30, MAX=0.56;
+    var F=((parseInt(device.dataset.nightfrom,10)||21)%24)*60, T=((parseInt(device.dataset.nightto,10)||7)%24)*60;
+    function fwd(a,b){ var d=b-a; while(d<0) d+=DAY; return d; }
+    var len=fwd(F,T); if(len<=0) return 0;
+    var into=fwd(F,t); if(into>len) return 0;
+    return MAX*Math.min(1, into/RAMP, (len-into)/RAMP);
+  }
+  function applyNight(){ if(nightveil) nightveil.style.opacity=String(nightLevel()); }
+  // Burn-in guard: glide the whole clock a few px on a slow cycle so no static edge sits on one pixel for years.
+  var SHIFTS=[[0,0],[3,2],[-2,3],[2,-3],[-3,-2],[3,-2],[-3,2]], shiftIx=0;
+  function stepShift(){ shiftIx=(shiftIx+1)%SHIFTS.length; var s=SHIFTS[shiftIx]; if(clockface) clockface.style.transform='translate('+s[0]+'px,'+s[1]+'px)'; }
+  function save(){ try{ localStorage.setItem('vd_cfg', JSON.stringify({done:started,p:device.dataset.palette,l:device.dataset.layout,t:device.dataset.type,b:device.dataset.bg,date:device.dataset.date,sec:device.dataset.sec,mark:device.dataset.mark,live:device.dataset.live,r:device.dataset.reading,mo:device.dataset.mood,name:userName,lv:lifeVerse,lt:lifeTime,tz:TZ,toff:TOFF,nnight:device.dataset.night,nfrom:device.dataset.nightfrom,nto:device.dataset.nightto})); }catch(e){} }
   function setAttr(k,v){ device.dataset[k]=v; refreshAll(); updateRecipe(); save(); if(started) requestAnimationFrame(fitVerse); }
   function toggleAttr(k){ var on=device.dataset[k]!=='on'; device.dataset[k]=on?'on':'off'; if(k==='live') applyMode(); else if(started){ if(device.dataset.live==='on') liveTick(); else renderDemoTime(); } refreshAll(); save(); if(started) requestAnimationFrame(fitVerse); }
   window.addEventListener('resize', function(){ requestAnimationFrame(function(){ if(started) fitVerse(); if(studyOpen) fitStudy(); if(!setup.classList.contains('hidden')) fitSheet(setup); if(!settings.classList.contains('hidden')) fitSheet(settings); }); });
@@ -843,7 +872,7 @@
     var _ni=(document.getElementById('nameInput').value||'').trim(); if(_ni) userName=_ni; // web welcome name box; don't clobber a name set on the kiosk (tz setup) or in settings
     show(clockface); started=true; applyMode();
     showGreeting();
-    flashHint();
+    flashHint(); applyNight();
     save(); markLKG();
   }
   document.getElementById('toSetupBtn').addEventListener('click',function(){ show(setup); });
@@ -911,7 +940,10 @@
   function randomizeLook(){ OPTIONS.forEach(function(o){ device.dataset[o.key]=o.vals[Math.floor(Math.random()*o.vals.length)][0]; }); refreshAll(); updateRecipe(); }
   function fmtNow(){ try{ var o={weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}; if(TZ) o.timeZone=TZ; return new Intl.DateTimeFormat('en-US',o).format(new Date(nowMs())); }catch(e){ return ''; } }
   function commitBegin(){ randomizeLook(); save(); enterClock(); }
-  function showTimeConfirm(){ var t=document.getElementById('confirmTime'); if(t) t.textContent=fmtNow(); document.getElementById('timeConfirm').classList.remove('hidden'); }
+  var confirmTimer=null;
+  function showTimeConfirm(){ var t=document.getElementById('confirmTime'); if(t) t.textContent=fmtNow(); document.getElementById('timeConfirm').classList.remove('hidden');
+    clearInterval(confirmTimer); confirmTimer=setInterval(function(){ var e=document.getElementById('confirmTime'); if(e) e.textContent=fmtNow(); },1000); } // keep the shown time ticking live while the card is open — stale text here would make the owner distrust a correct clock
+  function hideTimeConfirm(){ clearInterval(confirmTimer); confirmTimer=null; document.getElementById('timeConfirm').classList.add('hidden'); }
   function tzBegin(useManual){
     if(!tzPick){ tzNeedZone(); return; } // no zone chosen yet — nudge, don't proceed on a default
     TZ=tzPick;
@@ -922,8 +954,8 @@
   }
   document.getElementById('tzBeginBtn').addEventListener('click',function(){ tzBegin(false); });
   document.getElementById('tzBeginBtn2').addEventListener('click',function(){ tzBegin(true); });
-  document.getElementById('timeYes').addEventListener('click',function(){ document.getElementById('timeConfirm').classList.add('hidden'); commitBegin(); });
-  document.getElementById('timeSetManual').addEventListener('click',function(){ document.getElementById('timeConfirm').classList.add('hidden'); tzFillWheels(nowMs()); tzsetup.classList.add('show-time'); });
+  document.getElementById('timeYes').addEventListener('click',function(){ hideTimeConfirm(); commitBegin(); });
+  document.getElementById('timeSetManual').addEventListener('click',function(){ hideTimeConfirm(); tzFillWheels(nowMs()); tzsetup.classList.add('show-time'); });
   document.getElementById('tzNameLink').addEventListener('click',function(){ var i=document.getElementById('tzNameInput'); i.hidden=false; this.hidden=true; try{i.focus();}catch(_){} });
   document.getElementById('tzToManual').addEventListener('click',function(){ if(!tzPick){ tzNeedZone(); return; } tzFillWheels(nowMs()); tzsetup.classList.add('show-time'); });
   document.getElementById('tzBackBtn').addEventListener('click',function(){ tzsetup.classList.remove('show-time'); });
@@ -1024,6 +1056,8 @@
     if(forKey==='mood'){ device.dataset.mood=val; save(); if(started) reRender(); }
     else if(forKey==='lifev'){ lifeVerse=val; onLifeChange(); }
     else if(forKey==='lifet'){ lifeTime=val; onLifeChange(); }
+    else if(forKey==='nightfrom'){ if(val==='off'){ device.dataset.night='off'; } else { device.dataset.night='on'; device.dataset.nightfrom=val; } save(); applyNight(); }
+    else if(forKey==='nightto'){ device.dataset.nightto=val; save(); applyNight(); }
   }
   // Studio-only Live-clock preview toggle (builder bar). On shipped devices the clock is always live.
   document.getElementById('liveBtn').addEventListener('click',function(){
@@ -1175,6 +1209,7 @@
         if(c.lt==='off'||LIFETIMEMAP[c.lt]) lifeTime=c.lt;
         if(typeof c.tz==='string') TZ=c.tz; if(typeof c.toff==='number'&&isFinite(c.toff)&&Math.abs(c.toff)<1.6e12) TOFF=c.toff; // clamp a corrupt offset (|toff|<~50yr) so a bad store can't produce an invalid date
         if(typeof c.name==='string') userName=c.name; // persist owner's name across reboots — an always-on wall unit power-cycles on any blip
+        if(c.nnight==='on'||c.nnight==='off') device.dataset.night=c.nnight; if(/^\d+$/.test(c.nfrom)) device.dataset.nightfrom=c.nfrom; if(/^\d+$/.test(c.nto)) device.dataset.nightto=c.nto; // night-dimming window
         setEngraving();
         refreshAll(); updateRecipe();
       }
