@@ -226,6 +226,25 @@
   .kbd-key.kbd-done{min-width:11.5cqw; background:var(--fg); color:var(--c1); border-color:var(--fg); font-weight:600; letter-spacing:.02em}
   .kbd-key.kbd-done:active{background:color-mix(in srgb,var(--fg) 84%,transparent)}
   .kbd-key.kbd-punc{color:color-mix(in srgb,var(--fg) 82%,transparent)}
+  /* on first boot, compact the zone panel to the top so the name field + Begin stay above the keyboard */
+  .tzsetup.kbd-up .tzpanel-zone{justify-content:flex-start; padding-top:2cqw}
+  .tzsetup.kbd-up .tzpanel-zone .sub{display:none}
+  .tzsetup.kbd-up .tzpanel-zone .tzlist{display:none}
+  .tzsetup.kbd-up .tzpanel-zone .w-mark{display:none}
+  .tzsetup.kbd-up .tzpanel-zone h2{font-size:2.8cqw; margin:.2cqw 0 1cqw}
+  .tzsetup.kbd-up .tzpanel-zone .nameedit{margin-bottom:1.4cqw}
+  .tzsetup.kbd-up .tzpanel-zone .tzlinks{display:none}
+  /* subtle cue under the reference when the shown verse doesn't match the clock (on the hour / gap minutes) */
+  .refnote{font-family:Inter,sans-serif; font-size:1.35cqw; letter-spacing:.18em; text-transform:uppercase; color:var(--sub); margin-top:1.1cqw; min-height:1.7cqw; opacity:0; transition:opacity .55s ease}
+  .refnote.show{opacity:.66}
+  /* first-boot time confirmation card — match the obsidian first-boot palette */
+  #timeConfirm{--c1:#141414; --c2:#1d1d1d; --fg:#ece3d2; --sub:rgba(236,227,210,.55); --acc:#e6ddcb; z-index:50}
+  .confirm-time{font-family:var(--f-verse,'Cormorant Garamond',Georgia,serif); font-weight:600; font-size:3.4cqw; color:var(--fg); text-align:center; margin:1.4cqw 0}
+  .confirm-sub{font-size:1.9cqw; color:var(--sub); margin:0 0 1cqw}
+  /* gentle nudge when Begin is tapped with no time zone chosen */
+  .tzhint{font-family:Inter,sans-serif; font-size:1.5cqw; color:var(--acc); min-height:1.8cqw; margin-bottom:.4cqw; opacity:0; transition:opacity .3s ease}
+  .tzhint.show{opacity:1}
+  .time{font-variant-numeric:tabular-nums}
   .sheet-actions{display:flex; gap:calc(2cqw * var(--setfit,1)); justify-content:center; margin-top:calc(2.4cqw * var(--setfit,1)); padding-top:calc(1cqw * var(--setfit,1)); flex-wrap:wrap}
   /* reset confirmation overlay */
   .confirmbox{position:absolute; inset:0; z-index:20; display:flex; align-items:center; justify-content:center; padding:7%; background:color-mix(in srgb, var(--c1) 72%, transparent)}
@@ -327,6 +346,7 @@
             <button type="button" class="tzlink" id="tzNameLink">Personalize with your name</button>
             <button type="button" class="tzlink" id="tzToManual">Set the time manually</button>
           </div>
+          <div class="tzhint" id="tzHint"></div>
           <div class="wbtns"><button type="button" class="btn btn-primary" id="tzBeginBtn">Begin &rsaquo;</button></div>
         </div>
         <div class="tzpanel tzpanel-time">
@@ -352,6 +372,7 @@
           <div class="vblock" id="vblock">
             <p class="verse" id="verse">For God so loved the world, that he gave his only begotten Son.</p>
             <div class="ref" id="ref">John 3:16</div>
+            <div class="refnote" id="refnote"></div>
           </div>
         </div>
         <div class="mark">✝︎</div>
@@ -377,6 +398,19 @@
           <div class="confirm-actions">
             <button class="btn btn-ghost" id="resetCancel">Keep my setup</button>
             <button class="btn btn-primary" id="resetConfirmBtn">Reset display</button>
+          </div>
+        </div>
+      </div>
+      <!-- First-boot clock confirmation — a never-networked unit may boot a wrong-but-plausible clock; confirm it -->
+      <div class="confirmbox hidden" id="timeConfirm">
+        <div class="confirmcard">
+          <div class="confirm-title">Is this the right time?</div>
+          <p class="confirm-body">Your display will show the time as:</p>
+          <div class="confirm-time" id="confirmTime"></div>
+          <p class="confirm-sub">If that's off — some units never connect to Wi-Fi — set it by hand instead.</p>
+          <div class="confirm-actions">
+            <button class="btn btn-ghost" id="timeSetManual">Set the time</button>
+            <button class="btn btn-primary" id="timeYes">Yes, begin</button>
           </div>
         </div>
       </div>
@@ -478,7 +512,7 @@
 
   var device=document.querySelector('.device');
   var timeEl=document.getElementById('time'), dateEl=document.getElementById('date');
-  var vblock=document.getElementById('vblock'), verseEl=document.getElementById('verse'), refEl=document.getElementById('ref');
+  var vblock=document.getElementById('vblock'), verseEl=document.getElementById('verse'), refEl=document.getElementById('ref'), refnoteEl=document.getElementById('refnote');
   var welcome=document.getElementById('welcome'), setup=document.getElementById('setup'), clockface=document.getElementById('clockface'), settings=document.getElementById('settings'), study=document.getElementById('study'), tzsetup=document.getElementById('tzsetup');
   var greeting=document.getElementById('greeting'), taphint=document.getElementById('taphint'), recipeEl=document.getElementById('recipe');
   var ci=0, started=false, userName='', studyOpen=false, studyTimer=null;
@@ -499,7 +533,7 @@
   // engine, so it works FULLY OFFLINE). This means the clock is correct regardless of what timezone the
   // panel shipped set to (a China-built unit otherwise shows China time), and DST is handled automatically.
   // TOFF is an optional manual correction (ms) for a never-networked unit whose absolute clock is wrong.
-  var TZ='', TOFF=0; // TZ='' => fall back to the device's own local time
+  var TZ='', TOFF=0, LKG=0; // TZ='' => device local time; LKG = last-known-good epoch, to catch a clock that resets BACKWARD on a no-RTC unit
   function nowMs(){ return Date.now()+TOFF; }
   function zparts(){ var d=new Date(nowMs());
     if(!TZ) return {h:d.getHours(),m:d.getMinutes(),s:d.getSeconds(),y:d.getFullYear(),mo:d.getMonth(),da:d.getDate()};
@@ -590,7 +624,7 @@
     // Life verse (Plus/Heirloom): the owner's chosen verse always appears at their chosen time.
     var LA=lifeActive(); if(LA && LA.h===h12 && LA.m===m){ var lv=LIFEVERSES[+lifeVerse]; if(lv){ var web=device.dataset.reading==='web'; return {t:displayText((web&&lv.web)?lv.web:lv.kjv), ref:lv.ref, bk:'', c:0, v:0, kp:'', kn:'', kjv:lv.kjv, web:lv.web||'', th:[], life:true}; } }
     if(VDATA){
-      if(m===0) return topOfHour(h12,day);
+      if(m===0){ var tov=topOfHour(h12,day); if(tov) tov.hour=true; return tov; } // :00 has no verse; a curated "on the hour" verse shows (cued on screen)
       var label=h12+':'+(m<10?'0':'')+m, mn=VDATA.minutes[label];
       if(mn&&mn.pool&&mn.pool.length) return toV(entryAt(h12,m,day));
       // No literal chapter:verse exists at this minute. With the curated table completed, the only
@@ -737,7 +771,12 @@
       sc=Math.max(FLOOR, sc-0.015); el.style.setProperty('--setfit', sc);
     }
   }
-  function showVerse(v){ vblock.classList.add('out'); setTimeout(function(){ verseEl.textContent=v.t; refEl.textContent=v.ref; fitVerse(); vblock.classList.remove('out'); },820); }
+  // When the shown chapter:verse can't match the clock (every :00, and the ~32 gap minutes with no verse),
+  // a curated verse stands in. Label it quietly so the mismatch reads as intentional, not broken.
+  function refNoteFor(v){ if(!v||v.life) return ''; if(v.hour) return 'On the hour'; if(v.grace||v.held) return 'A verse for this moment'; return ''; }
+  function showVerse(v){ vblock.classList.add('out'); setTimeout(function(){ verseEl.textContent=v.t; refEl.textContent=v.ref;
+    if(refnoteEl){ var nt=refNoteFor(v); refnoteEl.textContent=nt; refnoteEl.classList.toggle('show',!!nt); }
+    fitVerse(); vblock.classList.remove('out'); },820); }
   var lastClockKey='';
   function liveTick(){ var z=zparts(),h=z.h,m=z.m,s=z.s; var showSec=device.dataset.sec==='on'; var ap=h<12?'AM':'PM', hh=h%12||12;
     var key=hh+'|'+m+'|'+ap+'|'+showSec;
@@ -773,6 +812,10 @@
   setInterval(function(){ if(!started||studyOpen||device.dataset.live==='on') return; ti=(ti+1)%DEMOTOUR.length; if(ti===0){ VDAY++; demoPM=!demoPM; } demoStep(); },10000);
   // Demo seconds: tick the seconds span when Seconds is on in demo/cycle mode, so the preview matches the Settings toggle (and the real live device).
   setInterval(function(){ if(!started||studyOpen||device.dataset.live==='on'||device.dataset.sec!=='on') return; var se=timeEl.querySelector('.sec'); if(se){ var s=new Date().getSeconds(); se.textContent=':'+(s<10?'0':'')+s; } },1000);
+  // Persist last-known-good time every few minutes, so a backward clock reset on a no-RTC unit is caught at the next boot.
+  setInterval(function(){ if(started && device.dataset.live==='on') markLKG(); },300000);
+  // Nightly self-heal (kiosk only): once around 4 AM local, reload to clear any slow WebView growth or a wedged render.
+  if(window.__KIOSK__){ var lastHeal=''; setInterval(function(){ try{ var z=zparts(), d=dayNow(); if(z.h===4&&z.m===0&&started&&!studyOpen&&lastHeal!==d){ lastHeal=d; location.reload(); } }catch(e){} },30000); }
 
   function updateRecipe(){ var d=device.dataset; recipeEl.innerHTML='Style: <b>'+titles[d.palette]+'</b> · <b>'+titles[d.layout]+'</b> · <b>'+titles[d.type]+'</b> · <b>'+titles[d.bg]+'</b> · matte black frame'; }
   function refreshAll(){
@@ -793,12 +836,15 @@
     device.classList.toggle('tall', layer!==clockface); // on phones the sheets + welcome get a taller frame for legibility; the clock stays landscape (the real product shape)
     if(layer===setup||layer===settings) requestAnimationFrame(function(){ fitSheet(layer); requestAnimationFrame(function(){ fitSheet(layer); }); }); } // double-rAF so the 2-column layout settles before the final fit
   function showGreeting(){ if(userName){ greeting.textContent='Grace & peace, '+userName; greeting.classList.add('show'); setTimeout(function(){greeting.classList.remove('show');},4500); } }
+  var hintTimer=null;
+  function flashHint(){ taphint.classList.add('show'); clearTimeout(hintTimer); hintTimer=setTimeout(function(){taphint.classList.remove('show');},5200); }
+  function markLKG(){ try{ localStorage.setItem('vd_lkg', String(nowMs())); }catch(e){} } // last-known-good time, to detect a backward clock reset on a no-RTC unit
   function enterClock(){
     var _ni=(document.getElementById('nameInput').value||'').trim(); if(_ni) userName=_ni; // web welcome name box; don't clobber a name set on the kiosk (tz setup) or in settings
     show(clockface); started=true; applyMode();
     showGreeting();
-    taphint.classList.add('show'); setTimeout(function(){taphint.classList.remove('show');},5200);
-    save();
+    flashHint();
+    save(); markLKG();
   }
   document.getElementById('toSetupBtn').addEventListener('click',function(){ show(setup); });
   document.getElementById('skipBtn').addEventListener('click',enterClock);
@@ -814,11 +860,13 @@
     ['America/Anchorage','Alaska — Anchorage'],
     ['Pacific/Honolulu','Hawaii — Honolulu']
   ];
-  var tzPick=TZ||'America/New_York';
+  var tzPick=TZ||''; // no default: the owner must choose, so a West-coast unit never silently ships on Eastern
+  var tzHintT=null;
+  function tzNeedZone(){ var h=document.getElementById('tzHint'); if(h){ h.textContent='Please choose your time zone first.'; h.classList.add('show'); clearTimeout(tzHintT); tzHintT=setTimeout(function(){h.classList.remove('show');},2800); } }
   function renderTzList(){ var el=document.getElementById('tzList'); if(!el) return;
     el.innerHTML=TZZONES.map(function(z){ return '<button type="button" class="tz-opt'+(z[0]===tzPick?' sel':'')+'" data-tz="'+esc(z[0])+'">'+esc(z[1])+'</button>'; }).join('');
     el.querySelectorAll('.tz-opt').forEach(function(b){ b.addEventListener('click',function(){ tzPick=b.getAttribute('data-tz'); renderTzList(); }); }); }
-  function openTzSetup(){ tzPick=TZ||'America/New_York'; renderTzList(); tzsetup.classList.remove('show-time'); tzFillWheels(nowMs());
+  function openTzSetup(){ tzPick=TZ||''; renderTzList(); tzsetup.classList.remove('show-time'); tzFillWheels(nowMs());
     var nl=document.getElementById('tzNameLink'), ni=document.getElementById('tzNameInput'); // prefill + reveal the name field if a name is already set, else keep it tucked behind the link
     if(ni&&nl){ ni.value=userName||''; if(userName){ ni.hidden=false; nl.hidden=true; } else { ni.hidden=true; nl.hidden=false; } }
     show(tzsetup); }
@@ -861,14 +909,23 @@
   // still change it in settings). Only the visual look (palette/layout/font/background) — not the date/seconds
   // toggles, and nothing that filters the verses. tzBegin runs only at first-boot setup, so reboots keep the saved look.
   function randomizeLook(){ OPTIONS.forEach(function(o){ device.dataset[o.key]=o.vals[Math.floor(Math.random()*o.vals.length)][0]; }); refreshAll(); updateRecipe(); }
-  function tzBegin(useManual){ TZ=tzPick;
+  function fmtNow(){ try{ var o={weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}; if(TZ) o.timeZone=TZ; return new Intl.DateTimeFormat('en-US',o).format(new Date(nowMs())); }catch(e){ return ''; } }
+  function commitBegin(){ randomizeLook(); save(); enterClock(); }
+  function showTimeConfirm(){ var t=document.getElementById('confirmTime'); if(t) t.textContent=fmtNow(); document.getElementById('timeConfirm').classList.remove('hidden'); }
+  function tzBegin(useManual){
+    if(!tzPick){ tzNeedZone(); return; } // no zone chosen yet — nudge, don't proceed on a default
+    TZ=tzPick;
     var nm=document.getElementById('tzNameInput'); if(nm){ userName=(nm.value||'').trim(); } // optional name from the Personalize field
     if(useManual){ var e=wallToEpoch(tzReadWheels(),TZ); if(isFinite(e)) TOFF=e-Date.now(); } // manual correction for a unit that is offline with a wrong clock
-    randomizeLook(); save(); enterClock(); }
+    if(!useManual && !started){ showTimeConfirm(); return; } // first boot via the zone panel: confirm the detected clock (never-networked units can be wrong but plausible)
+    commitBegin();
+  }
   document.getElementById('tzBeginBtn').addEventListener('click',function(){ tzBegin(false); });
   document.getElementById('tzBeginBtn2').addEventListener('click',function(){ tzBegin(true); });
+  document.getElementById('timeYes').addEventListener('click',function(){ document.getElementById('timeConfirm').classList.add('hidden'); commitBegin(); });
+  document.getElementById('timeSetManual').addEventListener('click',function(){ document.getElementById('timeConfirm').classList.add('hidden'); tzFillWheels(nowMs()); tzsetup.classList.add('show-time'); });
   document.getElementById('tzNameLink').addEventListener('click',function(){ var i=document.getElementById('tzNameInput'); i.hidden=false; this.hidden=true; try{i.focus();}catch(_){} });
-  document.getElementById('tzToManual').addEventListener('click',function(){ tzFillWheels(nowMs()); tzsetup.classList.add('show-time'); });
+  document.getElementById('tzToManual').addEventListener('click',function(){ if(!tzPick){ tzNeedZone(); return; } tzFillWheels(nowMs()); tzsetup.classList.add('show-time'); });
   document.getElementById('tzBackBtn').addEventListener('click',function(){ tzsetup.classList.remove('show-time'); });
   var tzChangeBtn=document.getElementById('tzChangeBtn'); if(tzChangeBtn) tzChangeBtn.addEventListener('click',openTzSetup);
   var nameAtOpen='';
@@ -885,10 +942,17 @@
   });
   document.getElementById('replayBtn').addEventListener('click',function(){ started=false; show(welcome); });
 
-  var taps=[];
-  clockface.addEventListener('click',function(){
+  function openSettings(){ nameAtOpen=userName; var el=document.getElementById('settingsName'); if(el) el.value=userName; show(settings); }
+  var taps=[], studyTapTimer=null;
+  // One handler for the whole clock face: three quick taps ANYWHERE (the verse included) open Settings; a
+  // single tap on the verse opens the study panel (after a short delay so a 2nd/3rd tap can escalate to
+  // Settings); a tap elsewhere re-surfaces the hint, so an owner who missed it can always rediscover Settings.
+  clockface.addEventListener('click',function(e){
     var now=Date.now(); taps.push(now); taps=taps.filter(function(t){return now-t<1400;});
-    if(taps.length>=3){ taps=[]; nameAtOpen=userName; var el=document.getElementById('settingsName'); if(el) el.value=userName; show(settings); }
+    if(taps.length>=3){ taps=[]; clearTimeout(studyTapTimer); studyTapTimer=null; openSettings(); return; }
+    if(e.target.closest('#vblock') && tierCfg().study && started){
+      clearTimeout(studyTapTimer); studyTapTimer=setTimeout(function(){ studyTapTimer=null; if(!studyOpen) openStudy(); },330);
+    } else if(!studyOpen){ flashHint(); }
   });
 
   // tap the verse → open the study panel
@@ -899,14 +963,14 @@
   function openStudy(){
     if(!tierCfg().study) return;   // tap-for-context is a Plus/Heirloom feature
     var v=curVerse; if(!v) return;
-    document.getElementById('sRef').textContent = v.ref + (v.grace?'  ·  a verse for this moment':'');
+    document.getElementById('sRef').textContent = v.ref + (v.grace?'  ·  a verse for this moment':(v.hour?'  ·  on the hour':''));
     var ctx=(v.kp?v.kp+' ':'')+'<b>'+v.kjv+'</b>'+(v.kn?' '+v.kn:'');
     sRow('sXref','In context', ctx, true);
     sRow('sContext', device.dataset.reading==='web'?'Also in King James':'Also in Modern', (device.dataset.reading==='web'?v.kjv:v.web)||'—', false);
     sRow('sReflect','Themes', (v.th&&v.th.length)?v.th.map(sCap).join('  ·  '):'—', false);
     studyOpen=true; show(study); fitStudy(); requestAnimationFrame(fitStudy); clearTimeout(studyTimer); studyTimer=setTimeout(function(){ if(studyOpen){ studyOpen=false; show(clockface); } },60000);
   }
-  vblock.addEventListener('click',function(e){ if(tierCfg().study){ e.stopPropagation(); if(started) openStudy(); } });
+  // (verse taps are handled by the unified clockface handler above, so they also count toward the triple-tap)
   study.addEventListener('click',function(){ clearTimeout(studyTimer); studyOpen=false; show(clockface); });
 
   document.getElementById('randomBtn').addEventListener('click',function(){
@@ -1069,8 +1133,9 @@
       active.value=v+(cap?ch.toUpperCase():ch); fire();
     }
     function back(){ if(!active) return; active.value=(active.value||'').slice(0,-1); fire(); }
-    function openFor(f){ active=f; kbd.classList.toggle('kbd-firstboot', f.id==='tzNameInput'); paint(); kbd.hidden=false; }
-    function closeKbd(){ kbd.hidden=true; active=null; }
+    var tzsetupEl=document.getElementById('tzsetup');
+    function openFor(f){ active=f; var fb=(f.id==='tzNameInput'); kbd.classList.toggle('kbd-firstboot', fb); if(tzsetupEl) tzsetupEl.classList.toggle('kbd-up', fb); paint(); kbd.hidden=false; }
+    function closeKbd(){ kbd.hidden=true; active=null; if(tzsetupEl) tzsetupEl.classList.remove('kbd-up'); }
 
     rowsEl.addEventListener('click',function(e){
       var b=e.target.closest('.kbd-key'); if(!b||!active) return;
@@ -1114,13 +1179,14 @@
         refreshAll(); updateRecipe();
       }
     }catch(e){}
+    try{ var lk=parseInt(localStorage.getItem('vd_lkg')||'0',10); if(isFinite(lk)&&lk>0) LKG=lk; }catch(e){}
     started=false; show(welcome); // ALWAYS start on Welcome, on every load and refresh
     // KIOSK / DEVICE MODE: the shipped unit boots straight into the fullscreen live clock (flag set by
     // tools/build-device.cjs; add ?kiosk=1 to preview in a browser). The .kiosk class hides the demo chrome.
     if(window.__KIOSK__ || /[?&]kiosk=1/.test(location.search)){
       document.documentElement.classList.add('kiosk');
       device.dataset.live='on';
-      if(TZ){ if(zparts().y<YMIN){ openTzSetup(); tzsetup.classList.add('show-time'); } else enterClock(); } else { openTzSetup(); } // pick the zone once; but if the clock is implausibly wrong (no-RTC unit lost time on a power blip), re-prompt to set the time instead of showing 1970
+      if(TZ){ if(zparts().y<YMIN || (LKG && nowMs() < LKG - 36e5)){ openTzSetup(); tzsetup.classList.add('show-time'); } else enterClock(); } else { openTzSetup(); } // pick the zone once; but if the clock is implausibly wrong — pre-era (no-RTC unit reset to 1970) OR reset BACKWARD more than an hour below the last-known-good time (in-era reset) — re-prompt to set the time instead of showing a wrong clock
     }
   })();
 })();
