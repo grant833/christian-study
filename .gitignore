@@ -1,1 +1,5 @@
 dist/
+
+# Local artifact-publishing helpers (generated copies of the device build)
+app.html
+.rw-redirect.html
