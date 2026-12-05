@@ -348,7 +348,7 @@
           <input id="tzNameInput" class="nameedit tzname" type="text" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your name (optional)" maxlength="24" aria-label="Your name" hidden>
           <div class="tzlinks">
             <button type="button" class="tzlink" id="tzNameLink">Personalize with your name</button>
-            <button type="button" class="tzlink" id="tzToManual">Set the time manually</button>
+            <button type="button" class="tzlink" id="tzToManual" hidden>Set the time manually</button>
           </div>
           <div class="tzhint" id="tzHint"></div>
           <div class="wbtns"><button type="button" class="btn btn-primary" id="tzBeginBtn">Begin &rsaquo;</button></div>
@@ -894,7 +894,8 @@
   function tzNeedZone(){ var h=document.getElementById('tzHint'); if(h){ h.textContent='Please choose your time zone first.'; h.classList.add('show'); clearTimeout(tzHintT); tzHintT=setTimeout(function(){h.classList.remove('show');},2800); } }
   function renderTzList(){ var el=document.getElementById('tzList'); if(!el) return;
     el.innerHTML=TZZONES.map(function(z){ return '<button type="button" class="tz-opt'+(z[0]===tzPick?' sel':'')+'" data-tz="'+esc(z[0])+'">'+esc(z[1])+'</button>'; }).join('');
-    el.querySelectorAll('.tz-opt').forEach(function(b){ b.addEventListener('click',function(){ tzPick=b.getAttribute('data-tz'); renderTzList(); }); }); }
+    el.querySelectorAll('.tz-opt').forEach(function(b){ b.addEventListener('click',function(){ tzPick=b.getAttribute('data-tz'); renderTzList(); }); });
+    var man=document.getElementById('tzToManual'); if(man) man.hidden=!tzPick; } // manual-time link only appears once a zone is chosen
   function openTzSetup(){ tzPick=TZ||''; renderTzList(); tzsetup.classList.remove('show-time'); tzFillWheels(nowMs());
     var nl=document.getElementById('tzNameLink'), ni=document.getElementById('tzNameInput'); // prefill + reveal the name field if a name is already set, else keep it tucked behind the link
     if(ni&&nl){ ni.value=userName||''; if(userName){ ni.hidden=false; nl.hidden=true; } else { ni.hidden=true; nl.hidden=false; } }
