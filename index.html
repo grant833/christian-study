@@ -129,8 +129,8 @@
   .device[data-layout="sidebar"] .greeting{text-align:left; padding-left:7%; right:auto; max-width:42%}
   .device[data-layout="corner"] .greeting{text-align:left; right:40%}
   /* taphint lives in its own reserved bottom band: always centred, padded off both edges and the corner mark, independent of the layout's text-align */
-  .taphint{position:absolute; bottom:3cqw; left:0; right:0; text-align:center; padding:0 11cqw; font-size:1.7cqw; letter-spacing:.1em; color:var(--sub); opacity:0; transition:opacity .6s ease}
-  .taphint.show{opacity:.8}
+  .taphint{position:absolute; bottom:3cqw; left:0; right:0; text-align:center; padding:0 11cqw; font-size:1.8cqw; letter-spacing:.1em; color:color-mix(in srgb,var(--fg) 58%,transparent); opacity:0; transition:opacity .6s ease}
+  .taphint.show{opacity:.92}
 
   /* Welcome — FIXED brand colors, identical on every unit, independent of the chosen palette */
   #welcome{--fg:#2c2822; --sub:rgba(44,40,34,.58); --acc:#96742e; --c1:#efe7d8; color:var(--fg);
@@ -164,7 +164,7 @@
   .tzsetup .tz-opt{flex:0 0 auto; font-family:Inter,sans-serif; font-size:1.5cqw; padding:.95cqw 2.2cqw; border-radius:999px; border:1px solid color-mix(in srgb,var(--fg) 16%,transparent); background:transparent; color:color-mix(in srgb,var(--fg) 88%,transparent); cursor:pointer; text-align:center; transition:background .15s ease,border-color .15s ease,color .15s ease}
   .tzsetup .tz-opt.sel{background:var(--acc); color:#120f08; border-color:var(--acc); font-weight:600}
   .tzsetup .tzlinks{display:flex; flex-direction:column; align-items:center; gap:.2cqw; margin:1cqw 0 2cqw}
-  .tzsetup .tzlink{background:none; border:none; color:var(--sub); font-family:Inter,sans-serif; font-size:1.55cqw; letter-spacing:.04em; cursor:pointer; padding:.55cqw; transition:color .15s ease}
+  .tzsetup .tzlink{background:none; border:none; color:var(--sub); font-family:Inter,sans-serif; font-size:1.55cqw; letter-spacing:.04em; cursor:pointer; padding:1.2cqw 1.4cqw; transition:color .15s ease}
   .tzsetup .tzlink:hover{color:var(--fg)}
   /* optional name field, revealed by the Personalize link — small and minimal */
   .tzsetup .tzname{width:32cqw; max-width:66%; margin:0 auto 1.6cqw; text-align:center; font-size:1.6cqw; padding:.8cqw 2cqw; animation:tznamein .4s ease}
@@ -235,10 +235,10 @@
   .tzsetup.kbd-up .tzpanel-zone .nameedit{margin-bottom:1.4cqw}
   .tzsetup.kbd-up .tzpanel-zone .tzlinks{display:none}
   /* subtle cue under the reference when the shown verse doesn't match the clock (on the hour / gap minutes) */
-  .refnote{font-family:Inter,sans-serif; font-size:1.35cqw; letter-spacing:.18em; text-transform:uppercase; color:var(--sub); margin-top:1.1cqw; min-height:1.7cqw; opacity:0; transition:opacity .55s ease}
-  .refnote.show{opacity:.66}
+  .refnote{font-family:Inter,sans-serif; font-size:1.65cqw; letter-spacing:.13em; text-transform:uppercase; color:color-mix(in srgb,var(--fg) 70%,transparent); margin-top:1.1cqw; min-height:1.9cqw; opacity:0; transition:opacity .55s ease}
+  .refnote.show{opacity:1}
   /* first-boot time confirmation card — match the obsidian first-boot palette */
-  #timeConfirm{--c1:#141414; --c2:#1d1d1d; --fg:#ece3d2; --sub:rgba(236,227,210,.55); --acc:#e6ddcb; z-index:50}
+  #timeConfirm{--c1:#141414; --c2:#1d1d1d; --fg:#ece3d2; --sub:rgba(236,227,210,.55); --acc:#e6ddcb; z-index:50; background:color-mix(in srgb,#141414 92%,transparent)}
   .confirm-time{font-family:var(--f-verse,'Cormorant Garamond',Georgia,serif); font-weight:600; font-size:3.4cqw; color:var(--fg); text-align:center; margin:1.4cqw 0}
   .confirm-sub{font-size:1.9cqw; color:var(--sub); margin:0 0 1cqw}
   /* gentle nudge when Begin is tapped with no time zone chosen */
@@ -246,9 +246,9 @@
   .tzhint.show{opacity:1}
   .time{font-variant-numeric:tabular-nums}
   /* night dimming: a warm, dark veil that fades in over the clock during the owner's chosen night window */
-  .nightveil{position:absolute; inset:0; pointer-events:none; background:#130d04; opacity:0; transition:opacity 1.6s ease; z-index:5}
+  .nightveil{position:absolute; inset:-8px; pointer-events:none; background:#130d04; opacity:0; transition:opacity 1.6s ease; z-index:5}
   /* burn-in: the whole clock glides a few px on a slow cycle so no pixel holds a static edge for years */
-  #clockface{transition:transform 2.2s ease}
+  #clockface{transition:opacity .62s ease, transform .72s cubic-bezier(.22,.7,0,1), translate 1.8s ease}
   .sheet-actions{display:flex; gap:calc(2cqw * var(--setfit,1)); justify-content:center; margin-top:calc(2.4cqw * var(--setfit,1)); padding-top:calc(1cqw * var(--setfit,1)); flex-wrap:wrap}
   /* reset confirmation overlay */
   .confirmbox{position:absolute; inset:0; z-index:20; display:flex; align-items:center; justify-content:center; padding:7%; background:color-mix(in srgb, var(--c1) 72%, transparent)}
@@ -839,8 +839,10 @@
   var nightveil=document.getElementById('nightveil');
   function nightLevel(){
     if(device.dataset.night!=='on') return 0;
-    var z=zparts(), t=z.h*60+z.m, DAY=1440, RAMP=30, MAX=0.56;
-    var F=((parseInt(device.dataset.nightfrom,10)||21)%24)*60, T=((parseInt(device.dataset.nightto,10)||7)%24)*60;
+    var z=zparts(), t=z.h*60+z.m, DAY=1440, RAMP=30, MAX=0.40; // cap at 0.40 so dimmed scripture stays readable (verse ~5.6:1, ref ~3.4:1)
+    var nf=parseInt(device.dataset.nightfrom,10); if(isNaN(nf)) nf=21; // NOT ||21 — "midnight" is 0, which is falsy
+    var nt=parseInt(device.dataset.nightto,10); if(isNaN(nt)) nt=7;
+    var F=(nf%24)*60, T=(nt%24)*60;
     function fwd(a,b){ var d=b-a; while(d<0) d+=DAY; return d; }
     var len=fwd(F,T); if(len<=0) return 0;
     var into=fwd(F,t); if(into>len) return 0;
@@ -849,7 +851,7 @@
   function applyNight(){ if(nightveil) nightveil.style.opacity=String(nightLevel()); }
   // Burn-in guard: glide the whole clock a few px on a slow cycle so no static edge sits on one pixel for years.
   var SHIFTS=[[0,0],[3,2],[-2,3],[2,-3],[-3,-2],[3,-2],[-3,2]], shiftIx=0;
-  function stepShift(){ shiftIx=(shiftIx+1)%SHIFTS.length; var s=SHIFTS[shiftIx]; if(clockface) clockface.style.transform='translate('+s[0]+'px,'+s[1]+'px)'; }
+  function stepShift(){ shiftIx=(shiftIx+1)%SHIFTS.length; var s=SHIFTS[shiftIx]; if(clockface) clockface.style.translate=s[0]+'px '+s[1]+'px'; } // independent 'translate' property composes with the layer's reveal transform instead of clobbering it
   function save(){ try{ localStorage.setItem('vd_cfg', JSON.stringify({done:started,p:device.dataset.palette,l:device.dataset.layout,t:device.dataset.type,b:device.dataset.bg,date:device.dataset.date,sec:device.dataset.sec,mark:device.dataset.mark,live:device.dataset.live,r:device.dataset.reading,mo:device.dataset.mood,name:userName,lv:lifeVerse,lt:lifeTime,tz:TZ,toff:TOFF,nnight:device.dataset.night,nfrom:device.dataset.nightfrom,nto:device.dataset.nightto})); }catch(e){} }
   function setAttr(k,v){ device.dataset[k]=v; refreshAll(); updateRecipe(); save(); if(started) requestAnimationFrame(fitVerse); }
   function toggleAttr(k){ var on=device.dataset[k]!=='on'; device.dataset[k]=on?'on':'off'; if(k==='live') applyMode(); else if(started){ if(device.dataset.live==='on') liveTick(); else renderDemoTime(); } refreshAll(); save(); if(started) requestAnimationFrame(fitVerse); }
@@ -976,12 +978,12 @@
 
   function openSettings(){ nameAtOpen=userName; var el=document.getElementById('settingsName'); if(el) el.value=userName; show(settings); }
   var taps=[], studyTapTimer=null;
-  // One handler for the whole clock face: three quick taps ANYWHERE (the verse included) open Settings; a
+  function registerTap(){ var now=Date.now(); taps.push(now); taps=taps.filter(function(t){return now-t<2500;}); return taps.length>=3; } // 2.5s window: comfortable for slow or shaky hands
+  // One handler for the whole clock face: three taps ANYWHERE (the verse included) open Settings; a
   // single tap on the verse opens the study panel (after a short delay so a 2nd/3rd tap can escalate to
   // Settings); a tap elsewhere re-surfaces the hint, so an owner who missed it can always rediscover Settings.
   clockface.addEventListener('click',function(e){
-    var now=Date.now(); taps.push(now); taps=taps.filter(function(t){return now-t<1400;});
-    if(taps.length>=3){ taps=[]; clearTimeout(studyTapTimer); studyTapTimer=null; openSettings(); return; }
+    if(registerTap()){ taps=[]; clearTimeout(studyTapTimer); studyTapTimer=null; openSettings(); return; }
     if(e.target.closest('#vblock') && tierCfg().study && started){
       clearTimeout(studyTapTimer); studyTapTimer=setTimeout(function(){ studyTapTimer=null; if(!studyOpen) openStudy(); },330);
     } else if(!studyOpen){ flashHint(); }
@@ -1003,7 +1005,9 @@
     studyOpen=true; show(study); fitStudy(); requestAnimationFrame(fitStudy); clearTimeout(studyTimer); studyTimer=setTimeout(function(){ if(studyOpen){ studyOpen=false; show(clockface); } },60000);
   }
   // (verse taps are handled by the unified clockface handler above, so they also count toward the triple-tap)
-  study.addEventListener('click',function(){ clearTimeout(studyTimer); studyOpen=false; show(clockface); });
+  study.addEventListener('click',function(){ clearTimeout(studyTimer); studyOpen=false;
+    if(registerTap()){ taps=[]; openSettings(); return; } // three taps reach Settings even when a slow tapper keeps opening the study panel on the verse
+    show(clockface); });
 
   document.getElementById('randomBtn').addEventListener('click',function(){
     var T=tierCfg();
