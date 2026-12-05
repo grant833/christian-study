@@ -348,7 +348,6 @@
           <input id="tzNameInput" class="nameedit tzname" type="text" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your name (optional)" maxlength="24" aria-label="Your name" hidden>
           <div class="tzlinks">
             <button type="button" class="tzlink" id="tzNameLink">Personalize with your name</button>
-            <button type="button" class="tzlink" id="tzToManual" hidden>Set the time manually</button>
           </div>
           <div class="tzhint" id="tzHint"></div>
           <div class="wbtns"><button type="button" class="btn btn-primary" id="tzBeginBtn">Begin &rsaquo;</button></div>
@@ -894,8 +893,7 @@
   function tzNeedZone(){ var h=document.getElementById('tzHint'); if(h){ h.textContent='Please choose your time zone first.'; h.classList.add('show'); clearTimeout(tzHintT); tzHintT=setTimeout(function(){h.classList.remove('show');},2800); } }
   function renderTzList(){ var el=document.getElementById('tzList'); if(!el) return;
     el.innerHTML=TZZONES.map(function(z){ return '<button type="button" class="tz-opt'+(z[0]===tzPick?' sel':'')+'" data-tz="'+esc(z[0])+'">'+esc(z[1])+'</button>'; }).join('');
-    el.querySelectorAll('.tz-opt').forEach(function(b){ b.addEventListener('click',function(){ tzPick=b.getAttribute('data-tz'); renderTzList(); }); });
-    var man=document.getElementById('tzToManual'); if(man) man.hidden=!tzPick; } // manual-time link only appears once a zone is chosen
+    el.querySelectorAll('.tz-opt').forEach(function(b){ b.addEventListener('click',function(){ tzPick=b.getAttribute('data-tz'); renderTzList(); }); }); }
   function openTzSetup(){ tzPick=TZ||''; renderTzList(); tzsetup.classList.remove('show-time'); tzFillWheels(nowMs());
     var nl=document.getElementById('tzNameLink'), ni=document.getElementById('tzNameInput'); // prefill + reveal the name field if a name is already set, else keep it tucked behind the link
     if(ni&&nl){ ni.value=userName||''; if(userName){ ni.hidden=false; nl.hidden=true; } else { ni.hidden=true; nl.hidden=false; } }
@@ -940,17 +938,19 @@
   // toggles, and nothing that filters the verses. tzBegin runs only at first-boot setup, so reboots keep the saved look.
   function randomizeLook(){ OPTIONS.forEach(function(o){ device.dataset[o.key]=o.vals[Math.floor(Math.random()*o.vals.length)][0]; }); refreshAll(); updateRecipe(); }
   function fmtNow(){ try{ var o={weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}; if(TZ) o.timeZone=TZ; return new Intl.DateTimeFormat('en-US',o).format(new Date(nowMs())); }catch(e){ return ''; } }
-  function commitBegin(){ randomizeLook(); save(); enterClock(); }
+  var tzFirstBoot=false;
+  function commitBegin(){ if(tzFirstBoot) randomizeLook(); save(); enterClock(); } // random look only on the very first setup, never on a later zone change
   var confirmTimer=null;
   function showTimeConfirm(){ var t=document.getElementById('confirmTime'); if(t) t.textContent=fmtNow(); document.getElementById('timeConfirm').classList.remove('hidden');
     clearInterval(confirmTimer); confirmTimer=setInterval(function(){ var e=document.getElementById('confirmTime'); if(e) e.textContent=fmtNow(); },1000); } // keep the shown time ticking live while the card is open — stale text here would make the owner distrust a correct clock
   function hideTimeConfirm(){ clearInterval(confirmTimer); confirmTimer=null; document.getElementById('timeConfirm').classList.add('hidden'); }
   function tzBegin(useManual){
     if(!tzPick){ tzNeedZone(); return; } // no zone chosen yet — nudge, don't proceed on a default
+    tzFirstBoot=!started;
     TZ=tzPick;
     var nm=document.getElementById('tzNameInput'); if(nm){ userName=(nm.value||'').trim(); } // optional name from the Personalize field
     if(useManual){ var e=wallToEpoch(tzReadWheels(),TZ); if(isFinite(e)) TOFF=e-Date.now(); } // manual correction for a unit that is offline with a wrong clock
-    if(!useManual && !started){ showTimeConfirm(); return; } // first boot via the zone panel: confirm the detected clock (never-networked units can be wrong but plausible)
+    if(!useManual){ showTimeConfirm(); return; } // confirm the detected clock (and offer "Set the time" for a never-networked unit) — on first boot and on a later zone change alike
     commitBegin();
   }
   document.getElementById('tzBeginBtn').addEventListener('click',function(){ tzBegin(false); });
@@ -958,7 +958,6 @@
   document.getElementById('timeYes').addEventListener('click',function(){ hideTimeConfirm(); commitBegin(); });
   document.getElementById('timeSetManual').addEventListener('click',function(){ hideTimeConfirm(); tzFillWheels(nowMs()); tzsetup.classList.add('show-time'); });
   document.getElementById('tzNameLink').addEventListener('click',function(){ var i=document.getElementById('tzNameInput'); i.hidden=false; this.hidden=true; try{i.focus();}catch(_){} });
-  document.getElementById('tzToManual').addEventListener('click',function(){ if(!tzPick){ tzNeedZone(); return; } tzFillWheels(nowMs()); tzsetup.classList.add('show-time'); });
   document.getElementById('tzBackBtn').addEventListener('click',function(){ tzsetup.classList.remove('show-time'); });
   var tzChangeBtn=document.getElementById('tzChangeBtn'); if(tzChangeBtn) tzChangeBtn.addEventListener('click',openTzSetup);
   var nameAtOpen='';
