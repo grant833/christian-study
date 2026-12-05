@@ -1169,7 +1169,10 @@
     function back(){ if(!active) return; active.value=(active.value||'').slice(0,-1); fire(); }
     var tzsetupEl=document.getElementById('tzsetup');
     function openFor(f){ active=f; var fb=(f.id==='tzNameInput'); kbd.classList.toggle('kbd-firstboot', fb); if(tzsetupEl) tzsetupEl.classList.toggle('kbd-up', fb); paint(); kbd.hidden=false; }
-    function closeKbd(){ kbd.hidden=true; active=null; if(tzsetupEl) tzsetupEl.classList.remove('kbd-up'); }
+    function closeKbd(){ var wasTz=active&&active.id==='tzNameInput', empty=wasTz&&!((active.value||'').trim());
+      kbd.hidden=true; if(tzsetupEl) tzsetupEl.classList.remove('kbd-up');
+      if(empty){ active.hidden=true; var nl=document.getElementById('tzNameLink'); if(nl) nl.hidden=false; } // opened Personalize but left it blank — tuck the field back behind the link
+      active=null; }
 
     rowsEl.addEventListener('click',function(e){
       var b=e.target.closest('.kbd-key'); if(!b||!active) return;
