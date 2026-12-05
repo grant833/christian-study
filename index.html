@@ -202,6 +202,30 @@
   .opt .sw{width:2.2cqw; height:2.2cqw; border-radius:50%; border:1px solid rgba(128,128,128,.4)}
   .nameedit{font-family:Inter,sans-serif; font-size:calc(2.1cqw * var(--setfit)); padding:calc(1.1cqw * var(--setfit)) calc(2.4cqw * var(--setfit)); border-radius:999px; border:1px solid color-mix(in srgb,var(--fg) 26%,transparent); background:transparent; color:var(--fg); outline:none; width:50cqw; max-width:100%}
   .nameedit::placeholder{color:var(--sub)}
+  /* On-screen keyboard (touch name entry on the kiosk) — inherits the active screen's palette tokens */
+  .kbd{position:absolute; left:0; right:0; bottom:0; z-index:40; padding:2.2cqw 3cqw 2.8cqw; display:flex; flex-direction:column; gap:1.1cqw;
+    background:color-mix(in srgb, var(--c1) 88%, transparent); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent); box-shadow:0 -1.4cqw 5cqw rgba(0,0,0,.4); animation:kbdup .22s cubic-bezier(.2,.8,.2,1)}
+  .kbd[hidden]{display:none}
+  .kbd.kbd-firstboot{--c1:#141414; --c2:#1d1d1d; --fg:#ece3d2; --sub:rgba(236,227,210,.55); --acc:#e6ddcb}
+  @keyframes kbdup{from{transform:translateY(100%); opacity:.4} to{transform:translateY(0); opacity:1}}
+  .kbd-preview{display:flex; align-items:center; gap:1.2cqw; justify-content:center; min-height:3.4cqw; margin-bottom:.4cqw; font-family:Inter,sans-serif}
+  .kbd-label{font-size:1.45cqw; color:var(--sub); letter-spacing:.14em; text-transform:uppercase}
+  .kbd-val{font-size:2.4cqw; color:var(--fg); font-weight:500; max-width:60cqw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .kbd-caret{width:.2cqw; height:2.7cqw; background:var(--acc); border-radius:.2cqw; animation:kbdblink 1.05s steps(1,end) infinite}
+  @keyframes kbdblink{50%{opacity:0}}
+  .kbd-rows{display:flex; flex-direction:column; gap:1.1cqw}
+  .kbd-row{display:flex; gap:1cqw; justify-content:center}
+  .kbd-key{font-family:Inter,sans-serif; font-size:2.2cqw; min-width:6.7cqw; height:7cqw; padding:0 1cqw; border-radius:1.3cqw;
+    border:1px solid color-mix(in srgb,var(--fg) 15%,transparent); background:color-mix(in srgb,var(--fg) 8%,transparent); color:var(--fg);
+    cursor:pointer; display:flex; align-items:center; justify-content:center; -webkit-tap-highlight-color:transparent;
+    transition:background .1s ease, transform .05s ease; touch-action:manipulation}
+  .kbd-key:active{background:color-mix(in srgb,var(--fg) 22%,transparent); transform:translateY(.3cqw)}
+  .kbd-key.kbd-space{flex:1 1 auto; max-width:36cqw; min-width:20cqw}
+  .kbd-key.kbd-back{min-width:9.4cqw; font-size:2.7cqw}
+  .kbd-key.kbd-done{min-width:11.5cqw; background:var(--fg); color:var(--c1); border-color:var(--fg); font-weight:600; letter-spacing:.02em}
+  .kbd-key.kbd-done:active{background:color-mix(in srgb,var(--fg) 84%,transparent)}
+  .kbd-key.kbd-punc{color:color-mix(in srgb,var(--fg) 82%,transparent)}
   .sheet-actions{display:flex; gap:calc(2cqw * var(--setfit,1)); justify-content:center; margin-top:calc(2.4cqw * var(--setfit,1)); padding-top:calc(1cqw * var(--setfit,1)); flex-wrap:wrap}
   /* reset confirmation overlay */
   .confirmbox{position:absolute; inset:0; z-index:20; display:flex; align-items:center; justify-content:center; padding:7%; background:color-mix(in srgb, var(--c1) 72%, transparent)}
@@ -298,7 +322,7 @@
           <h2>Your time zone</h2>
           <p class="sub">So the clock shows a verse for <em>your</em> local time. Daylight saving is handled for you.</p>
           <div class="tzlist" id="tzList"></div>
-          <input id="tzNameInput" class="nameedit tzname" type="text" placeholder="Your name (optional)" maxlength="24" aria-label="Your name" hidden>
+          <input id="tzNameInput" class="nameedit tzname" type="text" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your name (optional)" maxlength="24" aria-label="Your name" hidden>
           <div class="tzlinks">
             <button type="button" class="tzlink" id="tzNameLink">Personalize with your name</button>
             <button type="button" class="tzlink" id="tzToManual">Set the time manually</button>
@@ -365,6 +389,12 @@
           <div class="s-row"><span class="h">Reflection</span><div class="b" id="sReflect"></div></div>
         </div>
         <button class="btn btn-primary s-close" id="studyClose">Close</button>
+      </div>
+      <!-- On-screen keyboard — the name is the only thing a customer types, and a kiosk panel
+           can't rely on the Android system keyboard, so the app ships its own touch keyboard. -->
+      <div class="kbd" id="kbd" hidden>
+        <div class="kbd-preview"><span class="kbd-label">Your name</span><span class="kbd-val" id="kbdVal"></span><span class="kbd-caret"></span></div>
+        <div class="kbd-rows" id="kbdRows"></div>
       </div>
     </div>
     <div class="engraving" id="engraving"></div>
@@ -595,7 +625,7 @@
   function sheetHTML(includeName){
     var T=tierCfg(), rows=[];
     function row(w,label,inner){ rows.push({w:w, html:'<div class="opt-row"><span class="h">'+label+'</span><div class="opt-pills">'+inner+'</div></div>'}); }
-    if(includeName) row(2,'Your name','<input id="settingsName" class="nameedit" type="text" placeholder="Add or change your name" maxlength="24">');
+    if(includeName) row(2,'Your name','<input id="settingsName" class="nameedit" type="text" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Add or change your name" maxlength="24">');
     OPTIONS.forEach(function(o){
       var vals=(T.vals&&T.vals[o.key]) ? o.vals.filter(function(v){return T.vals[o.key].indexOf(v[0])>=0;}) : o.vals;
       var inner=vals.map(function(v){ var sw=o.swatch?'<span class="sw" style="background:'+SW[v[0]]+'"></span>':''; return '<button class="opt" data-opt="'+o.key+'" data-val="'+v[0]+'">'+sw+v[1]+'</button>'; }).join('');
@@ -995,6 +1025,68 @@
   function refitOpenSheets(){ if(!setup.classList.contains('hidden')) fitSheet(setup); if(!settings.classList.contains('hidden')) fitSheet(settings); }
   if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ if(started) fitVerse(); refitOpenSheets(); }); }
   window.addEventListener('load', function(){ if(started) requestAnimationFrame(fitVerse); });
+
+  /* ---- On-screen keyboard ---------------------------------------------------------------
+     A customer's name is the only free text the app ever asks for (time zone is a list, the
+     clock is drag-wheels). A kiosk panel can't rely on Android popping up its own keyboard —
+     it's flaky in fullscreen kiosk mode and off-brand — so the fields carry inputmode="none"
+     and the app renders its own touch keyboard. Physical keyboards still work (for the web
+     demo and on-site testing); this just guarantees touch input everywhere. */
+  (function(){
+    var kbd=document.getElementById('kbd'), rowsEl=document.getElementById('kbdRows'),
+        valEl=document.getElementById('kbdVal'), active=null;
+    if(!kbd||!rowsEl) return;
+    var LAYOUT=[['q','w','e','r','t','y','u','i','o','p'],
+                ['a','s','d','f','g','h','j','k','l'],
+                ['z','x','c','v','b','n','m']];
+    function mkKey(label,cls,val){ var b=document.createElement('button'); b.type='button';
+      b.className='kbd-key'+(cls?' '+cls:''); b.textContent=label; b.dataset.k=(val!==undefined?val:label);
+      // keep the input focused: never let a key tap steal focus (so no blur / no system IME flash)
+      b.addEventListener('pointerdown',function(e){ e.preventDefault(); });
+      b.addEventListener('mousedown',function(e){ e.preventDefault(); });
+      return b; }
+    LAYOUT.forEach(function(r,i){
+      var row=document.createElement('div'); row.className='kbd-row';
+      r.forEach(function(ch){ row.appendChild(mkKey(ch.toUpperCase(),'',ch)); });
+      if(i===2) row.appendChild(mkKey('⌫','kbd-back','\b')); // backspace closes the letter rows
+      rowsEl.appendChild(row);
+    });
+    var r4=document.createElement('div'); r4.className='kbd-row';
+    r4.appendChild(mkKey('’','kbd-punc',"'"));   // apostrophe — O'Brien
+    r4.appendChild(mkKey('-','kbd-punc','-'));         // hyphen — Mary-Jane
+    r4.appendChild(mkKey('space','kbd-space',' '));
+    r4.appendChild(mkKey('Done','kbd-done','\n'));
+    rowsEl.appendChild(r4);
+
+    function paint(){ var v=(active&&active.value)||''; valEl.textContent=v; }
+    function fire(){ paint(); if(active){ try{ active.dispatchEvent(new Event('input',{bubbles:true})); }catch(_){ } } }
+    function type(ch){
+      if(!active) return;
+      var max=parseInt(active.getAttribute('maxlength')||'24',10), v=active.value||'';
+      if(ch===' '){ if(!v.length||/\s$/.test(v)) return; } // no leading or double spaces
+      if(v.length>=max) return;
+      var cap=(v.length===0)||/[\s'\-]$/.test(v); // capitalise first letter of each word (and after ' or -)
+      active.value=v+(cap?ch.toUpperCase():ch); fire();
+    }
+    function back(){ if(!active) return; active.value=(active.value||'').slice(0,-1); fire(); }
+    function openFor(f){ active=f; kbd.classList.toggle('kbd-firstboot', f.id==='tzNameInput'); paint(); kbd.hidden=false; }
+    function closeKbd(){ kbd.hidden=true; active=null; }
+
+    rowsEl.addEventListener('click',function(e){
+      var b=e.target.closest('.kbd-key'); if(!b||!active) return;
+      var k=b.dataset.k;
+      if(k==='\b') back();
+      else if(k==='\n'){ try{active.blur();}catch(_){ } closeKbd(); }
+      else type(k);
+    });
+    // show on focus of a name field, hide when focus leaves it (key taps don't blur — see pointerdown guard)
+    document.addEventListener('focusin',function(e){ var t=e.target;
+      if(t&&(t.id==='tzNameInput'||t.id==='settingsName')) openFor(t); });
+    document.addEventListener('focusout',function(e){ var t=e.target;
+      if(t&&(t.id==='tzNameInput'||t.id==='settingsName')) setTimeout(function(){ if(document.activeElement!==t) closeKbd(); },0); });
+    // keep the preview in sync if someone types on a physical keyboard
+    document.addEventListener('input',function(e){ if(active&&e.target===active) paint(); });
+  })();
 
   // Always open on the Welcome screen — every page load / refresh restarts the first-run flow.
   (function(){
